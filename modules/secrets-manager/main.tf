@@ -19,4 +19,3 @@ resource "aws_secretsmanager_secret" "default_secrets" {
     name = "${module.workspace.organization}-${var.secrets_name}-${module.workspace.environment}"
     description = "Default secrets"
 }
-
