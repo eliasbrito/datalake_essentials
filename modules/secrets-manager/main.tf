@@ -13,9 +13,9 @@ module "workspace" {
 # ######################################################################################################################
 data "aws_caller_identity" "current" {}
 # ######################################################################################################################
-# # THE SECRETS MANAGER
+# # SECRETS MANAGER
 # ######################################################################################################################
 resource "aws_secretsmanager_secret" "default_secrets" {
-    name = "${module.workspace.organization}-${var.secrets_name}-${module.workspace.environment}"
+    name = "${var.secrets_name}"
     description = "Default secrets"
 }

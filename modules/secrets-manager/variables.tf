@@ -10,4 +10,7 @@ variable "organization_prefix" {
     type = string
     default  = "datalake-template"
 }
-variable "secrets_name" {}
+variable "secrets_name" {
+    type = string
+    default  = "dev/source/database"
+}
