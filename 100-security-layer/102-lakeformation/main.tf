@@ -2,6 +2,5 @@
 # # Module - Lakeformation
 # ######################################################################################################################
 module "lakeformation" {
-  source                   = "../../modules/lakeformation"
-  role_arn                = data.aws_iam_role.lakeformation.arn
+  source = "../../modules/lakeformation"
 }
