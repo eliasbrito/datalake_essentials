@@ -15,12 +15,12 @@ variable "name_cleaned_to_curated" {
 variable "script_location_raw_to_cleaned" {
   description = "Script location default"
   type        = string
-  default     = "s3://datalake-template-support-us-east-1-435225306711-dev/job_raw_to_cleaned/script.py"
+  default     = "s3://datalake-template-support-us-east-1-435225306711-dev/job_raw_to_cleaned/script_job_raw_to_cleaned.py"
 }
 variable "script_location_cleaned_to_curated" {
   description = "Script location default"
   type        = string
-  default     = "s3://datalake-template-support-us-east-1-435225306711-dev/job_cleaned_to_curated/script.py"
+  default     = "s3://datalake-template-support-us-east-1-435225306711-dev/job_cleaned_to_curated/script_job_cleaned_to_curated.py"
 }
 
 variable "arguments_raw_to_cleaned" {
