@@ -22,28 +22,6 @@ resource "aws_glue_catalog_database" "curated_database" {
 # ######################################################################################################################
 # # CLEANED CRAWLER
 # ######################################################################################################################
-resource "aws_iam_role" "cleaned_crawler_role" {
-  name = "${var.cleaned_crawler_name}_role_${module.workspace.environment}"
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Action = "sts:AssumeRole"
-        Effect = "Allow"
-        Sid    = ""
-        Principal = {
-          Service = "glue.amazonaws.com"
-        }
-      },
-    ]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "cleaned_crawler_policy_attachment" {
-  role       = aws_iam_role.cleaned_crawler_role.name
-  policy_arn = aws_iam_policy.cleaned_crawler_policy.arn
-}
-
 resource "aws_glue_crawler" "cleaned_crawler" {
   database_name = aws_glue_catalog_database.cleaned_database.name
   name          = "${var.cleaned_crawler_name}_${module.workspace.environment}"
@@ -73,29 +51,6 @@ resource "aws_ssm_parameter" "cleaned_crawler_name" {
 # ######################################################################################################################
 # # CURATED CRAWLER
 # ######################################################################################################################
-
-resource "aws_iam_role" "curated_crawler_role" {
-  name = "${var.curated_crawler_name}_role_${module.workspace.environment}"
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Action = "sts:AssumeRole"
-        Effect = "Allow"
-        Sid    = ""
-        Principal = {
-          Service = "glue.amazonaws.com"
-        }
-      },
-    ]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "curated_crawler_policy_attachment" {
-  role       = aws_iam_role.curated_crawler_role.name
-  policy_arn = aws_iam_policy.curated_crawler_policy.arn
-}
-
 resource "aws_glue_crawler" "curated_crawler" {
   database_name = aws_glue_catalog_database.curated_database.name
   name          = "${var.curated_crawler_name}_${module.workspace.environment}"
