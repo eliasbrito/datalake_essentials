@@ -75,30 +75,30 @@ resource "aws_iam_policy" "statemachine_policy" {
   description = "The ${module.workspace.organization} Datalake stepfunctions policy"
   policy      = <<EOT
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
-            "Action": "glue:StartJobRun",
-            "Resource": [
-                "arn:aws:glue:us-east-1:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_raw_to_cleaned_name.value}",
-                "arn:aws:glue:us-east-1:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_cleaned_to_curated_name.value}"
-            ]
-        },
-        {
-            "Sid": "VisualEditor1",
-            "Effect": "Allow",
-            "Action": [
-              "glue:StartCrawler",
-              "glue:GetCrawler"
-            ]
-            "Resource": [
-                "${data.aws_ssm_parameter.ssm_param_cleaned_crawler_arn.value}",
-                "${data.aws_ssm_parameter.ssm_param_curated_crawler_arn.value}"
-            ]
-        }
-    ]
+  "Version": "2012-10-17",
+  "Statement": [
+      {
+          "Sid": "VisualEditor0",
+          "Effect": "Allow",
+          "Action": "glue:StartJobRun",
+          "Resource": [
+              "arn:aws:glue:us-east-1:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_raw_to_cleaned_name.value}",
+              "arn:aws:glue:us-east-1:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_cleaned_to_curated_name.value}"
+          ]
+      },
+      {
+          "Sid": "VisualEditor1",
+          "Effect": "Allow",
+          "Action": [
+            "glue:StartCrawler",
+            "glue:GetCrawler"
+          ],
+          "Resource": [
+              "${data.aws_ssm_parameter.ssm_param_cleaned_crawler_arn.value}",
+              "${data.aws_ssm_parameter.ssm_param_curated_crawler_arn.value}"
+          ]
+      }
+  ]
 }
 EOT
 }
