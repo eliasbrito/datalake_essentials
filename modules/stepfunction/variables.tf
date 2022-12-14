@@ -1,13 +1,7 @@
 variable "name" {
   description = "Name of the stepfunction"
   type        = string
-  default     = "stepfunction"
-}
-
-variable "role_arn" {
-  description = "Arn of stepfunction role"
-  type        = string
-  default     = null
+  default     = "statemachine-dev"
 }
 
 variable "type" {
