@@ -112,3 +112,10 @@ resource "aws_ssm_parameter" "job_cleaned_to_curated_name" {
   type  = "String"
   value = aws_glue_job.glue_job.name
 }
+
+resource "aws_ssm_parameter" "cleaned_to_curated_role_arn" {
+  name      = "/${module.workspace.environment}/job_cleaned_to_curated-role/arn"
+  value     = local.role_arn
+  type      = "String"
+  overwrite = true
+}

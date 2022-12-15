@@ -114,3 +114,10 @@ resource "aws_ssm_parameter" "job_raw_to_cleaned_name" {
   type  = "String"
   value = aws_glue_job.glue_job.name
 }
+
+resource "aws_ssm_parameter" "raw_to_cleaned_role_arn" {
+  name      = "/${module.workspace.environment}/job_raw_to_cleaned-role/arn"
+  value     = local.role_arn
+  type      = "String"
+  overwrite = true
+}
