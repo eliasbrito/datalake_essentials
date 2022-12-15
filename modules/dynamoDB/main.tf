@@ -1,3 +1,6 @@
+# ######################################################################################################################
+# # DYNAMODB
+# ######################################################################################################################
 resource "aws_dynamodb_table" "processing_control" {
   name         = "${var.dynamodb_table_name}"
   billing_mode = "${var.dynamodb_table_billing_mode}"
@@ -12,10 +15,6 @@ resource "aws_dynamodb_table" "processing_control" {
   attribute {
     name = "${var.dynamodb_table_range_key}"
     type = "${var.dynamodb_table_range_key_attribute_type}"
-  }
-
-  server_side_encryption {
-    enabled = true
   }
 
   point_in_time_recovery {
