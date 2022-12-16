@@ -3,22 +3,36 @@
 # ######################################################################################################################
 module "database_migration_service" {
     source                   = "../../modules/dms"
-    # ENDPOINT
-    dms_endpoint_database_name               = "${var.dms_endpoint_database_name}" 
-    dms_endpoint_name                        = "${var.dms_endpoint_name}" 
-    dms_endpoint_type                        = "${var.dms_endpoint_type}" 
-    dms_endpoint_engine_name                 = "${var.dms_endpoint_engine_name}" 
-    dms_endpoint_extra_connection_attributes = "${var.dms_endpoint_extra_connection_attributes}" 
-    dms_endpoint_kms_key_arn                 = "${var.dms_endpoint_kms_key_arn}" 
-    dms_endpoint_password                    = "${var.dms_endpoint_password}" 
-    dms_endpoint_port                        = "${var.dms_endpoint_port}" 
-    dms_endpoint_server_name                 = "${var.dms_endpoint_server_name}" 
-    dms_endpoint_ssl_mode                    = "${var.dms_endpoint_ssl_mode}" 
+    # SOURCE ENDPOINT
+    source_dms_endpoint_database_name               = "${var.source_dms_endpoint_database_name}" 
+    source_dms_endpoint_name                        = "${var.source_dms_endpoint_name}" 
+    source_dms_endpoint_type                        = "${var.source_dms_endpoint_type}" 
+    source_dms_endpoint_engine_name                 = "${var.source_dms_endpoint_engine_name}" 
+    source_dms_endpoint_extra_connection_attributes = "${var.source_dms_endpoint_extra_connection_attributes}" 
+    source_dms_endpoint_kms_key_arn                 = "${var.source_dms_endpoint_kms_key_arn}" 
+    source_dms_endpoint_password                    = "${var.source_dms_endpoint_password}" 
+    source_dms_endpoint_port                        = "${var.source_dms_endpoint_port}" 
+    source_dms_endpoint_server_name                 = "${var.source_dms_endpoint_server_name}" 
+    source_dms_endpoint_ssl_mode                    = "${var.source_dms_endpoint_ssl_mode}"
+    source_dms_endpoint_username                    = "${var.source_dms_endpoint_username}"
+    # TARGET ENDPOINT
+    target_dms_endpoint_database_name               = "${var.target_dms_endpoint_database_name}" 
+    target_dms_endpoint_name                        = "${var.target_dms_endpoint_name}" 
+    target_dms_endpoint_type                        = "${var.target_dms_endpoint_type}" 
+    target_dms_endpoint_engine_name                 = "${var.target_dms_endpoint_engine_name}" 
+    target_dms_endpoint_extra_connection_attributes = "${var.target_dms_endpoint_extra_connection_attributes}" 
+    target_dms_endpoint_kms_key_arn                 = "${var.target_dms_endpoint_kms_key_arn}" 
+    target_dms_endpoint_password                    = "${var.target_dms_endpoint_password}" 
+    target_dms_endpoint_port                        = "${var.target_dms_endpoint_port}" 
+    target_dms_endpoint_server_name                 = "${var.target_dms_endpoint_server_name}" 
+    target_dms_endpoint_ssl_mode                    = "${var.target_dms_endpoint_ssl_mode}"
+    target_dms_endpoint_username                    = "${var.target_dms_endpoint_username}"  
 
     # REPLICATION SUBNET GROUP
     dms_replication_subnet_group_description = "${var.dms_replication_subnet_group_description}" 
     dms_replication_subnet_group_name        = "${var.dms_replication_subnet_group_name}" 
-    dms_replication_subnet_group_ids         = "${var.dms_replication_subnet_group_ids}" 
+    dms_replication_subnet_id_0              = "${var.dms_replication_subnet_id_0}" 
+    dms_replication_subnet_id_1              = "${var.dms_replication_subnet_id_1}" 
 
     # REPLICATION INSTANCE
     dms_replication_instance_allocated_storage          = "${var.dms_replication_instance_allocated_storage}" 
@@ -31,7 +45,7 @@ module "database_migration_service" {
     dms_replication_instance_publicly_accessible        = "${var.dms_replication_instance_publicly_accessible}" 
     dms_replication_instance_class                      = "${var.dms_replication_instance_class}" 
     dms_replication_instance_name                       = "${var.dms_replication_instance_name}" 
-    # dms_replication_instance_vpc_security_group_ids     = "${var.dms_replication_instance_vpc_security_group_ids}" 
+    dms_replication_instance_vpc_security_group_ids     = "${var.dms_replication_instance_vpc_security_group_ids}"
 
     # REPLICATION TASK
     dms_replication_task_migration_type      = "${var.dms_replication_task_migration_type}" 

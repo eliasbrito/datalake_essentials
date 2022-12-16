@@ -108,6 +108,12 @@ resource "aws_iam_role_policy_attachment" "cleaned_crawler_policy_attachment" {
   policy_arn = aws_iam_policy.cleaned_crawler_policy.arn
 }
 
+resource "aws_ssm_parameter" "cleaned_crawler_role_arn" {
+  name  = "/${module.workspace.environment}/cleaned-crawler-role/arn"
+  type  = "String"
+  value = aws_iam_role.cleaned_crawler_role.arn
+}
+
 # ######################################################################################################################
 # # CURATED CRAWLER ROLE/POLICY
 # ######################################################################################################################
@@ -216,4 +222,10 @@ EOT
 resource "aws_iam_role_policy_attachment" "curated_crawler_policy_attachment" {
   role       = aws_iam_role.curated_crawler_role.name
   policy_arn = aws_iam_policy.curated_crawler_policy.arn
+}
+
+resource "aws_ssm_parameter" "curated_crawler_role_arn" {
+  name  = "/${module.workspace.environment}/curated-crawler-role/arn"
+  type  = "String"
+  value = aws_iam_role.curated_crawler_role.arn
 }

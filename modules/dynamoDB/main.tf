@@ -1,8 +1,15 @@
 # ######################################################################################################################
+# # THE MODULE BLOCK 
+# ######################################################################################################################
+module "workspace" {
+    source         = "../workspace"
+    workspace_name = terraform.workspace
+}
+# ######################################################################################################################
 # # DYNAMODB
 # ######################################################################################################################
 resource "aws_dynamodb_table" "processing_control" {
-  name         = "${var.dynamodb_table_name}"
+  name         = "${module.workspace.organization}-${var.dynamodb_table_name}"
   billing_mode = "${var.dynamodb_table_billing_mode}"
   hash_key     = "${var.dynamodb_table_hash_key}"
   range_key    = "${var.dynamodb_table_range_key}"
