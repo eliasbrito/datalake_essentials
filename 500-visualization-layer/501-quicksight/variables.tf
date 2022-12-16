@@ -4,25 +4,22 @@ variable "region" {
 }
 
 variable "prefix" {
+    description = "Organization prefix"
     default = "datalake-template"
 }
 
 variable "athena_output"{
+    description = "Folder to save results of athena"
     default = "aws-athena-query-results"
 }
 
-variable "bucket_support" {
-    default = "datalake-template-support-us-east-1-435225306711-dev"
-    
-  
-}
-
 variable "athena_table" {
-    descripition = "Table for connection in quicksight"
-    default = ""
+    description = "Table for connection in quicksight"
+    default = "curated"
   
 }
 variable "group_prefix" {
+    description = "Groups for quicksight"
     type = list(string)
     default = [
         "quicksight-adm-group",
@@ -32,10 +29,10 @@ variable "group_prefix" {
 }
 
 variable "member_name" {
-    description = "e-mail do usuário/colaborador para acesso ao quicksight"
+    description = "username user/collaborator for quicksight access and group to which it should be added"
     type = list(map(string))
     default = [{
-            e-mail = "AWSReservedSSO_AWSAdministratorAccess_53df01f2b3062e4d/guilherme.santos@e-core.com"
+            username = "AWSReservedSSO_AWSAdministratorAccess_53df01f2b3062e4d/guilherme.santos@e-core.com"
             group = "quicksight-author-group"
         }
       ]
@@ -43,11 +40,13 @@ variable "member_name" {
 }
 
 variable "athena_workgroup_name" {
+  description = "The athena workgroup"
   type  = string
   default = "athena-workgroup"
 }
 
 variable "table_schema_dataset"{
+    description = "The table schema in athena, necessary to be able to create the dataset in quicksight"
     type = list(map(string))
     default = [{
               name= "row id",
