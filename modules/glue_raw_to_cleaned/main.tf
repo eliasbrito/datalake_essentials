@@ -104,7 +104,7 @@ resource "aws_glue_job" "glue_job" {
 
 resource "null_resource" "entry_point_in_s3" {
   provisioner "local-exec" {
-    command = "aws s3 cp script_job_raw_to_cleaned.py s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/job_raw_to_cleaned/"
+    command = "aws s3 cp src/script_job_raw_to_cleaned.py s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/job_raw_to_cleaned/"
   }
 }
 
@@ -113,4 +113,11 @@ resource "aws_ssm_parameter" "job_raw_to_cleaned_name" {
   name  = "/${module.workspace.environment}/job-raw-to-cleaned/name"
   type  = "String"
   value = aws_glue_job.glue_job.name
+}
+
+resource "aws_ssm_parameter" "raw_to_cleaned_role_arn" {
+  name      = "/${module.workspace.environment}/job_raw_to_cleaned-role/arn"
+  value     = local.role_arn
+  type      = "String"
+  overwrite = true
 }

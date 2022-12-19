@@ -103,7 +103,7 @@ resource "aws_glue_job" "glue_job" {
 
 resource "null_resource" "entry_point_in_s3" {
   provisioner "local-exec" {
-    command = "aws s3 cp script_job_cleaned_to_curated.py s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/job_cleaned_to_curated/"
+    command = "aws s3 cp src/script_job_cleaned_to_curated.py s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/job_cleaned_to_curated/"
   }
 }
 
@@ -111,4 +111,11 @@ resource "aws_ssm_parameter" "job_cleaned_to_curated_name" {
   name  = "/${module.workspace.environment}/job-cleaned-to-curated/name"
   type  = "String"
   value = aws_glue_job.glue_job.name
+}
+
+resource "aws_ssm_parameter" "cleaned_to_curated_role_arn" {
+  name      = "/${module.workspace.environment}/job_cleaned_to_curated-role/arn"
+  value     = local.role_arn
+  type      = "String"
+  overwrite = true
 }
