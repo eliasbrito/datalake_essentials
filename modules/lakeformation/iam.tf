@@ -45,9 +45,9 @@ resource "aws_iam_policy" "lakeformation_policy" {
        "${data.aws_ssm_parameter.raw_bucket_arn.value}/*",
        "${data.aws_ssm_parameter.cleaned_bucket_arn.value}",       
        "${data.aws_ssm_parameter.cleaned_bucket_arn.value}/*",
-       "${data.aws_ssm_parameter.curated_bucket_arn.value}",       
+       "${data.aws_ssm_parameter.curated_bucket_arn.value}",
        "${data.aws_ssm_parameter.curated_bucket_arn.value}/*"
-       ]  
+       ]
     }
   ]
 }

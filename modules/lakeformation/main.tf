@@ -108,6 +108,7 @@ resource "aws_lakeformation_permissions" "crawler_cleaned_database" {
     name = "cleaned"
   }
 }
+
 resource "aws_lakeformation_permissions" "crawler_curated_table" {
   principal   = "${data.aws_ssm_parameter.curated_crawler_role_arn.value}"
   permissions = ["SELECT", "INSERT", "DESCRIBE"]
@@ -117,6 +118,7 @@ resource "aws_lakeformation_permissions" "crawler_curated_table" {
     name = "curated"
   }
 }
+
 resource "aws_lakeformation_permissions" "quicksight_curated_table" {
   principal   = "${data.aws_ssm_parameter.quicksight_role_arn.value}"
   permissions = ["SELECT", "INSERT", "DESCRIBE"]
