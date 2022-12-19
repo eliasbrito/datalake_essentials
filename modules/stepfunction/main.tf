@@ -11,7 +11,7 @@ resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
   "States": {
     "raw_to_cleaned": {
       "Type": "Task",
-      "Resource": "arn:aws:states:::glue:startJobRun",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
       "Parameters": {
         "JobName": "${data.aws_ssm_parameter.ssm_param_job_raw_to_cleaned_name.value}"
       },
@@ -27,7 +27,7 @@ resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
     },
     "cleaned_to_curated": {
       "Type": "Task",
-      "Resource": "arn:aws:states:::glue:startJobRun",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
       "Parameters": {
         "JobName": "${data.aws_ssm_parameter.ssm_param_job_cleaned_to_curated_name.value}"
       },
@@ -80,7 +80,12 @@ resource "aws_iam_policy" "statemachine_policy" {
       {
           "Sid": "VisualEditor0",
           "Effect": "Allow",
-          "Action": "glue:StartJobRun",
+          "Action": [
+              "glue:StartJobRun",
+              "glue:GetJobRun",
+              "glue:GetJobRuns",
+              "glue:BatchStopJobRun"
+          ],
           "Resource": [
               "arn:aws:glue:us-east-1:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_raw_to_cleaned_name.value}",
               "arn:aws:glue:us-east-1:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_cleaned_to_curated_name.value}"
