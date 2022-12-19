@@ -51,8 +51,6 @@ module "database_migration_service" {
     dms_replication_task_migration_type      = "${var.dms_replication_task_migration_type}" 
     dms_replication_task_name                = "${var.dms_replication_task_name}" 
     dms_replication_task_settings            = "${var.dms_replication_task_settings}" 
-    dms_replication_task_source_endpoint_arn = "${var.dms_replication_task_source_endpoint_arn}" 
     dms_replication_task_table_mappings      = "${var.dms_replication_task_table_mappings}" 
-    dms_replication_task_target_endpoint_arn = "${var.dms_replication_task_target_endpoint_arn}" 
     
 }

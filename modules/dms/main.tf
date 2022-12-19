@@ -88,15 +88,15 @@ resource "aws_dms_replication_instance" "dms_replication_instance" {
 # REPLICATION TASK
 resource "aws_dms_replication_task" "dms_replication_task" {
   migration_type            = "${var.dms_replication_task_migration_type}"
-  replication_instance_arn  = aws_dms_replication_instance.dms_replication_instance.replication_instance_arn
   replication_task_id       = "${var.dms_replication_task_name}"
   replication_task_settings = "${var.dms_replication_task_settings}"
-  source_endpoint_arn       = "${var.dms_replication_task_source_endpoint_arn}"
   table_mappings            = "${var.dms_replication_task_table_mappings}"
-
+  source_endpoint_arn       = aws_dms_endpoint.source_dms_endpoint.endpoint_arn
+  replication_instance_arn  = aws_dms_replication_instance.dms_replication_instance.replication_instance_arn
+  target_endpoint_arn       = aws_dms_endpoint.target_dms_endpoint.endpoint_arn
+  
   tags = {
     Name = "${var.dms_replication_task_name}"
   }
 
-  target_endpoint_arn = "${var.dms_replication_task_target_endpoint_arn}"
 }

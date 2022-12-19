@@ -53,6 +53,4 @@ variable dms_replication_instance_vpc_security_group_ids {}
 variable dms_replication_task_migration_type {}
 variable dms_replication_task_name {}
 variable dms_replication_task_settings {}
-variable dms_replication_task_source_endpoint_arn {}
 variable dms_replication_task_table_mappings {}
-variable dms_replication_task_target_endpoint_arn {}

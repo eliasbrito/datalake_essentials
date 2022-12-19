@@ -7,12 +7,12 @@
 variable source_dms_endpoint_database_name {
   description = "Name of the endpoint database"
   type        = string
-  default     = "source-test"
+  default     = "source-database"
 }
 variable source_dms_endpoint_name {
   description = "Database endpoint indetifier"
   type        = string
-  default     = "source-test-dms-endpoint"
+  default     = "source-dms-endpoint"
 }
 variable source_dms_endpoint_type {
   description = "Type of endpoint"
@@ -30,14 +30,14 @@ variable source_dms_endpoint_extra_connection_attributes {
   default     = ""
 }
 variable source_dms_endpoint_kms_key_arn {
-  description = "Database endpoint indetifier"
+  description = "ARN for the KMS key that will be used to encrypt the connection."
   type        = string
   default     = ""
 }
 variable source_dms_endpoint_password {
-  description = "Database endpoint indetifier"
+  description = "Password to be used to login to the endpoint database."
   type        = string
-  default     = "source-test"
+  default     = "source-endpoint-password"
 }
 variable source_dms_endpoint_port {
   description = "Port used by the endpoint database"
@@ -47,17 +47,17 @@ variable source_dms_endpoint_port {
 variable source_dms_endpoint_server_name {
   description = "Host name of the server"
   type        = string
-  default     = "source-test"
+  default     = "source-datalake-template-server"
 }
 variable source_dms_endpoint_ssl_mode {
-  description = "Database endpoint indetifier"
+  description = "SSL mode to use for the connection"
   type        = string
   default     = "none"
 }
 variable source_dms_endpoint_username {
-  description = "The replication instance identifier"
+  description = "User name to be used to login to the endpoint database"
   type        = string
-  default     = "source-test" 
+  default     = "source-endpoint-username" 
 }
 
 #########################################
@@ -66,12 +66,12 @@ variable source_dms_endpoint_username {
 variable target_dms_endpoint_database_name {
   description = "Name of the endpoint database"
   type        = string
-  default     = "target-test"
+  default     = "target-database"
 }
 variable target_dms_endpoint_name {
   description = "Database endpoint indetifier"
   type        = string
-  default     = "target-test-dms-endpoint"
+  default     = "target-dms-endpoint"
 }
 variable target_dms_endpoint_type {
   description = "Type of endpoint"
@@ -89,14 +89,14 @@ variable target_dms_endpoint_extra_connection_attributes {
   default     = ""
 }
 variable target_dms_endpoint_kms_key_arn {
-  description = "Database endpoint indetifier"
+  description = "ARN for the KMS key that will be used to encrypt the connection."
   type        = string
   default     = ""
 }
 variable target_dms_endpoint_password {
-  description = "Database endpoint indetifier"
+  description = "Password to be used to login to the endpoint database."
   type        = string
-  default     = "target-test"
+  default     = "target-endpoint-password"
 }
 variable target_dms_endpoint_port {
   description = "Port used by the endpoint database"
@@ -106,17 +106,17 @@ variable target_dms_endpoint_port {
 variable target_dms_endpoint_server_name {
   description = "Host name of the server"
   type        = string
-  default     = "target-test"
+  default     = "target-datalake-template-server"
 }
 variable target_dms_endpoint_ssl_mode {
-  description = "Database endpoint indetifier"
+  description = "SSL mode to use for the connection"
   type        = string
   default     = "none"
 }
 variable target_dms_endpoint_username {
-  description = "The replication instance identifier"
+  description = "User name to be used to login to the endpoint database"
   type        = string
-  default     = "target-test" 
+  default     = "target-endpoint-username" 
 }
 #########################################
 ####   REPLICATION SUBNET GROUP    ######
@@ -129,17 +129,17 @@ variable dms_replication_subnet_group_description {
 variable dms_replication_subnet_group_name {
   description = "The name for the replication subnet group"
   type        = string
-  default     = "test-dms-replication-subnet-group"
+  default     = "dms-replication-subnet-group"
 }
 variable dms_replication_subnet_id_0 {
   description = "A list of the EC2 subnet IDs for the subnet group"
   type        = string
-  default     = "subnet-0dd33cf13d038b363"
+  default     = "subnet-03023afcc3e1fbcf2"
 }
 variable dms_replication_subnet_id_1 {
   description = "A list of the EC2 subnet IDs for the subnet group"
   type        = string
-  default     = "subnet-01806aaca2778c2c0"
+  default     = "subnet-0adf516420c86a86a"
 }
 
 
@@ -194,12 +194,12 @@ variable dms_replication_instance_class {
 variable dms_replication_instance_name {
   description = "The replication instance identifier"
   type        = string
-  default     = "test-dms-replication-instance"
+  default     = "dms-replication-instance"
 }
 variable dms_replication_instance_vpc_security_group_ids {
   description = " A list of VPC security group IDs to be used with the replication instance"
   type        = string
-  default     = "sg-084d37975464c9bf6"
+  default     = "sg-000816901f1e3d7a0"
 }
 
 
@@ -214,25 +214,15 @@ variable dms_replication_task_migration_type {
 variable dms_replication_task_name {
   description = "The replication task identifier"
   type        = string
-  default     = "test-dms-replication-task"
+  default     = "dms-replication-task"
 }
 variable dms_replication_task_settings {
   description = "An escaped JSON string that contains the task settings"
   type        = string
   default     = ""
 }
-variable dms_replication_task_source_endpoint_arn {
-  description = "The arn string that uniquely identifies the source endpoint"
-  type        = string
-  default     = "arn:aws:dms:us-east-1:435225306711:endpoint:AOCLD5ASOE7ETMDU7UFJKWQEWP2ZU2XFGOUFTKQ"
-}
 variable dms_replication_task_table_mappings {
   description = "An escaped JSON string that contains the table mappings"
   type        = string
   default     = "{\"rules\":[{\"rule-type\":\"selection\",\"rule-id\":\"1\",\"rule-name\":\"1\",\"object-locator\":{\"schema-name\":\"%\",\"table-name\":\"%\"},\"rule-action\":\"include\"}]}"
-}
-variable dms_replication_task_target_endpoint_arn {
-  description = " The arn string that uniquely identifies the target endpoint"
-  type        = string
-  default     = "arn:aws:dms:us-east-1:435225306711:endpoint:GBCGIBKQZM4YWLFZFJKXDROFKEEERWDSFF37XXQ"
 }
