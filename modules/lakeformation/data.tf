@@ -13,3 +13,18 @@ data "aws_ssm_parameter" "curated_bucket_arn"{
 data "aws_ssm_parameter" "lakeformation_role_arn"{
     name = "/${module.workspace.environment}/lakeformation-role/arn"
 }
+data "aws_ssm_parameter" "cleaned_crawler_role_arn"{
+    name = "/${module.workspace.environment}/cleaned-crawler-role/arn"
+}
+data "aws_ssm_parameter" "curated_crawler_role_arn"{
+    name = "/${module.workspace.environment}/curated-crawler-role/arn"
+}
+data "aws_ssm_parameter" "job_raw_to_cleaned_role_arn"{
+    name = "/${module.workspace.environment}/job_raw_to_cleaned-role/arn"
+}
+data "aws_ssm_parameter" "job_cleaned_to_curated_role_arn"{
+    name = "/${module.workspace.environment}/job_cleaned_to_curated-role/arn"
+}
+data "aws_ssm_parameter" "quicksight_role_arn"{
+    name = "/${module.workspace.environment}/quicksight-role/arn"
+}
