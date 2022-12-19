@@ -6,7 +6,7 @@ module "workspace" {
 resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
     definition    = jsonencode(
         {
-  "Comment": "A description of my state machine",
+  "Comment": "Stepfunction criado pelo modulo datalake",
   "StartAt": "raw_to_cleaned",
   "States": {
     "raw_to_cleaned": {
