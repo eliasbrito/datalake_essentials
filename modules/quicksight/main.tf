@@ -8,6 +8,10 @@ module "workspace" {
 #############################################
 # RESOURCES
 #############################################
+
+
+# ATHENA WORKGROUP
+
 resource "aws_athena_workgroup" "work_group_datalake_template" {
   name = "${var.organization_prefix}-${var.athena_workgroup_name}-${module.workspace.environment}"
   force_destroy = true
@@ -17,13 +21,29 @@ resource "aws_athena_workgroup" "work_group_datalake_template" {
     
     result_configuration {
       
-      output_location = "s3://${var.support_bucket_prefix}/${var.athena_output}"
+      output_location = "s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/${var.athena_output}"
     }
     
   }
   
 }
 
+
+# QUICKSIGHT GROUPS
+resource "aws_quicksight_group" "quicksight_groups" {
+  count      = length(var.group_prefix)
+  group_name = "${var.group_prefix[count.index]}-${var.organization_prefix}-${module.workspace.environment}"
+}
+
+# QUICKSIGHT MEMBERS GROUP
+resource "aws_quicksight_group_membership" "quicksight_members_group" {
+  count       = length(var.member_name)
+  group_name  = "${var.member_name[count.index].group}-${var.organization_prefix}-${module.workspace.environment}"
+  member_name = "${var.member_name[count.index].username}"
+  
+}
+
+# QUICKSIGHT DATA SOURCE
 resource "aws_quicksight_data_source" "data_source_quicksight" {
   data_source_id = "002939123w221772"
   name           = "${var.organization_prefix}-quicksight-${module.workspace.environment}"
@@ -45,14 +65,15 @@ resource "aws_quicksight_data_source" "data_source_quicksight" {
         "quicksight:UpdateDataSource",
         "quicksight:UpdateDataSourcePermissions",
     ]    
-      principal = "arn:aws:quicksight:us-east-1:${var.account_id}:user/default/${var.member_name[count.index].e-mail}"
+      principal = "arn:aws:quicksight:${var.aws_region}:${var.account_id}:user/default/${var.member_name[count.index].username}"
     }
 
   type = "ATHENA"
 }
 
+# QUICKSIGHT DATASET
 resource "awscc_quicksight_data_set" "datalake_template_dataset" {
-  name = "datalake-template-dataset-dev"
+  name = "${var.organization_prefix}-dataset-${module.workspace.environment}"
   aws_account_id = "${var.account_id}"
   data_set_id = "lksdasd0-21312sdal-2131lsl"
   import_mode = "SPICE"
@@ -72,16 +93,16 @@ resource "awscc_quicksight_data_set" "datalake_template_dataset" {
           "quicksight:ListIngestions",
           "quicksight:UpdateDataSetPermissions",
         ]
-        principal = "arn:aws:quicksight:us-east-1:${var.account_id}:user/default/${var.member_name[count.index].e-mail}"
+        principal = "arn:aws:quicksight:${var.aws_region}:${var.account_id}:user/default/${var.member_name[count.index].username}"
       },
         ] 
   physical_table_map = {
     athena = {
       relational_table = {
         data_source_arn = aws_quicksight_data_source.data_source_quicksight[count.index].arn
-        name = data.aws_ssm_parameter.curated_crawler_name.value
-        catalog = "AwsDataCatalog"
-        schema  = "${var.athena_table}"
+        name = "${var.athena_table}"
+        catalog = "${var.aws_data_catalog}"
+        schema  = data.aws_ssm_parameter.curated_crawler_name.value
         input_columns = "${var.table_schema_dataset}"
 
     }
@@ -89,21 +110,7 @@ resource "awscc_quicksight_data_set" "datalake_template_dataset" {
   }
 }
 
-  
-  
-
-resource "aws_quicksight_group" "quicksight_groups" {
-  count      = length(var.group_prefix)
-  group_name = "${var.group_prefix[count.index]}-${var.organization_prefix}-${module.workspace.environment}"
-}
-
-resource "aws_quicksight_group_membership" "quicksight_members_group" {
-  count       = length(var.member_name)
-  group_name  = "${var.member_name[count.index].group}-${var.organization_prefix}-${module.workspace.environment}"
-  member_name = "${var.member_name[count.index].e-mail}"
-  
-}
-
+# QUICKSIGHT IAM POLICY
 resource "aws_iam_policy" "data_source_quicksight_policy" {
   name        = "${var.organization_prefix}-quicksight-${module.workspace.environment}-policy"
   path        = "/"
@@ -123,8 +130,8 @@ resource "aws_iam_policy" "data_source_quicksight_policy" {
             ],
             "Effect": "Allow",
             "Resource": [
-                "arn:aws:s3:::${var.support_bucket_prefix}",
-                "arn:aws:s3:::gsantos-datalake-template"
+                "${data.aws_ssm_parameter.ssm_param_curated_bucket_arn.value}",
+                "${data.aws_ssm_parameter.ssm_param_support_bucket_arn.value}"
             ]
         },
         {
@@ -134,8 +141,8 @@ resource "aws_iam_policy" "data_source_quicksight_policy" {
             ],
             "Effect": "Allow",
             "Resource": [
-                "arn:aws:s3:::${var.support_bucket_prefix}/*",
-                "arn:aws:s3:::gsantos-datalake-template/*"
+                "${data.aws_ssm_parameter.ssm_param_curated_bucket_arn.value}/*",
+                "${data.aws_ssm_parameter.ssm_param_support_bucket_arn.value}/*"
             ]
         },
         {
@@ -145,8 +152,8 @@ resource "aws_iam_policy" "data_source_quicksight_policy" {
             ],
             "Effect": "Allow",
             "Resource": [
-                "arn:aws:s3:::${var.support_bucket_prefix}",
-                "arn:aws:s3:::gsantos-datalake-template"
+                "${data.aws_ssm_parameter.ssm_param_curated_bucket_arn.value}",
+                "${data.aws_ssm_parameter.ssm_param_support_bucket_arn.value}"
             ]
         },
         {
@@ -157,8 +164,8 @@ resource "aws_iam_policy" "data_source_quicksight_policy" {
                 "s3:ListMultipartUploadParts"
             ],
             "Resource": [
-                "arn:aws:s3:::${var.support_bucket_prefix}/*",
-                "arn:aws:s3:::gsantos-datalake-template/*"
+                "${data.aws_ssm_parameter.ssm_param_curated_bucket_arn.value}/*",
+                "${data.aws_ssm_parameter.ssm_param_support_bucket_arn.value}/*"
             ]
         }
     ]
@@ -181,7 +188,7 @@ resource "aws_iam_role" "data_source_quicksight_execution_role" {
     ]
   })  
 }
-
+# QUICKSIGHT ATACH POLICY IN ROLE
 resource "aws_iam_role_policy_attachment" "data_source_quicksight_role" {
   role       = "${var.role_quicksight}"
   policy_arn = aws_iam_policy.data_source_quicksight_policy.arn
