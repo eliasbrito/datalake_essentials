@@ -111,6 +111,9 @@ resource "null_resource" "entry_point_in_s3" {
   provisioner "local-exec" {
     command = "aws s3 cp src/script_job_cleaned_to_curated.py s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/job_cleaned_to_curated/"
   }
+  triggers = {
+    time = timestamp()
+  }
 }
 
 #------------------------------------------------------------------------------
