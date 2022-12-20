@@ -134,12 +134,12 @@ variable dms_replication_subnet_group_name {
 variable dms_replication_subnet_id_0 {
   description = "A list of the EC2 subnet IDs for the subnet group"
   type        = string
-  default     = "subnet-03023afcc3e1fbcf2"
+  default     = ""
 }
 variable dms_replication_subnet_id_1 {
   description = "A list of the EC2 subnet IDs for the subnet group"
   type        = string
-  default     = "subnet-0adf516420c86a86a"
+  default     = ""
 }
 
 
@@ -199,7 +199,7 @@ variable dms_replication_instance_name {
 variable dms_replication_instance_vpc_security_group_ids {
   description = " A list of VPC security group IDs to be used with the replication instance"
   type        = string
-  default     = "sg-000816901f1e3d7a0"
+  default     = ""
 }
 
 
