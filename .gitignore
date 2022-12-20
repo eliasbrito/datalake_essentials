@@ -48,3 +48,22 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Serverless Framework files
+.serverless/
+
+# Terraform state folder and files
+.terraform/
+.terraform.*
+builds/
+builds/*
+errored.tfstate
+
+.vscode**
+solvimmSquadCredentials.sh
+.private/
+# .tfstate files
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
