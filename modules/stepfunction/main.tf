@@ -21,7 +21,7 @@ resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
       "Type": "Task",
       "Next": "ChoiceCleaned",
       "Parameters": {
-        "Name": "cleaned_dev"
+        "Name": "${data.aws_ssm_parameter.ssm_param_cleaned_crawler_name.value}"
       },
       "Resource": "arn:aws:states:::aws-sdk:glue:getCrawler",
       "ResultPath": "$.CrawlerResult"
@@ -63,7 +63,7 @@ resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
     "GetCuratedCrawler": {
       "Type": "Task",
       "Parameters": {
-        "Name": "curated_dev"
+        "Name": "${data.aws_ssm_parameter.ssm_param_curated_crawler_name.value}"
       },
       "Resource": "arn:aws:states:::aws-sdk:glue:getCrawler",
       "ResultPath": "$.CrawlerResult",
