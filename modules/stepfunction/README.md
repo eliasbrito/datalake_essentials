@@ -1,15 +1,15 @@
-## Intro
+# Intro
 Módule that creates a stepfunction wich contais two glue jobs and two glue crawlers, each one beeing a pair from cleaned and curated layers(raw_to_cleaned job and cleaned crawler, cleaned_to_curated job and curated crawler)
 
 It gets the job's and crawler's parameters from parameter store in data.tf file
 
-## Parameters
+# Parameters
 No parameters are needed, but there are some optional parameter such as:
 
-#### definition: The stepfunction definition. It need to be into jsondecode().
+#### definition: The stepfunction definition. It needs to be into jsondecode().
 
 #### name: The name of stepfunction, wich default is "datalake-stepfunctions-${module.workspace.environment}"
 
-#### role_arn: Arn of IAM that should be associated wich the stepfunction
+#### role_arn: Arn of IAM role that should be associated wich the stepfunction
 
 #### type: Type of stepfunction(STANDARD or EXPRESS). default:STANDARD
