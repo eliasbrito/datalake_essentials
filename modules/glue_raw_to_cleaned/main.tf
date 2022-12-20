@@ -13,6 +13,9 @@ locals {
   role_arn = var.role_arn==""?aws_iam_role.role_raw_to_cleaned[0].arn:var.role_arn
 }
 
+#------------------------------------------------------------------------------
+# Role - Policy
+#------------------------------------------------------------------------------
 resource "aws_iam_role" "role_raw_to_cleaned" {
   count = var.role_arn==""?1:0
   name = "role_raw_to_cleaned"
@@ -80,6 +83,9 @@ resource "aws_iam_role_policy_attachment" "statemachine_attachment" {
   policy_arn = aws_iam_policy.policy[0].arn
 }
 
+#------------------------------------------------------------------------------
+# Glue Job
+#------------------------------------------------------------------------------
 resource "aws_glue_job" "glue_job" {
   name               = "${module.workspace.organization}-${var.name}-${var.aws_region}-${data.aws_caller_identity.current.account_id}-${module.workspace.environment}"
   role_arn           = local.role_arn
@@ -108,7 +114,9 @@ resource "null_resource" "entry_point_in_s3" {
   }
 }
 
-
+#------------------------------------------------------------------------------
+# Parameter
+#------------------------------------------------------------------------------
 resource "aws_ssm_parameter" "job_raw_to_cleaned_name" {
   name  = "/${module.workspace.environment}/job-raw-to-cleaned/name"
   type  = "String"
