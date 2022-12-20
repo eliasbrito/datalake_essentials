@@ -5,46 +5,103 @@ module "workspace" {
 
 resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
     definition    = jsonencode(
-        {
+{
   "Comment": "Stepfunction criado pelo modulo datalake",
   "StartAt": "raw_to_cleaned",
   "States": {
-    "raw_to_cleaned": {
-      "Type": "Task",
-      "Resource": "arn:aws:states:::glue:startJobRun.sync",
-      "Parameters": {
-        "JobName": "${data.aws_ssm_parameter.ssm_param_job_raw_to_cleaned_name.value}"
-      },
-      "Next": "cleaned_crawler"
-    },
     "cleaned_crawler": {
-      "Type": "Task",
+      "Next": "GetCleanedCrawler",
       "Parameters": {
         "Name": "${data.aws_ssm_parameter.ssm_param_cleaned_crawler_name.value}"
       },
       "Resource": "arn:aws:states:::aws-sdk:glue:startCrawler",
-      "Next": "cleaned_to_curated"
+      "Type": "Task"
+    },
+    "GetCleanedCrawler": {
+      "Type": "Task",
+      "Next": "ChoiceCleaned",
+      "Parameters": {
+        "Name": "cleaned_dev"
+      },
+      "Resource": "arn:aws:states:::aws-sdk:glue:getCrawler",
+      "ResultPath": "$.CrawlerResult"
+    },
+    "ChoiceCleaned": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Not": {
+            "Variable": "$.CrawlerResult.Crawler.State",
+            "StringEquals": "READY"
+          },
+          "Next": "WaitCleaned"
+        }
+      ],
+      "Default": "cleaned_to_curated"
+    },
+    "WaitCleaned": {
+      "Type": "Wait",
+      "Seconds": 30,
+      "Next": "GetCleanedCrawler"
     },
     "cleaned_to_curated": {
-      "Type": "Task",
-      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Next": "curated_crawler",
       "Parameters": {
         "JobName": "${data.aws_ssm_parameter.ssm_param_job_cleaned_to_curated_name.value}"
       },
-      "Next": "curated_crawler"
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Type": "Task"
     },
     "curated_crawler": {
-      "Type": "Task",
-      "End": true,
       "Parameters": {
         "Name": "${data.aws_ssm_parameter.ssm_param_curated_crawler_name.value}"
       },
-      "Resource": "arn:aws:states:::aws-sdk:glue:startCrawler"
+      "Resource": "arn:aws:states:::aws-sdk:glue:startCrawler",
+      "Type": "Task",
+      "Next": "GetCuratedCrawler"
+    },
+    "GetCuratedCrawler": {
+      "Type": "Task",
+      "Parameters": {
+        "Name": "curated_dev"
+      },
+      "Resource": "arn:aws:states:::aws-sdk:glue:getCrawler",
+      "ResultPath": "$.CrawlerResult",
+      "Next": "Choice"
+    },
+    "Choice": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Not": {
+            "Variable": "$.CrawlerResult.Crawler.State",
+            "StringEquals": "READY"
+          },
+          "Next": "WaitCurated"
+        }
+      ],
+      "Default": "Success"
+    },
+    "Success": {
+      "Type": "Succeed"
+    },
+    "WaitCurated": {
+      "Type": "Wait",
+      "Seconds": 30,
+      "Next": "GetCuratedCrawler"
+    },
+    "raw_to_cleaned": {
+      "Next": "cleaned_crawler",
+      "Parameters": {
+        "JobName": "${data.aws_ssm_parameter.ssm_param_job_raw_to_cleaned_name.value}"
+      },
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Type": "Task"
     }
   }
 }
     )
-    name          = "${var.name}"
+    name          = "${var.name}-${module.workspace.environment}"
     role_arn      = aws_iam_role.statemachine_role.arn
     type          = "${var.type}"
 }
@@ -112,3 +169,9 @@ resource "aws_iam_role_policy_attachment" "statemachine_attachment" {
   role       = aws_iam_role.statemachine_role.name
   policy_arn = aws_iam_policy.statemachine_policy.arn
 }
+
+
+
+
+
+

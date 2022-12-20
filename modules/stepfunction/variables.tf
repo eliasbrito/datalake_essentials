@@ -1,7 +1,7 @@
 variable "name" {
   description = "Name of the stepfunction"
   type        = string
-  default     = "statemachine-dev"
+  default     = "datalake-stepfunctions"
 }
 
 variable "type" {
