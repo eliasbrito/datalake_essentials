@@ -18,6 +18,37 @@ variable "aws_data_catalog" {
   default = "AwsDataCatalog"
   
 }
+
+variable "permissions_datasource" {
+  type = list(string)
+  default = [
+        "quicksight:DeleteDataSource",
+        "quicksight:DescribeDataSource",
+        "quicksight:DescribeDataSourcePermissions",
+        "quicksight:PassDataSource",
+        "quicksight:UpdateDataSource",
+        "quicksight:UpdateDataSourcePermissions",
+    ]
+  
+}
+
+variable "permissions_dataset" {
+  type = list(string)
+  default = [
+          "quicksight:PassDataSet",
+          "quicksight:DescribeIngestion",
+          "quicksight:CreateIngestion",
+          "quicksight:UpdateDataSet",
+          "quicksight:DeleteDataSet",
+          "quicksight:DescribeDataSet",
+          "quicksight:CancelIngestion",
+          "quicksight:DescribeDataSetPermissions",
+          "quicksight:ListIngestions",
+          "quicksight:UpdateDataSetPermissions",
+        ]
+  
+}
+
 variable "athena_workgroup_name" {}
 
 variable "athena_output" {}
