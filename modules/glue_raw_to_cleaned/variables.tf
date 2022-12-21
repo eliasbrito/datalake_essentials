@@ -9,7 +9,7 @@ variable "aws_region" {
 
 variable "role_arn" {
   default = ""
-  type=string
+  type=string 
 }
 
 variable "script_location" {}

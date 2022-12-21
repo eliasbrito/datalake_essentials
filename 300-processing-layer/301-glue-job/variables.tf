@@ -49,6 +49,15 @@ variable "bookmark_cleaned_to_curated" {
 }
 
 
+variable "role_arn_raw_to_cleaned" {
+  default = ""
+  type=string
+}
+variable "role_arn_cleaned_to_curated" {
+  default = ""
+  type=string
+}
+
 
 
 
