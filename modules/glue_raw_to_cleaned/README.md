@@ -33,7 +33,7 @@ This template create a Glue job.
     bookmark        = "${var.bookmark_raw_to_cleaned}"
     role_arn        = "${var.role_arn_raw_to_cleaned}"
   }
-
+  ```
 ## **Inputs**
 
 These inputs must be filled according to the usage case.
