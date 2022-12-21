@@ -3,13 +3,13 @@ Módule that creates a stepfunction wich contais two glue jobs and two glue craw
 
 It gets the job's and crawler's parameters from parameter store in data.tf file
 
-# Parameters
+## **Parameters**
 No parameters are needed, but there are some optional parameter such as:
 
-#### definition: The stepfunction definition. It needs to be into jsondecode().
+| Name | Description | Type | Default |
+|------|-------------|------|:---------:|
+| definition | The stepfunction definition. It needs to be into jsondecode() | `json` | See main.tf file |
+| name | The name of stepfunction | `string` | `datalake-stepfunctions-${module.workspace.environment}` |
+| role_arn | Arn of IAM role that should be associated wich the stepfunction | `json` | See main.tf |
+| type |  Type of stepfunction(STANDARD or EXPRESS) | `string` | `STANDARD` |
 
-#### name: The name of stepfunction, wich default is "datalake-stepfunctions-${module.workspace.environment}"
-
-#### role_arn: Arn of IAM role that should be associated wich the stepfunction
-
-#### type: Type of stepfunction(STANDARD or EXPRESS). default:STANDARD
