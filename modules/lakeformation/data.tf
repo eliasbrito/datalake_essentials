@@ -28,3 +28,15 @@ data "aws_ssm_parameter" "job_cleaned_to_curated_role_arn"{
 data "aws_ssm_parameter" "quicksight_role_arn"{
     name = "/${module.workspace.environment}/quicksight-role/arn"
 }
+data "aws_ssm_parameter" "cleaned_table_name"{
+    name = "/${module.workspace.environment}/cleaned-table/name"
+}
+data "aws_ssm_parameter" "cleaned_database_name"{
+    name = "/${module.workspace.environment}/cleaned-database/name"
+}
+data "aws_ssm_parameter" "curated_table_name"{
+    name = "/${module.workspace.environment}/curated-table/name"
+}
+data "aws_ssm_parameter" "curated_database_name"{
+    name = "/${module.workspace.environment}/curated-database/name"
+}

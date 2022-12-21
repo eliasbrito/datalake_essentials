@@ -99,13 +99,13 @@ resource "aws_lakeformation_permissions" "quicksight_curated_bucket" {
 # ######################################################################################################################
 # # ALLOWING THE SERVICES TO ACCESS GLUE CATALOG DATABASES AND/OR TABLES
 # ######################################################################################################################
-resource "aws_lakeformation_permissions" "crawler_cleaned_database" {
+resource "aws_lakeformation_permissions" "crawler_cleaned_table" {
   principal   = "${data.aws_ssm_parameter.cleaned_crawler_role_arn.value}"
   permissions = ["SELECT", "INSERT", "DESCRIBE"]
 
   table {
-    database_name = "cleaned_${module.workspace.environment}"
-    name = "cleaned"
+    database_name = "${data.aws_ssm_parameter.cleaned_database_name.value}"
+    name = "${data.aws_ssm_parameter.cleaned_table_name.value}"
   }
 }
 
@@ -114,8 +114,8 @@ resource "aws_lakeformation_permissions" "crawler_curated_table" {
   permissions = ["SELECT", "INSERT", "DESCRIBE"]
 
   table {
-    database_name = "curated_${module.workspace.environment}"
-    name = "curated"
+    database_name = "${data.aws_ssm_parameter.curated_database_name.value}"
+    name = "${data.aws_ssm_parameter.curated_table_name.value}"
   }
 }
 
@@ -124,7 +124,7 @@ resource "aws_lakeformation_permissions" "quicksight_curated_table" {
   permissions = ["SELECT", "INSERT", "DESCRIBE"]
 
   table {
-    database_name = "curated_${module.workspace.environment}"
-    name = "curated"
+    database_name = "${data.aws_ssm_parameter.curated_database_name.value}"
+    name = "${data.aws_ssm_parameter.curated_table_name.value}"
   }
 }
