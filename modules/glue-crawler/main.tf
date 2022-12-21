@@ -18,7 +18,6 @@ resource "aws_glue_catalog_database" "cleaned_database" {
 resource "aws_glue_catalog_database" "curated_database" {
   name = "${var.curated_crawler_database}_${module.workspace.environment}"
 }
-
 # ######################################################################################################################
 # # CLEANED CRAWLER
 # ######################################################################################################################
@@ -74,4 +73,31 @@ resource "aws_ssm_parameter" "curated_crawler_name" {
   name  = "/${module.workspace.environment}/curated-crawler/name"
   type  = "String"
   value = aws_glue_crawler.curated_crawler.name
+}
+
+# ######################################################################################################################
+# # DATABASE NAME AND TABLE NAME - PARAMETERS
+# ######################################################################################################################
+# CLEANED
+resource "aws_ssm_parameter" "cleaned_database_name" {
+  name  = "/${module.workspace.environment}/cleaned-database/name"
+  type  = "String"
+  value = "cleaned_${module.workspace.environment}"
+}
+resource "aws_ssm_parameter" "cleaned_table_name" {
+  name  = "/${module.workspace.environment}/cleaned-table/name"
+  type  = "String"
+  value = "cleaned"
+}
+
+# CURATED
+resource "aws_ssm_parameter" "curated_database_name" {
+  name  = "/${module.workspace.environment}/curated-database/name"
+  type  = "String"
+  value = "curated_${module.workspace.environment}"
+}
+resource "aws_ssm_parameter" "curated_table_name" {
+  name  = "/${module.workspace.environment}/curated-table/name"
+  type  = "String"
+  value = "curated"
 }
