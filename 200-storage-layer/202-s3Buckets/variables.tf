@@ -1,6 +1,13 @@
 #------------------------------------------------------------------------------
 # Variables
 #------------------------------------------------------------------------------
+variable "aws_region" {
+  description = "The AWS region to work in"
+  type        = string
+  default     = "us-east-1"
+}
+
+# BUCKET NAME
 variable "logging_bucket_prefix" {
   description = "Logging bucket name"
   type        = string
@@ -25,4 +32,27 @@ variable "curated_bucket_prefix" {
   description = "Curated bucket name"
   type        = string
   default     = "curated"
+}
+
+
+# VERSIONING
+variable support_enable_versioning {
+  description = "Enable Versioning"
+  type        = string
+  default     = "Enabled"
+}
+variable raw_enable_versioning {
+  description = "Enable Versioning"
+  type        = string
+  default     = "Enabled"
+}
+variable cleaned_enable_versioning {
+  description = "Enable Versioning"
+  type        = string
+  default     = "Enabled"
+}
+variable curated_enable_versioning {
+  description = "Enable Versioning"
+  type        = string
+  default     = "Enabled"
 }

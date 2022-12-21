@@ -19,7 +19,7 @@ resource "aws_iam_role" "cleaned_crawler_role" {
 }
 
 resource "aws_iam_policy" "cleaned_crawler_policy" {
-  name        = "cleaned_bucket_policy_${module.workspace.environment}"
+  name        = "${var.cleaned_crawler_name}_policy_${module.workspace.environment}"
   path        = "/"
   description = "The ${module.workspace.organization} cleaned bucket crawler policy."
   policy      = <<EOT
@@ -135,7 +135,7 @@ resource "aws_iam_role" "curated_crawler_role" {
 }
 
 resource "aws_iam_policy" "curated_crawler_policy" {
-  name        = "curated_bucket_policy_${module.workspace.environment}"
+  name        = "${var.curated_crawler_name}_policy_${module.workspace.environment}"
   path        = "/"
   description = "The ${module.workspace.organization} curated bucket crawler policy."
   policy      = <<EOT

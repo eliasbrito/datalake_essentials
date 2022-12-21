@@ -98,7 +98,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "s3_bucket_support
 resource "aws_s3_bucket_versioning" "s3_bucket_support_versioning_config" {
   bucket = aws_s3_bucket.s3_bucket_support.id
   versioning_configuration {
-    status = "Enabled"
+    status = "${var.support_enable_versioning}"
   }
 }
 
@@ -151,7 +151,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "s3_bucket_raw_ser
 resource "aws_s3_bucket_versioning" "s3_bucket_raw_versioning_config" {
   bucket = aws_s3_bucket.s3_bucket_raw.id
   versioning_configuration {
-    status = "Enabled"
+    status = "${var.raw_enable_versioning}"
   }
 }
 
@@ -204,7 +204,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "s3_bucket_cleaned
 resource "aws_s3_bucket_versioning" "s3_bucket_cleaned_versioning_config" {
   bucket = aws_s3_bucket.s3_bucket_cleaned.id
   versioning_configuration {
-    status = "Enabled"
+    status = "${var.cleaned_enable_versioning}"
   }
 }
 
@@ -258,7 +258,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "s3_bucket_curated
 resource "aws_s3_bucket_versioning" "s3_bucket_curated_versioning_config" {
   bucket = aws_s3_bucket.s3_bucket_curated.id
   versioning_configuration {
-    status = "Enabled"
+    status = "${var.curated_enable_versioning}"
   }
 }
 
