@@ -21,7 +21,7 @@ This template create a quicksight.
 
 
 - Exemple to execute `main.tf` locate in 500-visualization-layer
-  ```
+ <pre>
   module "quicksight" {
   source                   = "../../modules/quicksight"  
   account_id               = "${data.aws_caller_identity.current.account_id}"
@@ -33,7 +33,8 @@ This template create a quicksight.
   athena_table             = "${var.athena_table}"
   permissions_datasource   = "${var.permissions_datasource}"
   permissions_dataset      = "${var.permissions_dataset}"
-  }
+  }</pre>
+  
 
 ## **Inputs**
 
