@@ -72,7 +72,4 @@ solvimmSquadCredentials.sh
 .terraform.lock.hcl
 terraform.tfvars
 
-#venv
-venv
-
 **credentials.sh
