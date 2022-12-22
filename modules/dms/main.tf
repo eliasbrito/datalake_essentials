@@ -15,7 +15,7 @@ data "aws_caller_identity" "current" {}
 # SOURCE ENDPOINT
 resource "aws_dms_endpoint" "source_dms_endpoint" {
   database_name               = "${var.source_dms_endpoint_database_name}"
-  endpoint_id                 = "${module.workspace.organization}-${var.source_dms_endpoint_name}-${module.workspace.environment}"
+  endpoint_id                 = "${var.source_dms_endpoint_name}"
   endpoint_type               = "${var.source_dms_endpoint_type}"
   engine_name                 = "${var.source_dms_endpoint_engine_name}"
   extra_connection_attributes = "${var.source_dms_endpoint_extra_connection_attributes}"
@@ -32,7 +32,7 @@ resource "aws_dms_endpoint" "source_dms_endpoint" {
 # TARGET ENDPOINT
 resource "aws_dms_endpoint" "target_dms_endpoint" {
   database_name               = "${var.target_dms_endpoint_database_name}"
-  endpoint_id                 = "${module.workspace.organization}-${var.target_dms_endpoint_name}-${module.workspace.environment}"
+  endpoint_id                 = "${var.target_dms_endpoint_name}"
   endpoint_type               = "${var.target_dms_endpoint_type}"
   engine_name                 = "${var.target_dms_endpoint_engine_name}"
   extra_connection_attributes = "${var.target_dms_endpoint_extra_connection_attributes}"

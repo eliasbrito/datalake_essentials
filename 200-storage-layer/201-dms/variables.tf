@@ -30,12 +30,12 @@ variable source_dms_endpoint_extra_connection_attributes {
   default     = ""
 }
 variable source_dms_endpoint_kms_key_arn {
-  description = "ARN for the KMS key that will be used to encrypt the connection."
+  description = "ARN for the KMS key that will be used to encrypt the connection"
   type        = string
   default     = ""
 }
 variable source_dms_endpoint_password {
-  description = "Password to be used to login to the endpoint database."
+  description = "Password to be used to login to the endpoint database"
   type        = string
   default     = "source-endpoint-password"
 }
@@ -122,7 +122,7 @@ variable target_dms_endpoint_username {
 ####   REPLICATION SUBNET GROUP    ######
 #########################################
 variable dms_replication_subnet_group_description {
-  description = "Test replication subnet group"
+  description = "Subnet Group description"
   type        = string
   default     = "none"
 }
