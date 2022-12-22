@@ -49,9 +49,18 @@ variable "permissions_dataset" {
   
 }
 
-variable "athena_workgroup_name" {}
+variable "athena_workgroup_name" {
+  description = "The athena workgroup"
+  type  = string
+  default = "athena-workgroup"
+}
 
-variable "athena_output" {}
+
+variable "athena_output" {
+  type = string
+  description = "Folder to save results of athena"
+  default = "aws-athena-query-results"
+}
 
 variable "group_prefix" {}
 
@@ -61,4 +70,7 @@ variable "account_id" {}
 
 variable "table_schema_dataset"{}
 
-variable "athena_table" {}
+variable "athena_table" {
+  description = "Table for connection in quicksight"
+  default = "curated"
+}
