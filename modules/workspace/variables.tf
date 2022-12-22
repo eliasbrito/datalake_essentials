@@ -5,7 +5,7 @@ variable "workspace_name" {
 
 variable "organization" {
   type    = string
-  default = "datalake-template"
+  default = "nome-cliente"
 }
 
 variable "context" {
