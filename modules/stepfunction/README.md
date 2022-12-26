@@ -13,3 +13,6 @@ No parameters are needed, but there are some optional parameter such as:
 | role_arn | Arn of IAM role that should be associated wich the stepfunction | `json` | See main.tf |
 | type |  Type of stepfunction(STANDARD or EXPRESS) | `string` | `STANDARD` |
 
+## **Obs:**
+If you don't wanna use us-east-1 as your deploy region, change the default value of "aws_region" in variables.tf file
+

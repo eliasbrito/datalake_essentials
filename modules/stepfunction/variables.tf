@@ -5,7 +5,11 @@ variable "name" {
 }
 
 variable "type" {
-  description = "type of stepfunction"
+  description = "Type of stepfunction"
   type        = string
   default     = "STANDARD"
+}
+
+variable "aws_region" {
+  default = "us-east-1"
 }

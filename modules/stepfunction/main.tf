@@ -67,9 +67,9 @@ resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
       },
       "Resource": "arn:aws:states:::aws-sdk:glue:getCrawler",
       "ResultPath": "$.CrawlerResult",
-      "Next": "Choice"
+      "Next": "ChoiceCurated"
     },
-    "Choice": {
+    "ChoiceCurated": {
       "Type": "Choice",
       "Choices": [
         {
@@ -109,8 +109,6 @@ resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
 
 resource "aws_iam_role" "statemachine_role" {
   name = "${module.workspace.organization}-statemachine-role-${module.workspace.environment}"
-  # Terraform's "jsonencode" function converts a
-  # Terraform expression result to valid JSON syntax.
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -135,7 +133,6 @@ resource "aws_iam_policy" "statemachine_policy" {
   "Version": "2012-10-17",
   "Statement": [
       {
-          "Sid": "VisualEditor0",
           "Effect": "Allow",
           "Action": [
               "glue:StartJobRun",
@@ -144,12 +141,11 @@ resource "aws_iam_policy" "statemachine_policy" {
               "glue:BatchStopJobRun"
           ],
           "Resource": [
-              "arn:aws:glue:us-east-1:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_raw_to_cleaned_name.value}",
-              "arn:aws:glue:us-east-1:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_cleaned_to_curated_name.value}"
+              "arn:aws:glue:${var.aws_region}:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_raw_to_cleaned_name.value}",
+              "arn:aws:glue:${var.aws_region}:${data.aws_caller_identity.current.account_id}:job/${data.aws_ssm_parameter.ssm_param_job_cleaned_to_curated_name.value}"
           ]
       },
       {
-          "Sid": "VisualEditor1",
           "Effect": "Allow",
           "Action": [
             "glue:StartCrawler",
