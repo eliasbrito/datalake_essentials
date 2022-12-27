@@ -29,7 +29,7 @@ This project has a set of modules for creating the infrastructure of a DataLake.
 * Processing Layer
 * Ocherstration Layer
 * Visualization Layer
-* Security Layer
+* Security Layer 
 
 The modules are capable of loading multiple resources into DataLake, removing the complexity of uploading individual resources, and only need to pass a few parameters to create the resources. 
 
