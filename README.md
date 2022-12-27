@@ -35,3 +35,21 @@ The modules are capable of loading multiple resources into DataLake, removing th
 
 ## Reference Architecture
 ![alt text](arquitetura.png)
+
+## Important Notes
+#### Unexpected changes during plan and apply
+Unexpected changes during plan and implementation
+When configuring modules for "create before destroy" behavior, any change to a rule will cause a new group to be created with all the new rules. This can make a small change seem like a big one, but it is intentional and should not cause concern.
+
+## Requirements
+
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.0.0 |
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 4.0.0 |
