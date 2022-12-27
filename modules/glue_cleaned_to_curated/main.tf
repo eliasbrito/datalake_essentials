@@ -18,7 +18,7 @@ locals {
 #------------------------------------------------------------------------------
 resource "aws_iam_role" "role_cleaned_to_curated" {
   count = var.role_arn==""?1:0
-  name = "role_cleaned_to_curated"
+  name = "${module.workspace.organization}-job-cleaned-to-curated-role-${module.workspace.environment}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -36,7 +36,7 @@ resource "aws_iam_role" "role_cleaned_to_curated" {
 
 resource "aws_iam_policy" "policy" {
   count = var.role_arn==""?1:0
-  name        = "policy_cleaned_to_curated"
+  name        = "${module.workspace.organization}-job-cleaned-to-curated-policy-${module.workspace.environment}"
   path        = "/"
   description = "Policy to job glue cleaned to curated"
   policy = jsonencode({
@@ -86,7 +86,7 @@ resource "aws_iam_role_policy_attachment" "statemachine_attachment" {
 # Glue Job
 #------------------------------------------------------------------------------
 resource "aws_glue_job" "glue_job" {
-  name               = "${module.workspace.organization}-${var.name}-${var.aws_region}-${data.aws_caller_identity.current.account_id}-${module.workspace.environment}"
+  name               = "${module.workspace.organization}-${var.name}-${module.workspace.environment}"
   role_arn           = local.role_arn
   glue_version       = "2.0"
   worker_type        = "G.1X"
