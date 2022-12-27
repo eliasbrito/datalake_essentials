@@ -86,11 +86,11 @@ resource "aws_iam_role_policy_attachment" "statemachine_attachment" {
 # Glue Job
 #------------------------------------------------------------------------------
 resource "aws_glue_job" "glue_job" {
-  name               = "${module.workspace.organization}-${var.name}-${module.workspace.environment}"
+  name               = "${module.workspace.organization}-${var.job_name}-${module.workspace.environment}"
   role_arn           = local.role_arn
-  glue_version       = "2.0"
-  worker_type        = "G.1X"
-  number_of_workers  = 10
+  glue_version       = "${var.glue_version}"
+  number_of_workers  = "${var.number_of_workers}"
+  worker_type        = "${var.worker_type}"
 
   command {
     script_location = "${var.script_location}"
