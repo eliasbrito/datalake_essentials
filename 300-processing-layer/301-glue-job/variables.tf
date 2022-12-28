@@ -37,12 +37,12 @@ variable "worker_type_cleaned_to_curated" {
 variable "number_of_workers_raw_to_cleaned" {
   type        = number
   description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
-  default     = 1
+  default     = 2
 }
 variable "number_of_workers_cleaned_to_curated" {
   type        = number
   description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
-  default     = 1
+  default     = 2
 }
 
 variable "script_location_raw_to_cleaned" {
