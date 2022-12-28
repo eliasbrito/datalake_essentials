@@ -62,8 +62,8 @@ errored.tfstate
 solvimmSquadCredentials.sh
 .private/
 # .tfstate files
-*.tfstate
-*.tfstate.*
-.terraform/
-.terraform.lock.hcl
-terraform.tfvars
+# *.tfstate
+# *.tfstate.*
+# .terraform/
+# .terraform.lock.hcl
+# terraform.tfvars
