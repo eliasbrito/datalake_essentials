@@ -15,12 +15,12 @@ variable "name_cleaned_to_curated" {
 variable "glue_version_raw_to_cleaned" {
   type        = string
   description = "The version of Glue to use."
-  default     = "2.0"
+  default     = "4.0"
 }
 variable "glue_version_cleaned_to_curated" {
   type        = string
   description = "The version of Glue to use."
-  default     = "2.0"
+  default     = "4.0"
 }
 
 variable "worker_type_raw_to_cleaned" {
@@ -37,12 +37,12 @@ variable "worker_type_cleaned_to_curated" {
 variable "number_of_workers_raw_to_cleaned" {
   type        = number
   description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
-  default     = 10
+  default     = 1
 }
 variable "number_of_workers_cleaned_to_curated" {
   type        = number
   description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
-  default     = 10
+  default     = 1
 }
 
 variable "script_location_raw_to_cleaned" {

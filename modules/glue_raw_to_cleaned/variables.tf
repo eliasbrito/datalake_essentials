@@ -15,7 +15,7 @@ variable "role_arn" {
 variable "glue_version"{
   type        = string
   description = "The version of Glue to use."
-  default     = "2.0"
+  default     = "4.0"
 }
 
 variable "worker_type"{  
@@ -27,7 +27,7 @@ variable "worker_type"{
 variable "number_of_workers"{
   type        = number
   description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
-  default     = 10
+  default     = 1
 }
 
 variable "script_location" {}
