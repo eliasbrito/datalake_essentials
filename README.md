@@ -1,26 +1,5 @@
 # Data Lake Foundation #
 
-## Summary
-
-1. **Purpose**.
-	(What is the main function, thr reason for the program?)
-2. **Environment**.
-	(On what machines, hardware configurations, and operating system configurations will it run?)
-3. **Domain and range**.
-	(What domain of input is valid? What range of output ca legitimaly appear?)
-4. **Functions realize and algorithms used**.
-	(Precisely what does it do?)
-5. **Input-output formats**.
-	(precise and complete.)
-6. **Operating instructions**.
-	(including normal and abnormal ending behavior, as seen at the console and on the outputs)
-7. **Options**.
-	(What choices does the user have about functions? Exactly how are those choices specified?)
-8. **Running time**.
-	(How long does it take do to a problem of specified size on a specifies configuration?)
-9. **Accurary and checking**.
-	(How precise are the answers expected to be? What means of checkin accurary are incorporated?)
-
 ## **1 - Purpose**
 
 This project has a set of modules for creating the infrastructure of a DataLake. Among these modules we have the following resources:
@@ -33,15 +12,30 @@ This project has a set of modules for creating the infrastructure of a DataLake.
 
 The modules are capable of loading multiple resources into DataLake, removing the complexity of uploading individual resources, and only need to pass a few parameters to create the resources. 
 
-## Reference Architecture
+## 2 - Reference Architecture
 ![alt text](arquitetura.png)
 
-## Important Notes
+## 3 - How to use
+To execute the following modules we just need to make a reference and change the parameters of the variables. As we can see in the example below:
+
+1. To execute this module, simply make the source call to the module.
+
+- `source` The path where the module is located must be inserted.
+
+    ```
+    source= "../../modules/glue_cleaned_to_curated"
+    ``` 
+
+2. For each module there is a readme with the details of the variables and which parameters are needed to create the module and how to use them
+
+
+
+## 4 - Important Notes
 #### Unexpected changes during plan and apply
 Unexpected changes during plan and implementation
 When configuring modules for "create before destroy" behavior, any change to a rule will cause a new group to be created with all the new rules. This can make a small change seem like a big one, but it is intentional and should not cause concern.
 
-## Requirements
+## 5 - Requirements
 
 | Name | Version |
 |------|---------|
