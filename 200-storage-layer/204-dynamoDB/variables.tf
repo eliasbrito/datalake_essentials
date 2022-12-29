@@ -4,7 +4,7 @@
 variable dynamodb_table_name {
   description = "Table name"
   type        = string
-  default     = "datalake-template-processing-control"
+  default     = "datalake-foundation-processing-control"
 }
 
 variable dynamodb_table_billing_mode {

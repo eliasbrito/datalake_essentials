@@ -47,7 +47,7 @@ variable source_dms_endpoint_port {
 variable source_dms_endpoint_server_name {
   description = "Host name of the server"
   type        = string
-  default     = "source-datalake-template-server"
+  default     = "source-datalake-foundation-server"
 }
 variable source_dms_endpoint_ssl_mode {
   description = "SSL mode to use for the connection"
@@ -106,7 +106,7 @@ variable target_dms_endpoint_port {
 variable target_dms_endpoint_server_name {
   description = "Host name of the server"
   type        = string
-  default     = "target-datalake-template-server"
+  default     = "target-datalake-foundation-server"
 }
 variable target_dms_endpoint_ssl_mode {
   description = "SSL mode to use for the connection"
@@ -154,22 +154,22 @@ variable dms_replication_instance_allocated_storage {
 variable dms_replication_instance_apply_immediately {
   description = "Indicates whether the changes should be applied immediately or during the next maintenance window"
   type        = bool
-  default     = true
+  default     = false
 }
 variable dms_replication_instance_auto_minor_version_upgrade {
   description = "Indicates that minor engine upgrades will be applied automatically to the replication instance during the maintenance window"
   type        = bool
-  default     = true
+  default     = false
 }
 variable dms_replication_instance_availability_zone {
   description = "The EC2 Availability Zone that the replication instance will be created in"
   type        = string
-  default     = "us-east-1a"
+  default     = ""
 }
 variable dms_replication_instance_engine_version {
   description = "The engine version number of the replication instance"
   type        = string
-  default     = "3.4.7"
+  default     = ""
 }
 variable dms_replication_instance_kms_key_arn {
   description = "The name for the replication subnet group"
@@ -184,7 +184,7 @@ variable dms_replication_instance_multi_az {
 variable dms_replication_instance_publicly_accessible {
   description = "Specifies the accessibility options for the replication instance"
   type        = bool
-  default     = true
+  default     = false
 }
 variable dms_replication_instance_class {
   description = "Instance Class"
