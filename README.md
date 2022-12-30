@@ -26,7 +26,28 @@ To execute the following modules we just need to make a reference and change the
     source= "../../modules/glue_cleaned_to_curated"
     ``` 
 
-2. For each module there is a readme with the details of the variables and which parameters are needed to create the module and how to use them
+2. The module can be called up within a `main.tf` in this project we have layers that have a main.tf for creating each module. But it is possible to create a new `main.tf` and just reference each module.
+
+3. The bucket script codes are located in the folders `layer`, one for each respective resource
+
+
+- Exemple to execute `main.tf` locate in 300-processing-layer
+  ```
+  module "glue_cleaned_to_curated" {
+  source          = "../../modules/glue_cleaned_to_curated"
+  name            = "${var.name_cleaned_to_curated}"
+  script_location = "${var.script_location_cleaned_to_curated}"
+  arguments       = "${var.arguments_cleaned_to_curated}"
+  language        = "${var.language_cleaned_to_curated}"
+  bookmark        = "${var.bookmark_cleaned_to_curated}"
+  role_arn        = "${var.role_arn_cleaned_to_curated}"
+  }
+  ```
+
+	You can build a new main.tf and select only the modules you need.
+
+4. For each module there is a `readme` with the details of the variables and which parameters are needed to create the module and how to use them.
+The modules need variables to be created, so we have this detail in the `readme` of each module. There we find the parameters that are used as default and which are mandatory for the use of the module.
 
 
 
