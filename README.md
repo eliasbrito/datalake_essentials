@@ -13,7 +13,7 @@ This project has a set of modules for creating the infrastructure of a DataLake.
 The modules are capable of loading multiple resources into DataLake, removing the complexity of uploading individual resources, and only need to pass a few parameters to create the resources. 
 
 ## 2 - Reference Architecture
-![alt text](arquitetura.png)
+![alt text](arquitetura_datalake.png)
 
 ## 3 - How to use
 To execute the following modules we just need to make a reference and change the parameters of the variables. As we can see in the example below:
@@ -26,6 +26,17 @@ To execute the following modules we just need to make a reference and change the
     source= "../../modules/glue_cleaned_to_curated"
     ``` 
 
+-  The project makes use of the `workspace` module that are variables used in all modules, in it must be changed the variables.
+
+    ```
+    workspace_name - Name of workspace (dev, stage, prod)
+    ``` 
+
+
+    ```
+    organization - Name of client (solvimm)
+    ``` 
+	
 2. The module can be called up within a `main.tf` in this project we have layers that have a main.tf for creating each module. But it is possible to create a new `main.tf` and just reference each module.
 
 3. The bucket script codes are located in the folders `layer`, one for each respective resource
@@ -34,21 +45,34 @@ To execute the following modules we just need to make a reference and change the
 - Exemple to execute `main.tf` locate in 300-processing-layer
   ```
   module "glue_cleaned_to_curated" {
-  source          = "../../modules/glue_cleaned_to_curated"
-  name            = "${var.name_cleaned_to_curated}"
-  script_location = "${var.script_location_cleaned_to_curated}"
-  arguments       = "${var.arguments_cleaned_to_curated}"
-  language        = "${var.language_cleaned_to_curated}"
-  bookmark        = "${var.bookmark_cleaned_to_curated}"
-  role_arn        = "${var.role_arn_cleaned_to_curated}"
+	source          = "../../modules/glue_cleaned_to_curated"
+	name            = "${var.name_cleaned_to_curated}"
+	script_location = "${var.script_location_cleaned_to_curated}"
+	arguments       = "${var.arguments_cleaned_to_curated}"
+	language        = "${var.language_cleaned_to_curated}"
+	bookmark        = "${var.bookmark_cleaned_to_curated}"
+	role_arn        = "${var.role_arn_cleaned_to_curated}"
   }
   ```
 
 	You can build a new main.tf and select only the modules you need.
 
-4. For each module there is a `readme` with the details of the variables and which parameters are needed to create the module and how to use them.
-The modules need variables to be created, so we have this detail in the `readme` of each module. There we find the parameters that are used as default and which are mandatory for the use of the module.
+4. To use the modules there is a logical order of dependencies, this order exists because the next layer may need a resource created in the previous layer. 
+The order of execution of the modules should be as follows
+	- 200 - Storage
+	- 300 - Processing
+	- 400 - Orchestration
+	- 500 - Visualization
+	- 600 - Security
 
+
+5. For each module there is a `readme` with the details of the variables and which parameters are needed to create the module and how to use them.
+The modules need variables to be created, so we have this detail in the `readme` of each module. There we find the parameters that are used as default and which are mandatory for the use of the module.
+	- [Storage](https://developer.hashicorp.com/terraform/downloads)
+	- Processing
+	- Orchestration
+	- Visualization
+	- Security
 
 
 ## 4 - Important Notes
@@ -62,6 +86,9 @@ When configuring modules for "create before destroy" behavior, any change to a r
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.0.0 |
+
+More details for instalation of Terraform:
+[Install Terraform](https://developer.hashicorp.com/terraform/downloads)
 
 ## Providers
 
