@@ -80,7 +80,19 @@ The modules need variables to be created, so we have this detail in the `readme`
 Unexpected changes during plan and implementation
 When configuring modules for "create before destroy" behavior, any change to a rule will cause a new group to be created with all the new rules. This can make a small change seem like a big one, but it is intentional and should not cause concern.
 
+
+
 ## 5 - Requirements
+
+This project was developed in Terraform, so we have a few steps to start with:
+	
+	$ terraform workspace new (name of workspace)
+	$ terraform init
+    $ terraform plan
+	$ terraform apply
+	
+
+[More details Terraform](https://developer.hashicorp.com/terraform/intro)
 
 | Name | Version |
 |------|---------|
