@@ -12,6 +12,39 @@ variable "name_cleaned_to_curated" {
   default     = "cleaned-to-curated"
 }
 
+variable "glue_version_raw_to_cleaned" {
+  type        = string
+  description = "The version of Glue to use."
+  default     = "4.0"
+}
+variable "glue_version_cleaned_to_curated" {
+  type        = string
+  description = "The version of Glue to use."
+  default     = "4.0"
+}
+
+variable "worker_type_raw_to_cleaned" {
+  type        = string
+  description = "The type of predefined worker that is allocated when a job runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`."
+  default     = "G.1X"
+}
+variable "worker_type_cleaned_to_curated" {
+  type        = string
+  description = "The type of predefined worker that is allocated when a job runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`."
+  default     = "G.1X"
+}
+
+variable "number_of_workers_raw_to_cleaned" {
+  type        = number
+  description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
+  default     = 2
+}
+variable "number_of_workers_cleaned_to_curated" {
+  type        = number
+  description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
+  default     = 2
+}
+
 variable "script_location_raw_to_cleaned" {
   description = "Script location default"
   type        = string
@@ -48,6 +81,15 @@ variable "bookmark_cleaned_to_curated" {
   description = "It can be enabled, disabled or paused."
 }
 
+
+variable "role_arn_raw_to_cleaned" {
+  default = ""
+  type=string
+}
+variable "role_arn_cleaned_to_curated" {
+  default = ""
+  type=string
+}
 
 
 
