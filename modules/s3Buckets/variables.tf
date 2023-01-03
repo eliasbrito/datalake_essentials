@@ -5,7 +5,6 @@ variable "aws_region" {
   type        = string
   default     = "us-east-1"
 }
-
 # BUCKET NAME
 variable "logging_bucket_prefix" {
   type        = string
@@ -27,8 +26,6 @@ variable "curated_bucket_prefix" {
   type        = string
   default     = "curated"
 }
-
-
 # VERSIONING
 variable support_enable_versioning {
   type        = string

@@ -3,6 +3,10 @@
 # Learn more about .gitignore:
 #     https://www.atlassian.com/git/tutorials/saving-changes/gitignore
 
+assume_role.sh
+get_credentials.sh
+*.zip
+
 # Node artifact files
 node_modules/
 dist/
@@ -67,3 +71,5 @@ solvimmSquadCredentials.sh
 .terraform/
 .terraform.lock.hcl
 terraform.tfvars
+
+**credentials.sh
