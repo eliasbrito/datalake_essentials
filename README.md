@@ -86,8 +86,8 @@ When configuring modules for "create before destroy" behavior, any change to a r
 
 This project was developed in Terraform, so we have a few steps to start with:
 	
-	$ terraform workspace new (name of workspace)
 	$ terraform init
+    $ terraform workspace new (name of workspace)
     $ terraform plan
 	$ terraform apply
 	
