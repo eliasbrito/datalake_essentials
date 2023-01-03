@@ -5,7 +5,7 @@ variable "region" {
 
 variable "prefix" {
     description = "Organization prefix"
-    default = "datalake-template"
+    default = "datalake-foundation"
 }
 
 variable "athena_output"{

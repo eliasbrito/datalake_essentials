@@ -5,7 +5,7 @@ variable "aws_region" {
 }
 variable "organization_prefix" {
     type = string
-    default  = "datalake-template"
+    default  = "datalake-foundation"
 }
 
 variable "role_quicksight" {
