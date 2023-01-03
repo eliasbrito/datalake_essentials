@@ -1,4 +1,4 @@
-# Data Lake Template #
+# Data Lake Foundation #
 
 # Storage Layer
 The Storage Layer is comprised of the Database Migration Service, Amazon S3, AWS Glue Crawler and Amazon DynamoDB.

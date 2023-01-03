@@ -13,9 +13,12 @@ locals {
   role_arn = var.role_arn==""?aws_iam_role.role_cleaned_to_curated[0].arn:var.role_arn
 }
 
+#------------------------------------------------------------------------------
+# Role - Policy
+#------------------------------------------------------------------------------
 resource "aws_iam_role" "role_cleaned_to_curated" {
   count = var.role_arn==""?1:0
-  name = "role_cleaned_to_curated"
+  name = "${module.workspace.organization}-job-cleaned-to-curated-role-${module.workspace.environment}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -33,7 +36,7 @@ resource "aws_iam_role" "role_cleaned_to_curated" {
 
 resource "aws_iam_policy" "policy" {
   count = var.role_arn==""?1:0
-  name        = "policy_cleaned_to_curated"
+  name        = "${module.workspace.organization}-job-cleaned-to-curated-policy-${module.workspace.environment}"
   path        = "/"
   description = "Policy to job glue cleaned to curated"
   policy = jsonencode({
@@ -79,12 +82,15 @@ resource "aws_iam_role_policy_attachment" "statemachine_attachment" {
   policy_arn = aws_iam_policy.policy[0].arn
 }
 
+#------------------------------------------------------------------------------
+# Glue Job
+#------------------------------------------------------------------------------
 resource "aws_glue_job" "glue_job" {
-  name               = "${module.workspace.organization}-${var.name}-${var.aws_region}-${data.aws_caller_identity.current.account_id}-${module.workspace.environment}"
+  name               = "${module.workspace.organization}-${var.job_name}-${module.workspace.environment}"
   role_arn           = local.role_arn
-  glue_version       = "2.0"
-  worker_type        = "G.1X"
-  number_of_workers  = 10
+  glue_version       = "${var.glue_version}"
+  number_of_workers  = "${var.number_of_workers}"
+  worker_type        = "${var.worker_type}"
 
   command {
     script_location = "${var.script_location}"
@@ -105,8 +111,14 @@ resource "null_resource" "entry_point_in_s3" {
   provisioner "local-exec" {
     command = "aws s3 cp src/script_job_cleaned_to_curated.py s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/job_cleaned_to_curated/"
   }
+  triggers = {
+    time = timestamp()
+  }
 }
 
+#------------------------------------------------------------------------------
+# Parameter
+#------------------------------------------------------------------------------
 resource "aws_ssm_parameter" "job_cleaned_to_curated_name" {
   name  = "/${module.workspace.environment}/job-cleaned-to-curated/name"
   type  = "String"
