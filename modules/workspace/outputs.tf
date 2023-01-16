@@ -6,7 +6,7 @@ output "name" {
 }
 
 output "prefix_name" {
-  value = "datalake-template"
+  value = "datalake-foundation"
 }
 
 output "context" {
@@ -25,6 +25,6 @@ output "default_tags" {
     "${var.organization}/context"        = local.context
     "${var.organization}/environment"    = local.environment
     "${var.organization}/provisioned-by" = "terraform"
-    "${var.organization}/project"        = "datalake-template"
+    "${var.organization}/project"        = "datalake-foundation"
   }
 }

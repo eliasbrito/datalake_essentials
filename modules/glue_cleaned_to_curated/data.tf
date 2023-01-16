@@ -1,3 +1,6 @@
+#------------------------------------------------------------------------------
+# Parameter
+#------------------------------------------------------------------------------
 data "aws_ssm_parameter" "ssm_param_support_bucket"{
     name = "/${module.workspace.environment}/support-bucket/arn"
 } 

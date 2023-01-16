@@ -5,7 +5,7 @@ variable "aws_region" {
 }
 variable "organization_prefix" {
     type = string
-    default  = "datalake-template"
+    default  = "datalake-foundation"
 }
 
 variable "role_quicksight" {
@@ -18,9 +18,49 @@ variable "aws_data_catalog" {
   default = "AwsDataCatalog"
   
 }
-variable "athena_workgroup_name" {}
 
-variable "athena_output" {}
+variable "permissions_datasource" {
+  type = list(string)
+  default = [
+        "quicksight:DeleteDataSource",
+        "quicksight:DescribeDataSource",
+        "quicksight:DescribeDataSourcePermissions",
+        "quicksight:PassDataSource",
+        "quicksight:UpdateDataSource",
+        "quicksight:UpdateDataSourcePermissions",
+    ]
+  
+}
+
+variable "permissions_dataset" {
+  type = list(string)
+  default = [
+          "quicksight:PassDataSet",
+          "quicksight:DescribeIngestion",
+          "quicksight:CreateIngestion",
+          "quicksight:UpdateDataSet",
+          "quicksight:DeleteDataSet",
+          "quicksight:DescribeDataSet",
+          "quicksight:CancelIngestion",
+          "quicksight:DescribeDataSetPermissions",
+          "quicksight:ListIngestions",
+          "quicksight:UpdateDataSetPermissions",
+        ]
+  
+}
+
+variable "athena_workgroup_name" {
+  description = "The athena workgroup"
+  type  = string
+  default = "athena-workgroup"
+}
+
+
+variable "athena_output" {
+  type = string
+  description = "Folder to save results of athena"
+  default = "aws-athena-query-results"
+}
 
 variable "group_prefix" {}
 
@@ -30,4 +70,7 @@ variable "account_id" {}
 
 variable "table_schema_dataset"{}
 
-variable "athena_table" {}
+variable "athena_table" {
+  description = "Table for connection in quicksight"
+  default = "curated"
+}

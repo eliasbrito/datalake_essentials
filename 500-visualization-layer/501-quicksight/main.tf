@@ -10,6 +10,8 @@ module "quicksight" {
   member_name              = "${var.member_name}" 
   table_schema_dataset     = "${var.table_schema_dataset}"
   athena_table             = "${var.athena_table}"
+  permissions_datasource   = "${var.permissions_datasource}"
+  permissions_dataset      = "${var.permissions_dataset}"
 }
 
 module "workspace" {
