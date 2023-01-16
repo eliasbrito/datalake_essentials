@@ -68,12 +68,16 @@ The order of execution of the modules should be as follows
 
 5. For each module there is a `readme` with the details of the variables and which parameters are needed to create the module and how to use them.
 The modules need variables to be created, so we have this detail in the `readme` of each module. There we find the parameters that are used as default and which are mandatory for the use of the module.
-	- [Storage](https://developer.hashicorp.com/terraform/downloads)
-	- Processing
-	- Orchestration
-	- Visualization
-	- Security
-
+	- [Storage - S3](modules/s3Buckets/README.md)
+	- [Storage - DMS ](modules/dms/README.md)
+	- [Storage - Crawler](modules/glue-crawler/README.md)
+	- [Storage - DynamoDB](modules/dynamoDB/README.md)
+	- [Processing](modules/glue_raw_to_cleaned/README.md)
+	- [Orchestration](modules/stepfunction/README.md)
+	- [Visualization](modules/quicksight/README.md)
+	- [Security - LakeFormation](modules/lakeformation/README.md)
+	- [Security - Secrets Manager](modules/secrets-manager/README.md)
+	
 
 ## 4 - Important Notes
 #### Unexpected changes during plan and apply
