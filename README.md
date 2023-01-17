@@ -1,6 +1,3 @@
-# Data Lake Template #
-
-Text here
 # Data Lake Foundation #
 
 ## **1 - Purpose**
