@@ -1,5 +1,5 @@
-data "aws_ssm_parameter" "curated_crawler_name" {
-  name  = "/${module.workspace.environment}/curated-crawler/name"
+data "aws_ssm_parameter" "curated_database_name" {
+  name  = "/${module.workspace.environment}/curated-database/name"
 }
 
 data "aws_ssm_parameter" "ssm_param_curated_bucket_arn" {
