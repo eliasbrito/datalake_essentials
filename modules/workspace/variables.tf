@@ -5,7 +5,7 @@ variable "workspace_name" {
 
 variable "organization" {
   type    = string
-  default = "nome-cliente"
+  default = "ecore"
 }
 
 variable "context" {
