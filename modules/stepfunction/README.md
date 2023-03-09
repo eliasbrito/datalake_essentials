@@ -1,5 +1,5 @@
 # Intro
-Módule that creates a stepfunction wich contais two glue jobs and two glue crawlers, each one beeing a pair from cleaned and curated layers(raw_to_cleaned job and cleaned crawler, cleaned_to_curated job and curated crawler)
+Module that creates a stepfunction wich contais two glue jobs and two glue crawlers, each one beeing a pair from cleaned and curated layers(raw_to_cleaned job and cleaned crawler, cleaned_to_curated job and curated crawler)
 
 It gets the job's and crawler's parameters from parameter store in data.tf file
 
