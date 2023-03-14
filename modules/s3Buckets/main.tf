@@ -121,6 +121,15 @@ resource "aws_ssm_parameter" "ssm_param_support_bucket" {
   value     = element(local.export_attributes, count.index) == "arn" ? aws_s3_bucket.s3_bucket_support.arn : aws_s3_bucket.s3_bucket_support.id
 }
 
+resource "aws_s3_bucket_public_access_block" "support_bucket_public_access_block" {
+  bucket = aws_s3_bucket.s3_bucket_support.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
 # ######################################################################################################################
 # # RAW BUCKET 
 # ######################################################################################################################
@@ -172,6 +181,15 @@ resource "aws_ssm_parameter" "ssm_param_raw_bucket" {
   type      = "String"
   overwrite = true
   value     = element(local.export_attributes, count.index) == "arn" ? aws_s3_bucket.s3_bucket_raw.arn : aws_s3_bucket.s3_bucket_raw.id
+}
+
+resource "aws_s3_bucket_public_access_block" "raw_bucket_public_access_block" {
+  bucket = aws_s3_bucket.s3_bucket_raw.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
 }
 
 # ######################################################################################################################
@@ -227,6 +245,14 @@ resource "aws_ssm_parameter" "ssm_param_cleaned_bucket" {
   value     = element(local.export_attributes, count.index) == "arn" ? aws_s3_bucket.s3_bucket_cleaned.arn : aws_s3_bucket.s3_bucket_cleaned.id
 }
 
+resource "aws_s3_bucket_public_access_block" "bucket_cleaned_public_access_block" {
+  bucket = aws_s3_bucket.s3_bucket_cleaned.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
 
 # ######################################################################################################################
 # # CURATED BUCKET 
@@ -278,4 +304,13 @@ resource "aws_ssm_parameter" "ssm_param_curated_bucket" {
   type      = "String"
   overwrite = true
   value     = element(local.export_attributes, count.index) == "arn" ? aws_s3_bucket.s3_bucket_curated.arn : aws_s3_bucket.s3_bucket_curated.id
+}
+
+resource "aws_s3_bucket_public_access_block" "bucket_bucket_curated_access_block" {
+  bucket = aws_s3_bucket.s3_bucket_curated.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
 }
