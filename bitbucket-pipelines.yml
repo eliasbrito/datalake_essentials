@@ -17,7 +17,7 @@ clone:
 
 pipelines:
   branches:
-    '{main}':
+    '{dev}':
       - step: *build-step
 
   pull-requests:
