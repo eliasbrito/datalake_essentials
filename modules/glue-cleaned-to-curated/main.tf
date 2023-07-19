@@ -10,15 +10,15 @@ locals {
     "--job-language"        = "${var.language}"
     "--job-bookmark-option" = "${lookup(var.bookmark_options, var.bookmark)}"
   }
-  role_arn = var.role_arn==""?aws_iam_role.role_raw_to_cleaned[0].arn:var.role_arn
+  role_arn = var.role_arn==""?aws_iam_role.role_cleaned_to_curated[0].arn:var.role_arn
 }
 
 #------------------------------------------------------------------------------
 # Role - Policy
 #------------------------------------------------------------------------------
-resource "aws_iam_role" "role_raw_to_cleaned" {
+resource "aws_iam_role" "role_cleaned_to_curated" {
   count = var.role_arn==""?1:0
-  name = "${module.workspace.organization}-job-raw-to-cleaned-role-${module.workspace.environment}"
+  name = "${module.workspace.organization}-job-cleaned-to-curated-role-${module.workspace.environment}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -36,9 +36,9 @@ resource "aws_iam_role" "role_raw_to_cleaned" {
 
 resource "aws_iam_policy" "policy" {
   count = var.role_arn==""?1:0
-  name        = "${module.workspace.organization}-job-raw-to-cleaned-policy-${module.workspace.environment}"
+  name        = "${module.workspace.organization}-job-cleaned-to-curated-policy-${module.workspace.environment}"
   path        = "/"
-  description = "Policy to job glue raw to cleaned"
+  description = "Policy to job glue cleaned to curated"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -49,14 +49,15 @@ resource "aws_iam_policy" "policy" {
             "s3:ListBucketVersions",
             "s3:GetObjectAttributes",
             "s3:ListBucket",
-            "s3:GetObjectVersion"
+            "s3:GetObjectVersion",
+            "s3:DeleteObject"
         ],
         Effect = "Allow",
         Resource = [
             "${data.aws_ssm_parameter.ssm_param_support_bucket.value}",
             "${data.aws_ssm_parameter.ssm_param_support_bucket.value}/*",
-            "${data.aws_ssm_parameter.ssm_param_raw_bucket.value}",
-            "${data.aws_ssm_parameter.ssm_param_raw_bucket.value}/*",
+            "${data.aws_ssm_parameter.ssm_param_curated_bucket.value}",
+            "${data.aws_ssm_parameter.ssm_param_curated_bucket.value}/*",
             "${data.aws_ssm_parameter.ssm_param_cleaned_bucket.value}",
             "${data.aws_ssm_parameter.ssm_param_cleaned_bucket.value}/*"
         ]
@@ -76,10 +77,9 @@ resource "aws_iam_policy" "policy" {
   })
 }
 
-
 resource "aws_iam_role_policy_attachment" "statemachine_attachment" {
   count = var.role_arn==""?1:0
-  role       = aws_iam_role.role_raw_to_cleaned[0].name
+  role       = aws_iam_role.role_cleaned_to_curated[0].name
   policy_arn = aws_iam_policy.policy[0].arn
 }
 
@@ -97,7 +97,10 @@ resource "aws_glue_job" "glue_job" {
     script_location = "${var.script_location}"
   }
 
-  default_arguments = "${merge(local.default_arguments, var.arguments)}"
+  default_arguments = {
+    "--curated_bucket_name" = "${data.aws_ssm_parameter.ssm_param_curated_bucket_name.value}",
+    "--cleaned_bucket_name"= "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
+  }
 
   description = "${var.description}"
   max_retries = "${var.max_retries}"
@@ -110,7 +113,7 @@ resource "aws_glue_job" "glue_job" {
 
 resource "null_resource" "entry_point_in_s3" {
   provisioner "local-exec" {
-    command = "aws s3 cp src/script_job_raw_to_cleaned.py s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/job_raw_to_cleaned/"
+    command = "aws s3 cp src/script_job_cleaned_to_curated.py s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}/job_cleaned_to_curated/"
   }
   triggers = {
     time = timestamp()
@@ -120,14 +123,14 @@ resource "null_resource" "entry_point_in_s3" {
 #------------------------------------------------------------------------------
 # Parameter
 #------------------------------------------------------------------------------
-resource "aws_ssm_parameter" "job_raw_to_cleaned_name" {
-  name  = "/${module.workspace.environment}/job-raw-to-cleaned/name"
+resource "aws_ssm_parameter" "job_cleaned_to_curated_name" {
+  name  = "/${module.workspace.environment}/job-cleaned-to-curated/name"
   type  = "String"
   value = aws_glue_job.glue_job.name
 }
 
-resource "aws_ssm_parameter" "raw_to_cleaned_role_arn" {
-  name      = "/${module.workspace.environment}/job_raw_to_cleaned-role/arn"
+resource "aws_ssm_parameter" "cleaned_to_curated_role_arn" {
+  name      = "/${module.workspace.environment}/job-cleaned-to-curated-role/arn"
   value     = local.role_arn
   type      = "String"
   overwrite = true
