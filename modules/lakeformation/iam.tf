@@ -20,11 +20,13 @@ resource "aws_iam_role" "lakeformation_role" {
   })
 }
 # ######################################################################################################################
-# # LAKEFORMATION IAM ROLE POLICY  
+# # LAKEFORMATION IAM ROLE S3 ACCESS POLICY
 # ######################################################################################################################
-resource "aws_iam_policy" "lakeformation_policy" {
-  name        = "${module.workspace.organization}-lakeformation-policy-${module.workspace.environment}"
-  description = "The ${module.workspace.organization} lakeformation IAM role policy."
+
+resource "aws_iam_role_policy" "lakeformation_s3_data_access" {
+  name = "lakeformation_s3_data_access"
+  role = aws_iam_role.lakeformation_role.id
+
   policy      = <<EOT
 {
   "Version": "2012-10-17",
@@ -52,11 +54,6 @@ resource "aws_iam_policy" "lakeformation_policy" {
   ]
 }
 EOT
-}
-
-resource "aws_iam_role_policy_attachment" "lakeformation_role" {
-  role       = aws_iam_role.lakeformation_role.name
-  policy_arn = aws_iam_policy.lakeformation_policy.arn
 }
 
 resource "aws_ssm_parameter" "lakeformation_role_arn" {
