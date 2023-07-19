@@ -1,39 +1,35 @@
-# **glue-crawler*
+## AWS Glue Crawler
+This module is responsible for creating the crawlers, the resources created are:
 
+* Cleaned crawler
+* Cleaned database
+* Cleaned tables
+* Curated crawler
+* Curated database
+* Curated tables
+* Role and Policy for cleaned and curated
+* Parameter store
 
-1. Esse módulo cria recursos para a criação de tabelas no Glue, sendo eles:
-GlueDatabase para ser o banco onde as tabelas estarão
-GlueCrawler para descobrir tabelas no S3 para o caminho determinado
+#### Observation
+The name of the database, crawler, roles and policies have an `Environment` at the end of the name.
 
+This environment is populated by the workspace module.
 
-## **Uso**
+#### Terraform example:
+`"${var.cleaned_crawler_database}_${module.workspace.environment}"`
+`"${var.cleaned_crawler_name}_${module.workspace.environment}"`
 
-### **Como usar o módulo:**
+The module consists of the following parameters:
 
-1. Para executar esse módulo faça uma chamada "module" do terraform e passando para a variável source
-o caminho relativo para essa pasta.
-
-- ex:
-
-    ```
-    source= "../../modules/glue-crawler"
-    ``` 
-
-2. Para o funcionamento é necessário provisionar valores para determinadas variaveis declaradas no 
-arquivo variables.tf .
-
-
-## **Inputs**
-
-Esses valores devem ser preenchidos conforme a necessidade do usuário
-
-OBS: Para uma descrição mais acurada, olhar o arquivo variables.tf
-
-| Nome | Descrição | Tipo | Default |
-|------|-------------|------|---------|
-| consumer_bucket_name | Nome para o bucket de consumer | `string` | `""` |
-| consumer_bucket_arn | Arn do bucket de consumer | `string` | `""` |
-| consumer_crawler_database | Nome da database | `string` | `"consumer"` |
-| consumer_crawler_name | Nome do crawler | `string` | `"consumer"` |
-| consumer_crawler_table_prefix |Prefixo a ser adicionado para as tabelas descobertas pelo crawler | `string` | `""` |
-| consumer_crawler_targets | Diretórios alvo do crawler | `any` | `["corporativo/"]` |
+| Name | Description | Type | Default |
+|------|-------------|------|:---------:|
+| cleaned_crawler_database | Glue database name | `string` | `cleaned` |
+| cleaned_crawler_name | Glue crawler name | `string` | `cleaned` |
+| cleaned_crawler_table_prefix | The table prefix used for catalog tables that are created | `string` | `""` |
+| cleaned_crawler_targets |  Buckets target paths | `any` | `cleaned/` |
+| cleaned_tables_name |  List of tables for cleaned | `any` | `cleaned` |
+| curated_crawler_database | Glue database name | `string` | `curated` |
+| curated_crawler_name | Glue crawler name | `string` | `curated` |
+| curated_crawler_table_prefix | The table prefix used for catalog tables that are created | `string` | `""` |
+| curated_crawler_targets | Buckets target paths | `any` | `curated/` |
+| curated_tables_name | List of tables for curated | `any` | `table_1, table_2` |

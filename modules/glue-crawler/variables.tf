@@ -2,34 +2,34 @@
 # Variables
 #------------------------------------------------------------------------------
 #Databases
-variable "consumer_bucket_name" {
+variable "bucket_name" {
   type        = string
   default     = ""
 }
 
-variable "consumer_bucket_arn" {
+variable "bucket_arn" {
   type        = string
   default     = ""
 }
 
-variable "consumer_crawler_database" {
+variable "crawler_database_name" {
   type        = string
-  default     = "consumer"
+  default     = ""
 } 
 
 #Crawler name
-variable "consumer_crawler_name" {
-  type        = string
-  default     = "consumer"
-}
-
-#Table prefix
-variable "consumer_crawler_table_prefix" {
+variable "crawler_name" {
   type        = string
   default     = ""
 }
 
-variable "consumer_crawler_targets" {
+#Table prefix
+variable "crawler_table_prefix" {
+  type        = string
+  default     = ""
+}
+
+variable "crawler_targets" {
   type        = any
   default     = []
 }
