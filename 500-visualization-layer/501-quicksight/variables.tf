@@ -53,7 +53,7 @@ variable "member_name" {
 variable "athena_workgroup_name" {
   description = "The athena workgroup"
   type  = string
-  default = "datalake-foundation"
+  default = "datalake-essentials"
 }
 
 variable "table_schema_dataset"{

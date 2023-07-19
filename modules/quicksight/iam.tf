@@ -1,7 +1,7 @@
 
 # QUICKSIGHT IAM POLICY
 resource "aws_iam_policy" "data_source_quicksight_policy" {
-  name = "${module.workspace.organization}-quicksight-${module.workspace.environment}-policy"
+  name = "${module.workspace.organization}-quicksight-policy-${module.workspace.environment}"
   path        = "/"
   description = "The ${module.workspace.organization} policy to allow s3 and Athena to quicksight"  
   policy      = <<EOT
@@ -112,7 +112,7 @@ EOT
 }
 
 resource "aws_iam_role" "data_source_quicksight_execution_role" {  
-  name = "${module.workspace.organization}-quicksight-${module.workspace.environment}-role"
+  name = "${module.workspace.organization}-quicksight-role-${module.workspace.environment}"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
