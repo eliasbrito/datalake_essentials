@@ -27,7 +27,7 @@ variable "permissions_datasource" {
         "quicksight:DescribeDataSourcePermissions",
         "quicksight:PassDataSource",
         "quicksight:UpdateDataSource",
-        "quicksight:UpdateDataSourcePermissions",
+        "quicksight:UpdateDataSourcePermissions"
     ]
   
 }

@@ -65,6 +65,7 @@ errored.tfstate
 .vscode**
 solvimmSquadCredentials.sh
 .private/
+
 # .tfstate files
 *.tfstate
 *.tfstate.*
