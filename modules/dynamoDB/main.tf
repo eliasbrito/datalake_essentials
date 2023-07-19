@@ -1,15 +1,14 @@
-# ######################################################################################################################
-# # THE MODULE BLOCK 
-# ######################################################################################################################
 module "workspace" {
     source         = "../workspace"
     workspace_name = terraform.workspace
 }
-# ######################################################################################################################
-# # DYNAMODB
-# ######################################################################################################################
-resource "aws_dynamodb_table" "processing_control" {
-  name         = "${module.workspace.organization}-${var.dynamodb_table_name}"
+
+#------------------------------------------------------------------------------
+# DynamoDB
+#------------------------------------------------------------------------------
+
+resource "aws_dynamodb_table" "approvals_table" {
+  name         = "${module.workspace.organization}-${var.dynamodb_table_name}-${module.workspace.environment}"
   billing_mode = "${var.dynamodb_table_billing_mode}"
   hash_key     = "${var.dynamodb_table_hash_key}"
   range_key    = "${var.dynamodb_table_range_key}"
@@ -25,6 +24,10 @@ resource "aws_dynamodb_table" "processing_control" {
   }
 
   point_in_time_recovery {
+    enabled = true
+  }
+
+  server_side_encryption {
     enabled = true
   }
 }
