@@ -1,25 +1,121 @@
+######################################################################################################################
+# DATA INPUT CONFIGURATION
+######################################################################################################################
+data "aws_ssm_parameter" "ssm_param_support_bucket"{
+    name = "/${module.workspace.environment}/support-bucket/arn"
+} 
+
+data "aws_ssm_parameter" "ssm_param_curated_bucket"{
+    name = "/${module.workspace.environment}/curated-bucket/arn"
+} 
+
+data "aws_ssm_parameter" "ssm_param_cleaned_bucket"{
+    name = "/${module.workspace.environment}/cleaned-bucket/arn"
+} 
+
+data "aws_ssm_parameter" "ssm_param_raw_bucket"{
+    name = "/${module.workspace.environment}/raw-bucket/arn"
+} 
+
+data "aws_ssm_parameter" "ssm_param_support_bucket_name"{
+    name = "/${module.workspace.environment}/support-bucket/name"
+} 
+
+data "aws_ssm_parameter" "ssm_param_cleaned_bucket_name"{
+    name = "/${module.workspace.environment}/cleaned-bucket/name"
+} 
+
+data "aws_ssm_parameter" "ssm_param_curated_bucket_name"{
+    name = "/${module.workspace.environment}/curated-bucket/name"
+} 
+
+data "aws_ssm_parameter" "ssm_param_raw_bucket_name"{
+    name = "/${module.workspace.environment}/raw-bucket/name"
+} 
+
+######################################################################################################################
+# RESOURCE CONFIGURATION
+######################################################################################################################
 module "glue_raw_to_cleaned" {
-  source           = "../../modules/glue-raw-to-cleaned"
-  job_name         = "${var.name_raw_to_cleaned}"
-  glue_version     = "${var.glue_version_raw_to_cleaned}"
-  worker_type      = "${var.worker_type_raw_to_cleaned}"
-  number_of_workers= "${var.number_of_workers_raw_to_cleaned}"
-  script_location  = "s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}${var.script_location_raw_to_cleaned}"
-  arguments        = "${var.arguments_raw_to_cleaned}"
-  language         = "${var.language_raw_to_cleaned}"
-  bookmark         = "${var.bookmark_raw_to_cleaned}"
-  role_arn         = "${var.role_arn_raw_to_cleaned}"
+  source              = "../../modules/glue-job"
+
+  job_name            = "${var.name_raw_to_cleaned}"
+  role_glue_job_arn   = "${aws_iam_role.role_raw_to_cleaned.arn}"
+  number_of_workers   = "${var.number_of_workers_raw_to_cleaned}"
+  script_location_s3  = "s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}${var.script_location_s3_raw_to_cleaned}"
+  script_location     = "${script_location_raw_to_cleaned}"
+  arguments           = "${var.arguments_raw_to_cleaned}"
+  support_bucket_name = "${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}"
+  raw_bucket_name     = "${data.aws_ssm_parameter.ssm_param_raw_bucket_name.value}"
+  cleaned_bucket_name = "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
+  glue_version        = "${var.glue_version_raw_to_cleaned}"
+  worker_type         = "${var.worker_type_raw_to_cleaned}"
+  description         = "${var.description_raw_to_cleaned}"
+  max_retries         = "${var.max_retries_raw_to_cleaned}"
+  timeout             = "${var.timeout_raw_to_cleaned}"
+  max_concurrent      = "${var.max_concurrent_raw_to_cleaned}"
 }
 
 module "glue_cleaned_to_curated" {
-  source           = "../../modules/glue-cleaned-to-curated"
-  job_name         = "${var.name_cleaned_to_curated}"
-  glue_version     = "${var.glue_version_cleaned_to_curated}"
-  worker_type      = "${var.worker_type_cleaned_to_curated}"
-  number_of_workers= "${var.number_of_workers_cleaned_to_curated}"
-  script_location  = "s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}${var.script_location_cleaned_to_curated}"
-  arguments        = "${var.arguments_cleaned_to_curated}"
-  language         = "${var.language_cleaned_to_curated}"
-  bookmark         = "${var.bookmark_cleaned_to_curated}"
-  role_arn         = "${var.role_arn_cleaned_to_curated}"
+  source              = "../../modules/glue-job"
+
+  job_name            = "${var.name_cleaned_to_curated}"
+  role_glue_job_arn   = "${aws_iam_role.role_cleaned_to_curated.arn}"
+  number_of_workers   = "${var.number_of_workers_cleaned_to_curated}"
+  script_location_s3  = "s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}${var.script_location_s3_cleaned_to_curated}"
+  script_location     = "${script_location_cleaned_to_curated}"
+  arguments           = "${var.arguments_cleaned_to_curated}"
+  support_bucket_name = "${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}"
+  cleaned_bucket_name = "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
+  curated_bucket_name = "${data.aws_ssm_parameter.ssm_param_curated_bucket_name.value}"
+  glue_version        = "${var.glue_version_cleaned_to_curated}"
+  worker_type         = "${var.worker_type_cleaned_to_curated}"
+  description         = "${var.description_cleaned_to_curated}"
+  max_retries         = "${var.max_retries_cleaned_to_curated}"
+  timeout             = "${var.timeout_cleaned_to_curated}"
+  max_concurrent      = "${var.max_concurrent_cleaned_to_curated}"
+}
+
+######################################################################################################################
+# PARAMETER STORE OUTPUTS
+######################################################################################################################
+
+resource "aws_ssm_parameter" "glue_raw_to_cleaned" {
+  name  = "/${module.workspace.environment}/job-raw-to-cleaned/name"
+  type  = "String"
+  value = module.glue_raw_to_cleaned.glue_job_name
+}
+
+resource "aws_ssm_parameter" "raw_to_cleaned_role_arn" {
+  name      = "/${module.workspace.environment}/job-raw-to-cleaned-role/arn"
+  value     = "${aws_iam_role.role_raw_to_cleaned.arn}"
+  type      = "String"
+  overwrite = true
+}
+
+resource "aws_ssm_parameter" "raw_to_cleaned_role_name" {
+  name      = "/${module.workspace.environment}/job-raw-to-cleaned-role/name"
+  value     = "${aws_iam_role.role_raw_to_cleaned.name}"
+  type      = "String"
+  overwrite = true
+}
+
+resource "aws_ssm_parameter" "job_cleaned_to_curated_name" {
+  name  = "/${module.workspace.environment}/job-cleaned-to-curated/name"
+  type  = "String"
+  value = module.glue_cleaned_to_curated.glue_job_name
+}
+
+resource "aws_ssm_parameter" "cleaned_to_curated_role_arn" {
+  name      = "/${module.workspace.environment}/job-cleaned-to-curated-role/arn"
+  value     = "${aws_iam_role.role_cleaned_to_curated.arn}"
+  type      = "String"
+  overwrite = true
+}
+
+resource "aws_ssm_parameter" "cleaned_to_curated_role_name" {
+  name      = "/${module.workspace.environment}/job-cleaned-to-curated-role/name"
+  value     = "${aws_iam_role.role_cleaned_to_curated.name}"
+  type      = "String"
+  overwrite = true
 }

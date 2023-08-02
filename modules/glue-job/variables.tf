@@ -1,0 +1,99 @@
+#------------------------------------------------------------------------------
+# Variables
+#------------------------------------------------------------------------------
+variable "job_name" {
+  type        = string
+  default     = "glue-job"
+}
+
+variable "glue_version"{
+  type        = string
+  description = "The version of Glue to use."
+  default     = "4.0"
+}
+
+variable "worker_type"{  
+  type        = string
+  description = "The type of predefined worker that is allocated when a job runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`."
+  default     = "G.1X"
+}
+
+variable "number_of_workers"{
+  type        = number
+  description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
+  default     = 2
+}
+
+variable "script_location_s3" {
+  description = "Script location"
+  default     = ""
+}
+
+variable "script_location" {
+  description = "Local cript location "
+  default     = ""
+}
+
+variable "bookmark_options" {
+  type       = map(string)
+  default    = {
+    enabled  = "job-bookmark-enable"
+    disabled = "job-bookmark-disable"
+    paused   = "job-bookmark-pause"
+  }
+}
+
+variable "description" {
+  description = "Description of the job"
+  default     = ""
+}
+
+variable "max_retries" {
+  description = "The maximum number of times to retry this job if it fails"
+  default     = 0
+}
+
+variable "timeout" {
+  description = " The job timeout in minutes"
+  default     = 2880
+}
+
+variable "max_concurrent" {
+  description = "The maximum number of concurrent runs allowed for a job"
+  default     = 1
+}
+
+variable "arguments" {
+  description = "The map of default arguments for the job"
+  type        = map(string)
+  default     = {
+    job_language        = "python"
+    job_bookmark_option = "disabled"
+    enable_job_insights = "false"
+  }
+}
+
+variable "role_glue_job_arn" {
+  description = "Glue job role arn"
+  default     = {}
+}
+
+variable "support_bucket_name" {
+  description = "Support bucket name"
+  default     = {}
+}
+
+variable "raw_bucket_name" {
+  description = "Raw bucket name"
+  default     = {}
+}
+
+variable "cleaned_bucket_name" {
+  description = "Cleaned bucket name"
+  default     = {}
+}
+
+variable "curated_bucket_name" {
+  description = "Curated bucket name"
+  default     = {}
+}
