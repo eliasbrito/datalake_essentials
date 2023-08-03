@@ -1,4 +1,4 @@
-# **Glue Job*
+# **Glue Job**
 
 This template create a Glue job.
 
@@ -72,9 +72,9 @@ These inputs must be filled according to the usage case.
 
 | Name | Description | Type | Default |
 |------|-------------|------|---------|
-| job_name | Name of Job | `string` | `glue-job` |
-| glue_version | The version of Glue to use | `string` | `4.0` |
-| worker_type | The type of predefined worker that is allocated when a job runs | `string` | `G.1X` |
+| job_name | Name of Job | `string` | `"glue-job"` |
+| glue_version | The version of Glue to use | `string` | `"4.0"` |
+| worker_type | The type of predefined worker that is allocated when a job runs | `string` | `"G.1X"` |
 | script_location_s3 | Destination of script in S3 | `string` | `""` |
 | script_file_name | Script file name | `string` | `""` |
 | number_of_workers | Number of works | `number` | `2` |
@@ -89,7 +89,7 @@ These variables receive values that are collected inside the layer and passed in
 
 | Name | Description | Type | Default |
 |------|-------------|------|---------|
-| support_bucket_name | Support bucket name | `string` | `{}` |
-| source_bucket_name | Source bucket name | `string` | `{}` |
-| destination_bucket_name | Destination bucket name | `string` | `{}` |
-| role_glue_job_arn | Glue job role arn | `string` | `{}` |
+| support_bucket_name | Support bucket name | `string` | `""` |
+| source_bucket_name | Source bucket name | `string` | `""` |
+| destination_bucket_name | Destination bucket name | `string` | `""` |
+| role_glue_job_arn | Glue job role arn | `string` | `""` |
