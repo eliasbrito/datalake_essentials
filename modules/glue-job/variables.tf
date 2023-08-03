@@ -25,12 +25,12 @@ variable "number_of_workers"{
 }
 
 variable "script_location_s3" {
-  description = "Script location"
+  description = "Script location in s3"
   default     = ""
 }
 
-variable "script_location" {
-  description = "Local cript location "
+variable "script_file_name" {
+  description = "Script file name"
   default     = ""
 }
 
@@ -75,25 +75,20 @@ variable "arguments" {
 
 variable "role_glue_job_arn" {
   description = "Glue job role arn"
-  default     = {}
+  default     = ""
 }
 
 variable "support_bucket_name" {
   description = "Support bucket name"
-  default     = {}
+  default     = ""
 }
 
-variable "raw_bucket_name" {
-  description = "Raw bucket name"
-  default     = {}
+variable "source_bucket_name" {
+  description = "Source bucket name"
+  default     = ""
 }
 
-variable "cleaned_bucket_name" {
-  description = "Cleaned bucket name"
-  default     = {}
-}
-
-variable "curated_bucket_name" {
-  description = "Curated bucket name"
-  default     = {}
+variable "destination_bucket_name" {
+  description = "Destination bucket name"
+  default     = ""
 }

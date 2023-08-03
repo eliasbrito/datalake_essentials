@@ -30,23 +30,23 @@ variable "number_of_workers_cleaned_to_curated" {
 variable "script_location_s3_raw_to_cleaned" {
   description = "Script location in S3"
   type        = string
-  default     = "/glue_job/job_raw_to_cleaned/script_job_raw_to_cleaned.py"
+  default     = "/glue_job/job_raw_to_cleaned/"
 }
 variable "script_location_s3_cleaned_to_curated" {
   description = "Script location in S3"
   type        = string
-  default     = "/glue_job/job_cleaned_to_curated/script_job_cleaned_to_curated.py"
+  default     = "/glue_job/job_cleaned_to_curated/"
 }
 
-variable "script_location_raw_to_cleaned" {
-  description = "Local script location"
+variable "script_file_name_raw_to_cleaned" {
+  description = "Script file name raw to cleaned"
   type        = string
-  default     = "src/script_job_raw_to_cleaned.py"
+  default     = "script_job_raw_to_cleaned.py"
 }
-variable "script_location_cleaned_to_curated" {
-  description = "Local script location"
+variable "script_file_name_cleaned_to_curated" {
+  description = "Script file name cleaned to curated"
   type        = string
-  default     = "src/script_job_cleaned_to_curated.py"
+  default     = "script_job_cleaned_to_curated.py"
 }
 
 variable "arguments_raw_to_cleaned" {
@@ -66,30 +66,6 @@ variable "arguments_cleaned_to_curated" {
     job_bookmark_option = "disabled"
     enable_job_insights = "false"
   }
-}
-
-variable "support_bucket_name" {
-  description = "Support bucket name"
-  type        = string
-  default     = "support"
-}
-
-variable "raw_bucket_name" {
-  description = "Raw bucket name"
-  type        = string
-  default     = "raw"
-}
-
-variable "cleaned_bucket_name" {
-  description = "Cleaned bucket name"
-  type        = string
-  default     = "cleaned"
-}
-
-variable "curated_bucket_name" {
-  description = "Curated bucket name"
-  type        = string
-  default     = "curated"
 }
 
 variable "glue_version_cleaned_to_curated"{

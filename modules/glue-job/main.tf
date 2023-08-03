@@ -15,19 +15,19 @@ resource "aws_glue_job" "glue_job" {
   worker_type        = "${var.worker_type}"
 
   command {
-    script_location = "${var.script_location}"
+    script_location = "s3://${var.support_bucket_name}${var.script_location_s3}${var.script_file_name}"
   }
 
   default_arguments = {
-    "--curated_bucket_name" = "${var.curated_bucket_name}",
-    "--cleaned_bucket_name" = "${var.cleaned_bucket_name}",
-    "--job-bookmark-option" = "${lookup(var.bookmark_options, var.arguments["job_bookmark_option"])}",
-    "--job-language"        = "${var.arguments["job_language"]}"
-    "--enable-job-insights" = "${var.arguments["enable_job_insights"]}"
+    "--source_bucket_name"      = "${var.source_bucket_name}",
+    "--destination_bucket_name" = "${var.destination_bucket_name}",
+    "--job-bookmark-option"     = "${lookup(var.bookmark_options, var.arguments["job_bookmark_option"])}",
+    "--job-language"            = "${var.arguments["job_language"]}"
+    "--enable-job-insights"     = "${var.arguments["enable_job_insights"]}"
   }
 
   description = "${var.description}"
-  max_retries = "${var.max_retries}"
+  max_retries = "${var.max_retries}" 
   timeout     = "${var.timeout}"
 
   execution_property {
@@ -37,7 +37,7 @@ resource "aws_glue_job" "glue_job" {
 
 resource "null_resource" "entry_point_in_s3" {
   provisioner "local-exec" {
-    command = "aws s3 cp ${var.script_location} s3://${var.support_bucket_name}/glue_job/${var.job_name}/"
+    command = "aws s3 cp src/${var.script_file_name} s3://${var.support_bucket_name}${var.script_location_s3}"
   }
   triggers = {
     time = timestamp()

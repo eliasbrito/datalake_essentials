@@ -24,45 +24,45 @@ This template create a Glue job.
 
 - Exemple to execute `main.tf` locate in 300-processing-layer
   ```
-module "glue_raw_to_cleaned" {
-  source              = "../../modules/glue-job"
+  module "glue_raw_to_cleaned" {
+    source                  = "../../modules/glue-job"
 
-  job_name            = "${var.name_raw_to_cleaned}"
-  role_glue_job_arn   = "${aws_iam_role.role_raw_to_cleaned.arn}"
-  number_of_workers   = "${var.number_of_workers_raw_to_cleaned}"
-  script_location_s3  = "s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}${var.script_location_s3_raw_to_cleaned}"
-  script_location     = "${script_location_raw_to_cleaned}"
-  arguments           = "${var.arguments_raw_to_cleaned}"
-  support_bucket_name = "${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}"
-  raw_bucket_name     = "${data.aws_ssm_parameter.ssm_param_raw_bucket_name.value}"
-  cleaned_bucket_name = "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
-  glue_version        = "${var.glue_version_raw_to_cleaned}"
-  worker_type         = "${var.worker_type_raw_to_cleaned}"
-  description         = "${var.description_raw_to_cleaned}"
-  max_retries         = "${var.max_retries_raw_to_cleaned}"
-  timeout             = "${var.timeout_raw_to_cleaned}"
-  max_concurrent      = "${var.max_concurrent_raw_to_cleaned}"
-}
+    job_name                = "${var.name_raw_to_cleaned}"
+    role_glue_job_arn       = "${aws_iam_role.role_raw_to_cleaned.arn}"
+    number_of_workers       = "${var.number_of_workers_raw_to_cleaned}"
+    script_location_s3      = "${var.script_location_s3_raw_to_cleaned}"
+    script_file_name        = "${var.script_file_name_raw_to_cleaned}"
+    arguments               = "${var.arguments_raw_to_cleaned}"
+    support_bucket_name     = "${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}"
+    source_bucket_name      = "${data.aws_ssm_parameter.ssm_param_raw_bucket_name.value}"
+    destination_bucket_name = "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
+    glue_version            = "${var.glue_version_raw_to_cleaned}"
+    worker_type             = "${var.worker_type_raw_to_cleaned}"
+    description             = "${var.description_raw_to_cleaned}"
+    max_retries             = "${var.max_retries_raw_to_cleaned}"
+    timeout                 = "${var.timeout_raw_to_cleaned}"
+    max_concurrent          = "${var.max_concurrent_raw_to_cleaned}"
+  }
 
-module "glue_cleaned_to_curated" {
-  source              = "../../modules/glue-job"
+  module "glue_cleaned_to_curated" {
+    source                  = "../../modules/glue-job"
 
-  job_name            = "${var.name_cleaned_to_curated}"
-  role_glue_job_arn   = "${aws_iam_role.role_cleaned_to_curated.arn}"
-  number_of_workers   = "${var.number_of_workers_cleaned_to_curated}"
-  script_location_s3  = "s3://${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}${var.script_location_s3_cleaned_to_curated}"
-  script_location     = "${script_location_cleaned_to_curated}"
-  arguments           = "${var.arguments_cleaned_to_curated}"
-  support_bucket_name = "${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}"
-  cleaned_bucket_name = "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
-  curated_bucket_name = "${data.aws_ssm_parameter.ssm_param_curated_bucket_name.value}"
-  glue_version        = "${var.glue_version_cleaned_to_curated}"
-  worker_type         = "${var.worker_type_cleaned_to_curated}"
-  description         = "${var.description_cleaned_to_curated}"
-  max_retries         = "${var.max_retries_cleaned_to_curated}"
-  timeout             = "${var.timeout_cleaned_to_curated}"
-  max_concurrent      = "${var.max_concurrent_cleaned_to_curated}"
-}
+    job_name                = "${var.name_cleaned_to_curated}"
+    role_glue_job_arn       = "${aws_iam_role.role_cleaned_to_curated.arn}"
+    number_of_workers       = "${var.number_of_workers_cleaned_to_curated}"
+    script_location_s3      = "${var.script_location_s3_cleaned_to_curated}"
+    script_file_name        = "${var.script_file_name_cleaned_to_curated}"
+    arguments               = "${var.arguments_cleaned_to_curated}"
+    support_bucket_name     = "${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}"
+    source_bucket_name      = "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
+    destination_bucket_name = "${data.aws_ssm_parameter.ssm_param_curated_bucket_name.value}"
+    glue_version            = "${var.glue_version_cleaned_to_curated}"
+    worker_type             = "${var.worker_type_cleaned_to_curated}"
+    description             = "${var.description_cleaned_to_curated}"
+    max_retries             = "${var.max_retries_cleaned_to_curated}"
+    timeout                 = "${var.timeout_cleaned_to_curated}"
+    max_concurrent          = "${var.max_concurrent_cleaned_to_curated}"
+  }
   ```
   
 ## **Inputs**
@@ -75,8 +75,8 @@ These inputs must be filled according to the usage case.
 | job_name | Name of Job | `string` | `glue-job` |
 | glue_version | The version of Glue to use | `string` | `4.0` |
 | worker_type | The type of predefined worker that is allocated when a job runs | `string` | `G.1X` |
-| script_location_s3 | Destination of script in project | `string` | `""` |
-| script_location | Local script location | `string` | `""` |
+| script_location_s3 | Destination of script in S3 | `string` | `""` |
+| script_file_name | Script file name | `string` | `""` |
 | number_of_workers | Number of works | `number` | `2` |
 | description | Description about the Glue Job | `string` | `""` |
 | max_retries | Number of retries | `number` | `0` |
@@ -90,6 +90,6 @@ These variables receive values that are collected inside the layer and passed in
 | Name | Description | Type | Default |
 |------|-------------|------|---------|
 | support_bucket_name | Support bucket name | `string` | `{}` |
-| cleaned_bucket_name | Cleaned bucket name | `string` | `{}` |
-| curated_bucket_name | Curated bucket name | `string` | `{}` |
+| source_bucket_name | Source bucket name | `string` | `{}` |
+| destination_bucket_name | Destination bucket name | `string` | `{}` |
 | role_glue_job_arn | Glue job role arn | `string` | `{}` |
