@@ -49,7 +49,6 @@ module "cleaned_s3_bucket" {
   enable_versioning     = "${var.cleaned_enable_versioning}"
   enable_logging        = local.cleaned_enable_logging
   bucket_acl            = local.cleaned_bucket_acl
-  bucket_policy         = local.cleaned_bucket_policy
 }
 
 # CURATED BUCKET
