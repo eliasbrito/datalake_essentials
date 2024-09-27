@@ -2,9 +2,10 @@
 # # THE MODULE BLOCK 
 # ######################################################################################################################
 module "workspace" {
-    source         = "../workspace"
-    workspace_name = terraform.workspace
+  source         = "../workspace"
+  workspace_name = terraform.workspace
 }
+
 # ######################################################################################################################
 # # S3 BUCKETS
 # ######################################################################################################################
@@ -86,4 +87,9 @@ resource "aws_s3_bucket_policy" "s3_bucket_policy" {
 
   bucket = aws_s3_bucket.s3_bucket.id
   policy = "${var.bucket_policy}"
+}
+
+resource "aws_s3_bucket_notification" "bucket_notification" {
+  bucket      = aws_s3_bucket.s3_bucket.id
+  eventbridge = var.events_eventbridge
 }

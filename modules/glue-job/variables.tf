@@ -1,6 +1,6 @@
-#------------------------------------------------------------------------------
-# Variables
-#------------------------------------------------------------------------------
+#######################################################################################################################
+# VARIABLES
+#######################################################################################################################
 variable "job_name" {
   type        = string
   default     = "glue-job"
@@ -70,6 +70,7 @@ variable "arguments" {
     job_language        = "python"
     job_bookmark_option = "disabled"
     enable_job_insights = "false"
+    temp_dir            = ""
   }
 }
 
@@ -91,4 +92,10 @@ variable "source_bucket_name" {
 variable "destination_bucket_name" {
   description = "Destination bucket name"
   default     = ""
+}
+
+variable "extra_py_files" {
+  description = "The Amazon S3 paths to additional Python modules that AWS Glue adds to the Python path before running your script"
+  type        = list(string)
+  default     = []
 }
