@@ -26,7 +26,7 @@ variable "cleaned_bucket_prefix" {
 variable "curated_bucket_prefix" {
   description = "Standard bucket name"
   type        = string
-  default     = "standard"
+  default     = "curated"
 }
 variable "support_bucket_prefix" {
   description = "Support bucket name"
@@ -109,7 +109,7 @@ variable  "raw_bucket_policy_path" {
 variable  "cleaned_bucket_policy_path" {
   description = "This variable should only be filled in if it is necessary to create a bucket policy"
   type        = string
-  default     = "./bucket_policies/cleaned_bucket_policy.json"
+  default     = null
 }
 variable  "curated_bucket_policy_path" {
   description = "This variable should only be filled in if it is necessary to create a bucket policy"
