@@ -23,6 +23,12 @@ variable "crawler_name" {
   default     = ""
 }
 
+#Crawler role
+variable "crawler_role" {
+  type        = string
+  default     = ""
+}
+
 #Table prefix
 variable "crawler_table_prefix" {
   type        = string

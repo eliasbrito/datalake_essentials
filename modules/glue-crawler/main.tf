@@ -20,13 +20,13 @@ resource "aws_glue_catalog_database" "database" {
 # # CRAWLER
 # ######################################################################################################################
 resource "aws_glue_crawler" "crawler" {
-  database_name = aws_glue_catalog_database.database.name
+  database_name = "${aws_glue_catalog_database.database.name}"
   name          = "${var.crawler_name}_${module.workspace.environment}"
-  role          = aws_iam_role.crawler_role.name
-  table_prefix  = var.crawler_table_prefix
+  role          = "${var.crawler_role}"
+  table_prefix  = "${var.crawler_table_prefix}"
 
   dynamic "s3_target" {
-     for_each = var.crawler_targets
+     for_each = "${var.crawler_targets}"
     content {
       path = "s3://${var.bucket_name}/${s3_target.value}"
     }
