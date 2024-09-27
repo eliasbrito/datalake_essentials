@@ -2,41 +2,40 @@
 # Variables
 #------------------------------------------------------------------------------
 #Databases
-variable "cleaned_crawler_database" {
+variable "bucket_name" {
   type        = string
-  default     = "cleaned"
-}
-variable "curated_crawler_database" {
-  type        = string
-  default     = "curated"
+  default     = ""
 }
 
-#Crawler name
-variable "cleaned_crawler_name" {
+variable "bucket_arn" {
   type        = string
-  default     = "cleaned"
+  default     = ""
 }
-variable "curated_crawler_name" {
+
+variable "crawler_database_name" {
   type        = string
-  default     = "curated"
+  default     = ""
+} 
+
+#Crawler name
+variable "crawler_name" {
+  type        = string
+  default     = ""
+}
+
+#Crawler role
+variable "crawler_role" {
+  type        = string
+  default     = ""
 }
 
 #Table prefix
-variable "cleaned_crawler_table_prefix" {
-  type        = string
-  default     = ""
-}
-variable "curated_crawler_table_prefix" {
+variable "crawler_table_prefix" {
   type        = string
   default     = ""
 }
 
-#Targets
-variable "cleaned_crawler_targets" {
+variable "crawler_targets" {
   type        = any
-  default     = ["cleaned/"]
-}
-variable "curated_crawler_targets" {
-  type        = any
-  default     = ["curated/"]
+  default     = []
 }

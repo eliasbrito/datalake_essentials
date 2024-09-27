@@ -1,6 +1,10 @@
 #------------------------------------------------------------------------------
 # Variables
 #------------------------------------------------------------------------------
+variable "aws_region" {
+  default = "us-east-1"
+}
+
 variable "name_raw_to_cleaned" {
   description = "Job name"
   type        = string
@@ -10,28 +14,6 @@ variable "name_cleaned_to_curated" {
   description = "Job name"
   type        = string
   default     = "cleaned-to-curated"
-}
-
-variable "glue_version_raw_to_cleaned" {
-  type        = string
-  description = "The version of Glue to use."
-  default     = "4.0"
-}
-variable "glue_version_cleaned_to_curated" {
-  type        = string
-  description = "The version of Glue to use."
-  default     = "4.0"
-}
-
-variable "worker_type_raw_to_cleaned" {
-  type        = string
-  description = "The type of predefined worker that is allocated when a job runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`."
-  default     = "G.1X"
-}
-variable "worker_type_cleaned_to_curated" {
-  type        = string
-  description = "The type of predefined worker that is allocated when a job runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`."
-  default     = "G.1X"
 }
 
 variable "number_of_workers_raw_to_cleaned" {
@@ -45,55 +27,101 @@ variable "number_of_workers_cleaned_to_curated" {
   default     = 2
 }
 
-variable "script_location_raw_to_cleaned" {
-  description = "Script location default"
+variable "script_location_s3_raw_to_cleaned" {
+  description = "Script location in S3"
   type        = string
-  default     = "s3://datalake-foundation-support-us-east-1-435225306711-dev/job_raw_to_cleaned/script_job_raw_to_cleaned.py"
+  default     = "/glue_job/job_raw_to_cleaned/"
 }
-variable "script_location_cleaned_to_curated" {
-  description = "Script location default"
+variable "script_location_s3_cleaned_to_curated" {
+  description = "Script location in S3"
   type        = string
-  default     = "s3://datalake-foundation-support-us-east-1-435225306711-dev/job_cleaned_to_curated/script_job_cleaned_to_curated.py"
+  default     = "/glue_job/job_cleaned_to_curated/"
+}
+
+variable "script_file_name_raw_to_cleaned" {
+  description = "Script file name raw to cleaned"
+  type        = string
+  default     = "script_job_raw_to_cleaned.py"
+}
+variable "script_file_name_cleaned_to_curated" {
+  description = "Script file name cleaned to curated"
+  type        = string
+  default     = "script_job_cleaned_to_curated.py"
 }
 
 variable "arguments_raw_to_cleaned" {
-  type    = map(string)
-  default = {}
+  description = "The map of default arguments for the job"
+  type        = map(string)
+  default     = {
+    job_language        = "python"
+    job_bookmark_option = "disabled"
+    enable_job_insights = "false"
+  }
 }
 variable "arguments_cleaned_to_curated" {
-  type    = map(string)
-  default = {}
+  description = "The map of default arguments for the job"
+  type        = map(string)
+  default     = {
+    job_language        = "python"
+    job_bookmark_option = "disabled"
+    enable_job_insights = "false"
+  }
 }
 
-variable "language_raw_to_cleaned" {
-  default = "python"
+variable "glue_version_cleaned_to_curated"{
+  type        = string
+  description = "The version of Glue to use."
+  default     = "4.0"
 }
-variable "language_cleaned_to_curated" {
-  default = "python"
-}
-
-variable "bookmark_raw_to_cleaned" {
-  default     = "disabled"
-  description = "It can be enabled, disabled or paused."
-}
-variable "bookmark_cleaned_to_curated" {
-  default     = "disabled"
-  description = "It can be enabled, disabled or paused."
+variable "glue_version_raw_to_cleaned"{
+  type        = string
+  description = "The version of Glue to use."
+  default     = "4.0"
 }
 
-
-variable "role_arn_raw_to_cleaned" {
-  default = ""
-  type=string
+variable "worker_type_cleaned_to_curated"{  
+  type        = string
+  description = "The type of predefined worker that is allocated when a job runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`."
+  default     = "G.1X"
 }
-variable "role_arn_cleaned_to_curated" {
-  default = ""
-  type=string
+variable "worker_type_raw_to_cleaned"{  
+  type        = string
+  description = "The type of predefined worker that is allocated when a job runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`."
+  default     = "G.1X"
 }
 
+variable "description_cleaned_to_curated" {
+  description = "Description of the job"
+  default     = "Glue job responsible for processing bucket data from cleaned to curated"
+}
+variable "description_raw_to_cleaned" {
+  description = "Description of the job"
+  default     = "Glue job responsible for processing bucket data from raw to cleaned"
+}
 
+variable "max_retries_cleaned_to_curated" {
+  description = "The maximum number of times to retry this job if it fails"
+  default     = 0
+}
+variable "max_retries_raw_to_cleaned" {
+  description = "The maximum number of times to retry this job if it fails"
+  default     = 0
+}
 
+variable "timeout_cleaned_to_curated" {
+  description = "The job timeout in minutes"
+  default     = 2880
+}
+variable "timeout_raw_to_cleaned" {
+  description = "The job timeout in minutes"
+  default     = 2880
+}
 
-
-
-
+variable "max_concurrent_cleaned_to_curated" {
+  description = "The maximum number of concurrent runs allowed for a job"
+  default     = 1
+}
+variable "max_concurrent_raw_to_cleaned" {
+  description = "The maximum number of concurrent runs allowed for a job"
+  default     = 1
+}

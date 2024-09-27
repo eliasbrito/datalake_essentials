@@ -1,4 +1,4 @@
-# Data Lake Foundation #
+# Data Lake Essentials #
 
 ## **1 - Purpose**
 

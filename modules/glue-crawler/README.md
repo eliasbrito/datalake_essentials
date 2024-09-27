@@ -3,8 +3,10 @@ This module is responsible for creating the crawlers, the resources created are:
 
 * Cleaned crawler
 * Cleaned database
+* Cleaned tables
 * Curated crawler
 * Curated database
+* Curated tables
 * Role and Policy for cleaned and curated
 * Parameter store
 
@@ -25,7 +27,9 @@ The module consists of the following parameters:
 | cleaned_crawler_name | Glue crawler name | `string` | `cleaned` |
 | cleaned_crawler_table_prefix | The table prefix used for catalog tables that are created | `string` | `""` |
 | cleaned_crawler_targets |  Buckets target paths | `any` | `cleaned/` |
+| cleaned_tables_name |  List of tables for cleaned | `any` | `cleaned` |
 | curated_crawler_database | Glue database name | `string` | `curated` |
 | curated_crawler_name | Glue crawler name | `string` | `curated` |
 | curated_crawler_table_prefix | The table prefix used for catalog tables that are created | `string` | `""` |
 | curated_crawler_targets | Buckets target paths | `any` | `curated/` |
+| curated_tables_name | List of tables for curated | `any` | `table_1, table_2` |
