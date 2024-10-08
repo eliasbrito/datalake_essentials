@@ -31,21 +31,13 @@ resource "aws_athena_workgroup" "work_group_datalake_template" {
 # QUICKSIGHT GROUPS
 resource "aws_quicksight_group" "quicksight_groups" {
   count      = length(var.group_prefix)  
-<<<<<<< HEAD
-  group_name = "${var.group_prefix[count.index]}-${module.workspace.environment}"
-=======
   group_name = "${var.group_prefix[count.index]}"
->>>>>>> feature/visualization-layer
 }
 
 # QUICKSIGHT MEMBERS GROUP
 resource "aws_quicksight_group_membership" "quicksight_members_group" {
   count       = length(var.member_name)  
-<<<<<<< HEAD
-  group_name  = "${var.member_name[count.index].group}-${module.workspace.environment}"
-=======
   group_name  = "${var.member_name[count.index].group}"
->>>>>>> feature/visualization-layer
   member_name = "${var.member_name[count.index].username}"
   depends_on = [
     aws_quicksight_group.quicksight_groups
@@ -57,11 +49,7 @@ resource "aws_quicksight_group_membership" "quicksight_members_group" {
 resource "aws_quicksight_data_source" "data_source_quicksight"{
   #count          = length(var.group_prefix) 
   data_source_id = "${random_id.random_datasource.dec}"
-<<<<<<< HEAD
-  name           = "datasource_${module.workspace.organization}_${module.workspace.environment}"   
-=======
   name           = "datasource_${var.organization_prefix}_${module.workspace.environment}"   
->>>>>>> feature/visualization-layer
   parameters {
     athena {
       work_group = aws_athena_workgroup.work_group_datalake_template.name

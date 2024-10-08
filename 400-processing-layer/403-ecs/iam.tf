@@ -25,27 +25,19 @@ resource "aws_iam_policy" "ecs_task_policy" {
 			"Action":  [
 				"secretsmanager:GetSecretValue"
       		],
-			"Resource": [
-				"arn:aws:secretsmanager:${var.aws_region}:${data.aws_caller_identity.current.account_id}:secret:prod/CLIENTE/Bitrix-*",
-				"arn:aws:secretsmanager:${var.aws_region}:${data.aws_caller_identity.current.account_id}:secret:prod/CLIENTE/DataLake/MySQL-*"
-			]
+			"Resource": "*"
 		},
 		{
 			"Effect": "Allow",
 			"Action": "glue:GetConnection",
-			"Resource": [
-				"arn:aws:glue:${var.aws_region}:${data.aws_caller_identity.current.account_id}:connection/${data.aws_ssm_parameter.glue_connection_mysql_name.value}",
-				"arn:aws:glue:${var.aws_region}:${data.aws_caller_identity.current.account_id}:catalog"
-			]
+			"Resource": "*"
 		},
 		{
 			"Effect": "Allow",
 			"Action":  [
 				"ssm:GetParameter"
 				],
-			"Resource": [
-				"${data.aws_ssm_parameter.list_groups_id_bitrix.arn}"
-			]
+			"Resource": "*"
 		}
 	]
 }

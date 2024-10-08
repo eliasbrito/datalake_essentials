@@ -22,14 +22,6 @@ data "aws_ssm_parameter" "private_subnets" {
   with_decryption = true
 }
 
-data "aws_ssm_parameter" "glue_connection_mysql_name" {
-  name            = "/${terraform.workspace}/glue-connection-mysql/name"
-}
-
-data "aws_ssm_parameter" "list_groups_id_bitrix" {
-  name      = "/${module.workspace.environment}/list-groups-id-bitrix/ids"
-}
-
 ######################################################################################################################
 # RESOURCE CONFIGURATION
 ######################################################################################################################
@@ -52,10 +44,7 @@ resource "aws_ecs_task_definition" "ecs_task_definition" {
       "image":"${aws_ecr_repository.ecr_repository.repository_url}:latest",
       "environment": [
           {"name": "RAW_BUCKET_NAME","value":"${data.aws_ssm_parameter.ssm_param_raw_bucket_name.value}"},
-          {"name": "REGION", "value":"${var.aws_region}"},
-          {"name": "SECRET_NAME_BITRIX", "value": "prod/CLIENTE/Bitrix"},
-          {"name": "GLUE_CONNECTION_MYSQL", "value": "${data.aws_ssm_parameter.glue_connection_mysql_name.value}"},
-          {"name": "LIST_GROUP_IDS_BITRIX", "value": "/${module.workspace.environment}/list-groups-id-bitrix/ids"}                
+          {"name": "REGION", "value":"${var.aws_region}"}           
         ],
       "logConfiguration":{
       "logDriver":"awslogs",
