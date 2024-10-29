@@ -1,12 +1,12 @@
-#------------------------------------------------------------------------------
-# Outputs
-#------------------------------------------------------------------------------
+######################################################################################################################
+# OUTPUTS
+######################################################################################################################
 output "name" {
   value = local.name
 }
 
 output "prefix_name" {
-  value = "datalake-foundation"
+  value = "datalake-essentials"
 }
 
 output "context" {
@@ -16,6 +16,7 @@ output "context" {
 output "organization" {
   value = var.organization
 }
+
 output "environment" {
   value = local.environment
 }
@@ -25,6 +26,6 @@ output "default_tags" {
     "${var.organization}/context"        = local.context
     "${var.organization}/environment"    = local.environment
     "${var.organization}/provisioned-by" = "terraform"
-    "${var.organization}/project"        = "datalake-foundation"
+    "${var.organization}/project"        = "datalake-essentials"
   }
 }

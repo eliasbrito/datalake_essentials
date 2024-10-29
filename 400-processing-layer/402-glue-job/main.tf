@@ -82,7 +82,7 @@ module "glue_cleaned_to_curated" {
   arguments = merge(
     var.arguments_cleaned_to_curated,
     {
-      conf                       = "${var.parameter_conf_cleaned_to_curated}${data.aws_ssm_parameter.ssm_param_trusted_bucket_name.value}"
+      conf                       = "${var.parameter_conf_cleaned_to_curated}${data.aws_ssm_parameter.ssm_param_curated_bucket_name.value}"
       datalake-formats           = "${var.parameter_iceberg_cleaned_to_curated}"
       database                   = "${data.aws_ssm_parameter.curated_database_name.value}"
     }

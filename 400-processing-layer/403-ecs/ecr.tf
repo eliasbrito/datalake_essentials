@@ -1,7 +1,6 @@
 ######################################################################################################################
 # ECR / DOCKERFILE / PYTHON CODE
 ######################################################################################################################
-# ECR REPOSITORY
 resource "aws_ecr_repository" "ecr_repository" {
   name = "${module.workspace.organization}-${var.ecr_repository_name}-${module.workspace.environment}"
   

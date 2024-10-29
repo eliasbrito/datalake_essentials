@@ -1,3 +1,6 @@
+######################################################################################################################
+# VARIABLES
+######################################################################################################################
 variable "workspace_name" {
   type        = string
   description = "The name of workspace"
@@ -5,7 +8,7 @@ variable "workspace_name" {
 
 variable "organization" {
   type    = string
-  default = "ecore"
+  default = "datalake-essentials"
 }
 
 variable "context" {

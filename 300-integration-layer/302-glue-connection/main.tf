@@ -1,3 +1,6 @@
+#######################################################################################################################
+# LOCALS 
+#######################################################################################################################
 locals {
   secret_data = jsondecode(data.aws_secretsmanager_secret_version.db_secret_version.secret_string)
   jdbc_url = "jdbc:${local.secret_data.engine}://${local.secret_data.host}:${local.secret_data.port}/${local.secret_data.dbname}"
@@ -49,8 +52,8 @@ resource "aws_glue_connection" "glue_connection" {
 # PARAMETER STORE OUTPUTS
 ######################################################################################################################
 resource "aws_ssm_parameter" "glue_connection" {
-    name = "/${module.workspace.environment}/glue-connection-${var.connection_type_name}/name"
-    value = "${aws_glue_connection.glue_connection.name}"
-    type = "String"
-    description = "SSM Parameter store for glue connection for the database"
+  name = "/${module.workspace.environment}/glue-connection-${var.connection_type_name}/name"
+  value = "${aws_glue_connection.glue_connection.name}"
+  type = "String"
+  description = "SSM Parameter store for glue connection for the database"
 }

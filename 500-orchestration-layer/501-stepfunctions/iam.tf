@@ -1,7 +1,6 @@
 ######################################################################################################################
 # ROLE AND POLICY STATE MACHINE
 ######################################################################################################################
-
 resource "aws_iam_role" "iam_role_for_step_function" {
   name = "${module.workspace.organization}-datalake-step-function-role-${module.workspace.environment}"
   assume_role_policy = jsonencode({

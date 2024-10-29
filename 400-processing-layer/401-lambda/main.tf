@@ -64,7 +64,6 @@ module "ingestion_lambda_function" {
   vpc_security_group_ids = ["${data.aws_ssm_parameter.lambda_ingestion_sg.value}"]
 }
 
-
 ######################################################################################################################
 # PARAMETER STORE OUTPUTS
 ######################################################################################################################
@@ -75,5 +74,4 @@ resource "aws_ssm_parameter" "ingestion_lambda_function_parameter_arn" {
   lifecycle {
     ignore_changes = [value]
   }
-  
 }

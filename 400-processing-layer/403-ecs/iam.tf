@@ -1,7 +1,6 @@
-# ######################################################################################################################
-# # ECS - TASK ROLE/POLICY
-# ######################################################################################################################
-# POLICY
+#######################################################################################################################
+# ECS - TASK ROLE/POLICY
+#######################################################################################################################
 resource "aws_iam_policy" "ecs_task_policy" {
   	name = "${module.workspace.organization}-ecs-full-load-task-policy-${module.workspace.environment}"
   	policy = <<EOF
@@ -44,14 +43,12 @@ resource "aws_iam_policy" "ecs_task_policy" {
 EOF
 }
 
-# ROLE
 resource "aws_iam_role" "ecs_task_role" {
   name = "${module.workspace.organization}-ecs-full-load-task-role-${module.workspace.environment}"
   path = "/"
   assume_role_policy = "${data.aws_iam_policy_document.ecs_task_iam_policy.json}"
 }
 
-# ASSUME ROLE
 data "aws_iam_policy_document" "ecs_task_iam_policy" {
     statement {
         actions = ["sts:AssumeRole"]
@@ -62,16 +59,14 @@ data "aws_iam_policy_document" "ecs_task_iam_policy" {
     }
 }
 
-# ATTACHMENT
 resource "aws_iam_role_policy_attachment" "ecs_task_role_attachment" {
   role = "${aws_iam_role.ecs_task_role.name}"
   policy_arn = "${aws_iam_policy.ecs_task_policy.arn}"
 }
 
-# ######################################################################################################################
-# # ECS - EXECUTION ROLE/POLICY
-# ######################################################################################################################
-# POLICY
+#######################################################################################################################
+# ECS - EXECUTION ROLE/POLICY
+#######################################################################################################################
 resource "aws_iam_policy" "ecs_execution_policy" {
   	name = "${module.workspace.organization}-ecs-full-load-execution-policy-${module.workspace.environment}"
   	policy = <<EOF
@@ -120,14 +115,12 @@ resource "aws_iam_policy" "ecs_execution_policy" {
 EOF
 }
 
-# ROLE
 resource "aws_iam_role" "ecs_execution_role" {
   name = "${module.workspace.organization}-ecs-full-load-execution-role-${module.workspace.environment}"
   path = "/"
   assume_role_policy = "${data.aws_iam_policy_document.ecs_execution_iam_policy.json}"
 }
 
-# ASSUME ROLE
 data "aws_iam_policy_document" "ecs_execution_iam_policy" {
     statement {
         actions = ["sts:AssumeRole"]
@@ -138,7 +131,6 @@ data "aws_iam_policy_document" "ecs_execution_iam_policy" {
     }
 }
 
-# ATTACHMENT
 resource "aws_iam_role_policy_attachment" "ecs_execution_role_attachment" {
   role = "${aws_iam_role.ecs_execution_role.name}"
   policy_arn = "${aws_iam_policy.ecs_execution_policy.arn}"

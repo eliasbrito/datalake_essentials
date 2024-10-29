@@ -5,41 +5,43 @@ variable "aws_region" {
   type        = string
   default     = ""
 }
+
 variable "account_id" {
   description = ""
   type        = string
   default     = ""
 }
-### BUCKET NAME
+# BUCKET NAME
 variable "bucket_prefix" {
   type        = string
   default     = ""
 }
-### VERSIONING
+
+# VERSIONING
 variable  "enable_versioning" {
   type        = string
   default     = "Enabled"
 }
 
-### LOGGING
+# LOGGING
 variable  "enable_logging" {
   type        = string
   default     = ""
 }
 
-### ACL
+# ACL
 variable  "bucket_acl" {
   type        = string
   default     = ""
 }
 
-### BUCKET POLICY
+# BUCKET POLICY
 variable  "bucket_policy" {
   type        = string
   default     = ""
 }
 
-### EVENT EVENTBRIDGE
+# EVENT EVENTBRIDGE
 variable  "events_eventbridge" {
   type        = string
   default     = false

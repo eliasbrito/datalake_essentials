@@ -2,13 +2,8 @@
 # THE MODULE BLOCK 
 #######################################################################################################################
 locals {
-  # Obter o nome base dos arquivos Python adicionais
   extra_py_files_filenames = [for file in var.extra_py_files : basename(file)]
-  
-  # Criar uma lista de caminhos S3 para os arquivos Python adicionais
   extra_py_files_paths = [for filename in local.extra_py_files_filenames : "s3://${var.support_bucket_name}${var.script_location_s3}function/${filename}"]
-  
-  # Criar um parâmetro para --extra-py-files se houver arquivos adicionais
   extra_py_files_parameter = length(var.extra_py_files) > 0 ? {"--extra-py-files" = join(",", local.extra_py_files_paths)} : {}
 }
 
@@ -18,6 +13,7 @@ module "workspace" {
     source         = "../workspace"
     workspace_name = terraform.workspace
 }
+
 #######################################################################################################################
 # GLUE JOB
 #######################################################################################################################

@@ -69,6 +69,7 @@ resource "aws_ssm_parameter" "cleaned_crawler_arn" {
   type  = "String"
   value = "${aws_glue_crawler.crawler_cleaned.arn}"
 }
+
 resource "aws_ssm_parameter" "cleaned_crawler_name" {
   name  = "/${module.workspace.environment}/cleaned-crawler/name"
   type  = "String"
@@ -92,6 +93,7 @@ resource "aws_ssm_parameter" "curated_crawler_arn" {
   type  = "String"
   value = "${aws_glue_crawler.crawler_curated.arn}"
 }
+
 resource "aws_ssm_parameter" "curated_crawler_name" {
   name  = "/${module.workspace.environment}/curated-crawler/name"
   type  = "String"

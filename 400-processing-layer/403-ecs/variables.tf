@@ -1,6 +1,6 @@
-#------------------------------------------------------------------------------
-# Variables
-#------------------------------------------------------------------------------
+######################################################################################################################
+# VARIABLES
+######################################################################################################################
 variable "aws_region" {
   description = "The AWS region to work in"
   type        = string
@@ -40,18 +40,22 @@ variable "ecs_task_definition_name" {
   type        = string
   default     = "ecs-full-load"
 }
+
 variable "ecs_task_definition_memory" {
   type        = number
   default     = 16384
 }
+
 variable "ecs_task_definition_cpu" {
   type        = number
   default     = 4096
 }
+
 variable "ecs_task_definition_newtwork_mode" {
   type        = string
   default     = "awsvpc"
 }
+
 variable "ecs_task_definition_requires_compatibilities" {
   type        = string
   default     = "FARGATE"

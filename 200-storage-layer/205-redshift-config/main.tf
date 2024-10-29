@@ -15,10 +15,10 @@ data "aws_ssm_parameter" "redshift_cluster_arn" {
   name            = "/${module.workspace.environment}/redshift-cluster/arn"
   with_decryption = true
 }
-# ######################################################################################################################
-# ROLE REDSHIFT
-# ######################################################################################################################
 
+#######################################################################################################################
+# ROLE REDSHIFT
+#######################################################################################################################
 resource "aws_redshift_cluster_iam_roles" "redshift_role" {
   cluster_identifier = data.aws_ssm_parameter.redshift_cluster_identifier.value
   iam_role_arns      = [aws_iam_role.redshift_iam_role.arn]
@@ -31,9 +31,9 @@ resource "time_sleep" "wait_for_policy_role_attachment" {
   depends_on = [aws_iam_role_policy_attachment.redshift_policy_attachment]
 }
 
-# ######################################################################################################################
+#######################################################################################################################
 # REDSHIFT SCHEDULE
-# ######################################################################################################################
+#######################################################################################################################
 resource "aws_redshift_scheduled_action" "resume_day" {
   name     = "${module.workspace.organization}-redshift-cluster-schedule-resume-day-${module.workspace.environment}"
   schedule = "cron(30 11 ? * 1-5 *)"

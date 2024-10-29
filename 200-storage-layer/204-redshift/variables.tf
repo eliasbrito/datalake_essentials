@@ -1,23 +1,26 @@
 ######################################################################################################################
 # VARIABLES
 ######################################################################################################################
-
 variable "aws_region" {
   description = "AWS region."
   type        = string
-  default     = "sa-east-1"
+  default     = "us-east-1"
 }
+
 variable "redshift_cluster_identitfier" {
   description = "The string that identifies the cluster of the redshift."
   type        = string
   default     = "redshift"
 }
+
 variable "redshift_cluster_node_type" {
   type = string
 }
+
 variable "redshift_cluster_number_of_nodes" {
   type = string
 }
+
 variable "redshift_database_name" {
   description = "The string that identifies the name of the database."
   type        = string

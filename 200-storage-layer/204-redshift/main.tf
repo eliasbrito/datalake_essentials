@@ -52,7 +52,6 @@ resource "aws_secretsmanager_secret_version" "master_version" {
 ######################################################################################################################
 # RESOURCE CONFIGURATION
 ######################################################################################################################
-
 module "redshift_cluster" {
   depends_on = [ aws_secretsmanager_secret_version.master_version ]
   source  = "terraform-aws-modules/redshift/aws"
@@ -106,7 +105,6 @@ resource "aws_glue_connection" "redshift_connection" {
 ######################################################################################################################
 # PARAMETER STORE OUTPUTS
 ######################################################################################################################
-
 resource "aws_ssm_parameter" "redshift_cluster_host_name" {
   name  = "/${module.workspace.environment}/redshift-cluster/host"
   type  = "String"

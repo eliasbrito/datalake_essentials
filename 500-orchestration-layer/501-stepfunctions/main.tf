@@ -7,6 +7,7 @@ data "aws_ssm_parameter" "raw_to_cleaned_job_name" {
   name            = "/${module.workspace.environment}/job-raw-to-cleaned/name"
   with_decryption = true
 }
+
 data "aws_ssm_parameter" "raw_to_cleaned_job_arn" {
   name            = "/${module.workspace.environment}/job-raw-to-cleaned/arn"
   with_decryption = true
@@ -16,6 +17,7 @@ data "aws_ssm_parameter" "cleaned_to_curated_job_name" {
   name            = "/${module.workspace.environment}/job-cleaned-to-curated/name"
   with_decryption = true
 }
+
 data "aws_ssm_parameter" "cleaned_to_curated_job_arn" {
   name            = "/${module.workspace.environment}/job-cleaned-to-curated/arn"
   with_decryption = true
@@ -30,6 +32,7 @@ data "aws_ssm_parameter" "cleaned_crawler_name" {
   name            = "/${module.workspace.environment}/cleaned-crawler/name"
   with_decryption = true
 }
+
 data "aws_ssm_parameter" "cleaned_crawler_arn" {  
   name            = "/${module.workspace.environment}/cleaned-crawler/arn"
   with_decryption = true
@@ -39,13 +42,14 @@ data "aws_ssm_parameter" "curated_crawler_name" {
   name            = "/${module.workspace.environment}/curated-crawler/name"
   with_decryption = true
 }
+
 data "aws_ssm_parameter" "curated_crawler_arn" {  
   name            = "/${module.workspace.environment}/curated-crawler/arn"
   with_decryption = true
 }
 
 data "aws_ssm_parameter" "ssm_param_support_bucket"{
-    name = "/${module.workspace.environment}/support-bucket/name"
+  name = "/${module.workspace.environment}/support-bucket/name"
 } 
 
 data "aws_ssm_parameter" "ingestion_lambda_function" {
@@ -87,6 +91,7 @@ data "aws_ssm_parameter" "aws_ecs_task_definition_execution_role_arn" {
   name            = "/${module.workspace.environment}/ecs-full-load-execution-task-definition-role/arn"
   with_decryption = true
 }
+
 data "aws_ssm_parameter" "aws_ecs_task_definition_task_role_arn" {  
   name            = "/${module.workspace.environment}/ecs-full-load-task-task-definition-role/arn"
   with_decryption = true
@@ -95,7 +100,6 @@ data "aws_ssm_parameter" "aws_ecs_task_definition_task_role_arn" {
 ######################################################################################################################
 # RESOURCE CONFIGURATION
 ######################################################################################################################
-
 resource "aws_sfn_state_machine" "state_machine" {
   name     = "${module.workspace.organization}-workflow-datalake-${module.workspace.environment}"
   role_arn = aws_iam_role.iam_role_for_step_function.arn
@@ -363,9 +367,9 @@ resource "aws_sfn_state_machine" "state_machine" {
 # PARAMETER STORE OUTPUTS
 ######################################################################################################################
 resource "aws_ssm_parameter" "state_machine" {
-    name      = "/${module.workspace.environment}/step-function/arn"
-    value     = "${aws_sfn_state_machine.state_machine.arn}"
-    type      = "String"
+  name      = "/${module.workspace.environment}/step-function/arn"
+  value     = "${aws_sfn_state_machine.state_machine.arn}"
+  type      = "String"
 }
 
 

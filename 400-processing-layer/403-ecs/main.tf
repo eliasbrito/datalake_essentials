@@ -25,6 +25,7 @@ data "aws_ssm_parameter" "private_subnets" {
 ######################################################################################################################
 # RESOURCE CONFIGURATION
 ######################################################################################################################
+
 # ECS TASK DEFINITION 
 resource "aws_ecs_task_definition" "ecs_task_definition" {
   family                   = "${module.workspace.organization}-${var.ecr_repository_name}-task-definition-${module.workspace.environment}"
@@ -91,6 +92,7 @@ resource "aws_ssm_parameter" "aws_ecs_task_definition_execution_role_arn" {
   value     = aws_iam_role.ecs_execution_role.arn 
   type      = "String"
 }
+
 resource "aws_ssm_parameter" "aws_ecs_task_definition_execution_role_name" {
   name      = "/${module.workspace.environment}/ecs-full-load-execution-task-definition-role/name"
   value     = aws_iam_role.ecs_execution_role.name 
@@ -103,6 +105,7 @@ resource "aws_ssm_parameter" "aws_ecs_task_definition_task_role_arn" {
   value     = aws_iam_role.ecs_task_role.arn 
   type      = "String"
 }
+
 resource "aws_ssm_parameter" "aws_ecs_task_definition_task_role_name" {
   name      = "/${module.workspace.environment}/ecs-full-load-task-task-definition-role/name"
   value     = aws_iam_role.ecs_task_role.name 

@@ -1,7 +1,6 @@
 ######################################################################################################################
 # ROLE AND POLICY SCHEDULE
 ######################################################################################################################
-
 resource "aws_iam_role" "eventbridge_role" {
   name = "${module.workspace.organization}-eventbridge-role-${module.workspace.environment}"
 
