@@ -10,7 +10,7 @@ locals {
 # DATA INPUT CONFIGURATION
 ######################################################################################################################
 data "aws_secretsmanager_secret_version" "db_secret_version" {
-  secret_id = "${secret_secrets_manager_name}"
+  secret_id =  var.secret_secrets_manager_name
 }
 
 data "aws_ssm_parameter" "private_subnets" {
@@ -36,7 +36,7 @@ data "aws_ssm_parameter" "lambda_ingestion_sg" {
 resource "aws_glue_connection" "glue_connection" {
   connection_properties = {
     JDBC_CONNECTION_URL = "${local.jdbc_url}"
-    SECRET_ID           = "${secret_secrets_manager_name}" 
+    SECRET_ID           = var.secret_secrets_manager_name
   }
 
   name = "${module.workspace.organization}-glue-connection-${var.connection_type_name}-${module.workspace.environment}"

@@ -1,0 +1,6 @@
+.terraform/
+terraform*
+terraform-docs/
+/*.tfvars
+*.tfstate*
+*.lock.hcl*

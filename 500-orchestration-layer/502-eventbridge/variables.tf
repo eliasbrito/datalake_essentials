@@ -10,7 +10,7 @@ variable "aws_region" {
 variable "schedule_name" {
   description = "EventBridge rule name"
   type        = string
-  default     = "rule-eventbridge-target-stepfunctions"
+  default     = "rule-eb-target-stepfunctions"
 }
 
 variable "schedule_expression" {

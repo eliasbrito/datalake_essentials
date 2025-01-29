@@ -29,8 +29,9 @@ resource "aws_iam_policy" "iam_policy_for_step_function" {
           "sns:Publish"
         ],
         "Resource" : [
-          "${data.aws_ssm_parameter.stepfunction_error_catch_topic.value}"]
-      },     
+          "${data.aws_ssm_parameter.stepfunction_error_catch_topic.value}"
+        ]
+      },
       {
         "Effect" : "Allow",
         "Action" : [          
@@ -61,7 +62,8 @@ resource "aws_iam_policy" "iam_policy_for_step_function" {
           "lambda:InvokeFunction"
         ],
         "Resource" : [
-          "${data.aws_ssm_parameter.ingestion_lambda_function.value}:$LATEST"]
+          "${data.aws_ssm_parameter.ingestion_lambda_function.value}:$LATEST"
+        ]
       },
       {
         "Effect": "Allow",
@@ -69,36 +71,37 @@ resource "aws_iam_policy" "iam_policy_for_step_function" {
             "ecs:RunTask"
         ],
         "Resource": [
-            "${data.aws_ssm_parameter.aws_ecs_task_definition.value}",
+            "${data.aws_ssm_parameter.aws_ecs_task_definition.value}"
         ]
       },
       {
-      "Effect": "Allow",
-      "Action": [
+        "Effect": "Allow",
+        "Action": [
           "events:PutTargets",
           "events:PutRule",
           "events:DescribeRule"
-      ],
-      "Resource": [
-          "arn:aws:events:${var.aws_region}:${data.aws_caller_identity.current.account_id}}:rule/StepFunctionsGetEventsForECSTaskRule"
-      ]
+        ],
+        "Resource": [
+          "arn:aws:events:${var.aws_region}:${data.aws_caller_identity.current.account_id}:rule/StepFunctionsGetEventsForECSTaskRule"
+        ]
       },
       {
-      "Action": "iam:PassRole",
-      "Effect": "Allow",
-      "Resource": [
-        "${data.aws_ssm_parameter.aws_ecs_task_definition_execution_role_arn.value}",
-        "${data.aws_ssm_parameter.aws_ecs_task_definition_task_role_arn.value}"
-      ],
-      "Condition": {
+        "Action": "iam:PassRole",
+        "Effect": "Allow",
+        "Resource": [
+          "${data.aws_ssm_parameter.aws_ecs_task_definition_execution_role_arn.value}",
+          "${data.aws_ssm_parameter.aws_ecs_task_definition_task_role_arn.value}"
+        ],
+        "Condition": {
           "StringLike": {
-              "iam:PassedToService": "ecs-tasks.amazonaws.com"
+            "iam:PassedToService": "ecs-tasks.amazonaws.com"
           }
+        }
       }
-    }, 
     ]
   })
 }
+
 
 resource "aws_iam_policy_attachment" "iam_attach_policy_for_step_function" {
   name = "${module.workspace.organization}-datalake-step-function-policy-attachment-${module.workspace.environment}"

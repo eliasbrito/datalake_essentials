@@ -72,6 +72,49 @@ resource "aws_security_group_rule" "ingress_ecs_full_load" {
   security_group_id = aws_security_group.ecs_full_load_sg.id
 }
 
+
+# Openmetadata Security Group
+resource "aws_security_group" "openmetadata_sg" {
+  name   = "${module.workspace.organization}-openmetadata-sg-${module.workspace.environment}"
+  vpc_id = data.aws_ssm_parameter.vpc_id.value
+  tags   = { Name = "${module.workspace.organization}-openmetadata-sg-${module.workspace.environment}" }
+
+  lifecycle {
+    ignore_changes = [
+      name,
+    ]
+  }
+}
+
+# liberando acesso geral de entrada
+resource "aws_security_group_rule" "ingress_openmetadata_sg" {
+  type                     = "ingress"
+  from_port                = 0
+  to_port                  = 65535
+  protocol                 = "-1" 
+  cidr_blocks             = ["0.0.0.0/0"]  # Permite acesso de qualquer IP
+  security_group_id        = aws_security_group.openmetadata_sg.id
+}
+
+#forma original
+# resource "aws_security_group_rule" "ingress_openmetadata_sg" {
+#   type                     = "ingress"
+#   from_port                = 0
+#   to_port                  = 65535
+#   protocol                 = "-1"
+#   source_security_group_id = aws_security_group.openmetadata_sg.id
+#   security_group_id        = aws_security_group.openmetadata_sg.id
+# }
+
+resource "aws_security_group_rule" "egress_openmetadata_sg" {
+  type              = "egress"
+  from_port         = 0
+  to_port           = 65535
+  protocol          = "-1"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.openmetadata_sg.id
+}
+
 ######################################################################################################################
 # PARAMETER STORE OUTPUTS
 ######################################################################################################################
@@ -98,4 +141,11 @@ resource "aws_ssm_parameter" "ecs_full_load_sg_arn" {
   name      = "/${terraform.workspace}/ecs-full-load-sg/arn"
   value     = aws_security_group.ecs_full_load_sg.arn
   type      = "String"
+}
+
+#OpenMetadata
+resource "aws_ssm_parameter" "openmetadata_sg" {
+  name  = "/${terraform.workspace}/openmetadata-sg/id"
+  value = aws_security_group.openmetadata_sg.id
+  type  = "String"
 }

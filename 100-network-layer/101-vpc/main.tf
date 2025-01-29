@@ -13,9 +13,9 @@ module "vpc" {
   vpc_name             = local.name
   organization         = module.workspace.organization
   cidr                 = var.cidr
-  enable_nat_gateway   = true
-  single_nat_gateway   = true
-  enable_dns_hostnames = true
+  enable_nat_gateway   = false #trocado para false para teste de deploy
+  single_nat_gateway   = false #trocado para false para teste de deploy
+  enable_dns_hostnames = true 
 
   azs = var.azs
 }
@@ -88,3 +88,11 @@ resource "aws_ssm_parameter" "vpc" {
   ]
 }
 
+resource "aws_ssm_parameter" "route_table_private_id" {
+  name  = "/${terraform.workspace}/route-table-private/id"
+  value = module.vpc.private_route_table_ids[0]
+  type  = "String"
+  depends_on = [
+    module.vpc
+  ]
+}
