@@ -8,37 +8,21 @@ data "aws_ssm_parameter" "vpc_id" {
 data "aws_ssm_parameter" "security_group_id" {
   name = "/${module.workspace.environment}/openmetadata-sg/id"
 }
-# para o deploy funcionar no ambiente da e-core fizemos algumas adaptações. Dentre elas usar subnets públicas
-data "aws_ssm_parameter" "public_subnet_0_id" {
-  name = "/${module.workspace.environment}/public-subnet-0/id"
-}
-data "aws_ssm_parameter" "public_subnet_1_id" {
-  name = "/${module.workspace.environment}/public-subnet-1/id"
-}
-data "aws_ssm_parameter" "public_subnet_2_id" {
-  name = "/${module.workspace.environment}/public-subnet-2/id"
-}
 
 # Este deve ser o padrão nos clientes. Subnets privadas
-# data "aws_ssm_parameter" "private_subnet_0_id" {
-#   name = "/${module.workspace.environment}/private-subnet-0/id"
-# }
-# data "aws_ssm_parameter" "private_subnet_1_id" {
-#   name = "/${module.workspace.environment}/private-subnet-1/id"
-# }
-# data "aws_ssm_parameter" "private_subnet_2_id" {
-#   name = "/${module.workspace.environment}/private-subnet-2/id"
-# }
-
-# Na e-core, devido a falta do natgateway, usar subnets públicas
-locals {
-  private_subnets_list = nonsensitive(split(",", "${data.aws_ssm_parameter.public_subnet_0_id.value},${data.aws_ssm_parameter.public_subnet_1_id.value},${data.aws_ssm_parameter.public_subnet_2_id.value}"))
+data "aws_ssm_parameter" "private_subnet_0_id" {
+  name = "/${module.workspace.environment}/private-subnet-0/id"
+}
+data "aws_ssm_parameter" "private_subnet_1_id" {
+  name = "/${module.workspace.environment}/private-subnet-1/id"
+}
+data "aws_ssm_parameter" "private_subnet_2_id" {
+  name = "/${module.workspace.environment}/private-subnet-2/id"
 }
 
-# no cliente, usar subnets privadas
-# locals {
-#   private_subnets_list = nonsensitive(split(",", "${data.aws_ssm_parameter.private_subnet_0_id.value},${data.aws_ssm_parameter.private_subnet_1_id.value},${data.aws_ssm_parameter.private_subnet_2_id.value}"))
-# }
+locals {
+  private_subnets_list = nonsensitive(split(",", "${data.aws_ssm_parameter.private_subnet_0_id.value},${data.aws_ssm_parameter.private_subnet_1_id.value},${data.aws_ssm_parameter.private_subnet_2_id.value}"))
+}
 
 data "aws_ssm_parameter" "rds_secret_version_arn" {
   name = "/${module.workspace.environment}/rds/secret-version-arn"
@@ -126,5 +110,6 @@ resource "aws_ssm_parameter" "rds_postgres_db_name" {
 resource "aws_ssm_parameter" "rds_postgres_endpoint" {
   name  = "/${module.workspace.environment}/rds_postgres/endpoint"
   type  = "String"
-  value = aws_db_instance.openmetadata_postgresql.endpoint
+  #value = aws_db_instance.openmetadata_postgresql.endpoint # use este para Aurora Postgres
+  value = split(":", aws_db_instance.openmetadata_postgresql.endpoint)[0] # Remove a porta do endpoint para RDS Postgres
 }

@@ -62,7 +62,7 @@ resource "aws_security_group_rule" "egress_alb_sg" {
 
 # aplication load balance
 resource "aws_lb" "alb" {
-  name               = "${module.workspace.organization}-alb-openmetadata-${module.workspace.environment}"
+  name               = "${module.workspace.organization}-alb-om-${module.workspace.environment}"
   internal           = false
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb_sg.id]
@@ -75,7 +75,7 @@ resource "aws_lb" "alb" {
 
 # target group alb openmetadata
 resource "aws_lb_target_group" "alb_tg_openmetadata" {
-  name     = "${module.workspace.organization}-openmetadata-alb-${module.workspace.environment}"
+  name     = "${module.workspace.organization}-om-alb-${module.workspace.environment}"
   port     = 8585
   protocol = "HTTP"
   vpc_id   = data.aws_ssm_parameter.vpc_id.value
@@ -88,7 +88,7 @@ resource "aws_lb_target_group" "alb_tg_openmetadata" {
 
 # target group alb airflow
 resource "aws_lb_target_group" "alb_tg_airflow" {
-  name     = "${module.workspace.organization}-airflow-alb-${module.workspace.environment}"
+  name     = "${module.workspace.organization}-af-alb-${module.workspace.environment}"
   port     = 8080
   protocol = "HTTP"
   vpc_id   = data.aws_ssm_parameter.vpc_id.value

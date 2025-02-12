@@ -50,11 +50,10 @@ resource "aws_lambda_function" "create_database" {
   role          = aws_iam_role.lambda_dbcreate_role.arn
 
 # desabilitada a vpc para forçar o acesso externo.
-  # vpc_config {
-  #   subnet_ids         = [data.aws_ssm_parameter.private_subnet_0_id.value, data.aws_ssm_parameter.private_subnet_1_id.value, data.aws_ssm_parameter.private_subnet_2_id.value]
-  #   #subnet_ids         = [data.aws_ssm_parameter.public_subnet_0_id.value, data.aws_ssm_parameter.public_subnet_1_id.value, data.aws_ssm_parameter.public_subnet_2_id.value]
-  #   security_group_ids = [data.aws_ssm_parameter.security_group_id.value]
-  # }
+  vpc_config {
+    subnet_ids         = [data.aws_ssm_parameter.private_subnet_0_id.value, data.aws_ssm_parameter.private_subnet_1_id.value, data.aws_ssm_parameter.private_subnet_2_id.value]
+     security_group_ids = [data.aws_ssm_parameter.security_group_id.value]
+  }
 
   environment {
     variables = {

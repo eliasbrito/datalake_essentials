@@ -4,43 +4,43 @@
 data "aws_caller_identity" "current" {}
 
 data "aws_ssm_parameter" "ssm_param_support_bucket" {
-  name = "/${module.workspace.environment}/4support-bucket/arn"
+  name = "/${module.workspace.environment}/support-bucket/arn"
 }
 
 data "aws_ssm_parameter" "ssm_param_support_bucket_name" {
-  name = "/${module.workspace.environment}/4support-bucket/name"
+  name = "/${module.workspace.environment}/support-bucket/name"
 }
 
 data "aws_ssm_parameter" "ssm_param_bronze_bucket" {
-  name = "/${module.workspace.environment}/1bronze-bucket/arn"
+  name = "/${module.workspace.environment}/raw-bucket/arn"
 }
 
 data "aws_ssm_parameter" "ssm_param_bronze_bucket_name" {
-  name = "/${module.workspace.environment}/1bronze-bucket/name"
+  name = "/${module.workspace.environment}/raw-bucket/name"
 }
 
 data "aws_ssm_parameter" "ssm_param_landing_bucket" {
-  name = "/${module.workspace.environment}/0landing-bucket/arn"
+  name = "/${module.workspace.environment}/logging-bucket/arn"
 }
 
 data "aws_ssm_parameter" "ssm_param_landing_bucket_name" {
-  name = "/${module.workspace.environment}/0landing-bucket/name"
+  name = "/${module.workspace.environment}/logging-bucket/name"
 }
 
 data "aws_ssm_parameter" "ssm_param_silver_bucket" {
-  name = "/${module.workspace.environment}/2silver-bucket/arn"
+  name = "/${module.workspace.environment}/cleaned-bucket/arn"
 }
 
 data "aws_ssm_parameter" "ssm_param_silver_bucket_name" {
-  name = "/${module.workspace.environment}/2silver-bucket/name"
+  name = "/${module.workspace.environment}/cleaned-bucket/name"
 }
 
 data "aws_ssm_parameter" "ssm_param_gold_bucket" {
-  name = "/${module.workspace.environment}/3gold-bucket/arn"
+  name = "/${module.workspace.environment}/curated-bucket/arn"
 }
 
 data "aws_ssm_parameter" "ssm_param_gold_bucket_name" {
-  name = "/${module.workspace.environment}/3gold-bucket/name"
+  name = "/${module.workspace.environment}/curated-bucket/name"
 }
 
 

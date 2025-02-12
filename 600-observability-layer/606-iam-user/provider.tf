@@ -9,7 +9,7 @@ terraform {
 }
 
 module "workspace" {
-  source         = "../../../modules/workspace"
+  source         = "../../modules/workspace"
   workspace_name = terraform.workspace
 }
 

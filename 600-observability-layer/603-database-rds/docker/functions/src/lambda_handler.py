@@ -41,9 +41,9 @@ def handler(event, context):
     rds_secrets = environ.get('RDS_SECRETS')
     host = get_endpoint_without_port(environ.get('HOST'))
     # abaixo era o original, onde o endpoint vinha com a porta. 
-    # a função acima está sendo usada, pois ao tentarmos dar nossos pulos para não usar natgateway 
-    # encontramos o problema de timeout e falta de resolução do dns com a porta
-    # host = environ.get('HOST')
+    # a função acima está sendo usada, pois ao tentarmos rodar com RDS Instance Postgres ao invés de cluster Aurora Postgres
+    # encontramos o problema de timeout e falta de resolução do dns com a porta.
+    #host = environ.get('HOST')
 
 
     secret = get_secret(region, rds_secrets)
@@ -51,8 +51,6 @@ def handler(event, context):
     connection = None  # Inicializando a variável connection
     
     try:
-        print("Iniciou o try")
-        print(f"Host: {host}")
    
         # Conectar ao banco de dados RDS PostgreSQL
         connection = psycopg2.connect(
@@ -62,9 +60,9 @@ def handler(event, context):
             dbname="postgres", 
             connect_timeout=10
         )
-        print("conectou")
+
         connection.autocommit = True
-        print("aceitou o autocimmit")
+
         with connection.cursor() as cursor:
             # Comando SQL para criar o banco de dados
             sql = "CREATE DATABASE airflow_db;"
