@@ -19,14 +19,6 @@ data "aws_ssm_parameter" "ssm_param_bronze_bucket_name" {
   name = "/${module.workspace.environment}/raw-bucket/name"
 }
 
-data "aws_ssm_parameter" "ssm_param_landing_bucket" {
-  name = "/${module.workspace.environment}/logging-bucket/arn"
-}
-
-data "aws_ssm_parameter" "ssm_param_landing_bucket_name" {
-  name = "/${module.workspace.environment}/logging-bucket/name"
-}
-
 data "aws_ssm_parameter" "ssm_param_silver_bucket" {
   name = "/${module.workspace.environment}/cleaned-bucket/arn"
 }
@@ -90,8 +82,6 @@ resource "aws_iam_policy" "openmetadata_policy" {
         ],
         Effect = "Allow",
         Resource = [
-          "${data.aws_ssm_parameter.ssm_param_landing_bucket.value}",
-          "${data.aws_ssm_parameter.ssm_param_landing_bucket.value}/*",
           "${data.aws_ssm_parameter.ssm_param_bronze_bucket.value}",
           "${data.aws_ssm_parameter.ssm_param_bronze_bucket.value}/*",
           "${data.aws_ssm_parameter.ssm_param_silver_bucket.value}",
