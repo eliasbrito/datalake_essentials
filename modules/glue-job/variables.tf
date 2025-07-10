@@ -2,23 +2,23 @@
 # VARIABLES
 #######################################################################################################################
 variable "job_name" {
-  type        = string
-  default     = "glue-job"
+  type    = string
+  default = "glue-job"
 }
 
-variable "glue_version"{
+variable "glue_version" {
   type        = string
   description = "The version of Glue to use."
   default     = "4.0"
 }
 
-variable "worker_type"{  
+variable "worker_type" {
   type        = string
   description = "The type of predefined worker that is allocated when a job runs. Accepts a value of `Standard`, `G.1X`, or `G.2X`."
   default     = "G.1X"
 }
 
-variable "number_of_workers"{
+variable "number_of_workers" {
   type        = number
   description = "The number of workers of a defined `worker_type` that are allocated when a job runs."
   default     = 2
@@ -35,8 +35,8 @@ variable "script_file_name" {
 }
 
 variable "bookmark_options" {
-  type       = map(string)
-  default    = {
+  type = map(string)
+  default = {
     enabled  = "job-bookmark-enable"
     disabled = "job-bookmark-disable"
     paused   = "job-bookmark-pause"
@@ -66,7 +66,7 @@ variable "max_concurrent" {
 variable "arguments" {
   description = "The map of default arguments for the job"
   type        = map(string)
-  default     = {
+  default = {
     job_language        = "python"
     job_bookmark_option = "disabled"
     enable_job_insights = "false"

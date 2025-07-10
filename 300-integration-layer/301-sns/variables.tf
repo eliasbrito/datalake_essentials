@@ -8,6 +8,6 @@ variable "aws_region" {
 }
 
 variable "stepfunction_error_catch_email_receiver_address" {
-    type = string
-    default = "elias.brito@e-core.com" # depois de testar com meu e-mail voltar para "<e-mail>"
+  type    = string
+  default = "<e-mail>" # depois de testar com meu e-mail voltar para "<e-mail>"
 }

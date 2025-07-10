@@ -6,11 +6,7 @@ variable "aws_region" {
   type        = string
   default     = "us-east-1"
 }
-variable "account_id" {
-  description = ""
-  type        = string
-  default     = ""
-}
+
 
 ### BUCKET NAME
 variable "raw_bucket_prefix" {
@@ -79,44 +75,44 @@ variable "support_enable_logging" {
 }
 
 ### ACL
-variable  "raw_bucket_acl" {
+variable "raw_bucket_acl" {
   description = "Valid values are private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write and null to disable ACL"
   type        = string
   default     = "log-delivery-write"
 }
-variable  "cleaned_bucket_acl" {
+variable "cleaned_bucket_acl" {
   description = "Valid values are private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write and null to disable ACL"
   type        = string
   default     = null
 }
-variable  "curated_bucket_acl" {
+variable "curated_bucket_acl" {
   description = "Valid values are private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write and null to disable ACL"
   type        = string
   default     = "log-delivery-write"
 }
-variable  "support_bucket_acl" {
+variable "support_bucket_acl" {
   description = "Valid values are private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write and null to disable ACL"
   type        = string
   default     = "log-delivery-write"
 }
 
 ### BUCKET POLICY
-variable  "raw_bucket_policy_path" {
+variable "raw_bucket_policy_path" {
   description = "This variable should only be filled in if it is necessary to create a bucket policy"
   type        = string
   default     = null
 }
-variable  "cleaned_bucket_policy_path" {
+variable "cleaned_bucket_policy_path" {
   description = "This variable should only be filled in if it is necessary to create a bucket policy"
   type        = string
   default     = null
 }
-variable  "curated_bucket_policy_path" {
+variable "curated_bucket_policy_path" {
   description = "This variable should only be filled in if it is necessary to create a bucket policy"
   type        = string
   default     = null
 }
-variable  "support_bucket_policy_path" {
+variable "support_bucket_policy_path" {
   description = "This variable should only be filled in if it is necessary to create a bucket policy"
   type        = string
   default     = null
@@ -142,4 +138,26 @@ variable "support_bucket_events_eventbridge" {
   description = "This variable should only be filled in if it is necessary to create events to EventBridge"
   type        = string
   default     = false
+}
+
+
+locals {
+  # Usa o workspace atual ou "dev" como padrão
+  environment = terraform.workspace == "default" ? "dev" : terraform.workspace
+
+  # Configurações específicas por ambiente
+  env_config = {
+    dev = {
+      # Variaveis de dev
+    }
+    staging = {
+      # Variaveis de staging
+    }
+    prod = {
+      # Variaveis de prod
+    }
+  }
+
+  # Obtém a configuração do ambiente atual ou usa dev como padrão
+  current_env_config = lookup(local.env_config, local.environment, local.env_config.dev)
 }

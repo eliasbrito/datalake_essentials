@@ -2,7 +2,7 @@
 # LOCALS
 ######################################################################################################################
 locals {
-  name = "${module.workspace.organization}-${var.name}-${module.workspace.environment}"
+  name = "${module.workspace.organization}-${local.current_env_config.name}-${module.workspace.environment}"
 }
 
 ######################################################################################################################
@@ -12,10 +12,10 @@ module "vpc" {
   source               = "../../modules/terraform-aws-vpc/"
   vpc_name             = local.name
   organization         = module.workspace.organization
-  cidr                 = var.cidr
+  cidr                 = local.current_env_config.cidr
   enable_nat_gateway   = false #trocado para false para teste de deploy
   single_nat_gateway   = false #trocado para false para teste de deploy
-  enable_dns_hostnames = true 
+  enable_dns_hostnames = true
 
   azs = var.azs
 }
@@ -40,49 +40,49 @@ module "endpoint" {
 # PARAMETER STORE OUTPUTS
 ######################################################################################################################
 resource "aws_ssm_parameter" "data_subnets" {
-  count      = 3
-  name       = "/${terraform.workspace}/data-subnet-${count.index}/id"
-  value      = module.vpc.data_subnets[count.index]
-  type       = "String"
+  count = 3
+  name  = "/${terraform.workspace}/data-subnet-${count.index}/id"
+  value = module.vpc.data_subnets[count.index]
+  type  = "String"
   depends_on = [
     module.vpc
   ]
 }
 
 resource "aws_ssm_parameter" "subnets_az" {
-  count      = 3
-  name       = "/${terraform.workspace}/subnet-${count.index}/az"
-  value      = module.vpc.azs[count.index]
-  type       = "String"
+  count = 3
+  name  = "/${terraform.workspace}/subnet-${count.index}/az"
+  value = module.vpc.azs[count.index]
+  type  = "String"
   depends_on = [
     module.vpc
   ]
 }
 
 resource "aws_ssm_parameter" "public_subnets" {
-  count      = 3
-  name       = "/${terraform.workspace}/public-subnet-${count.index}/id"
-  value      = module.vpc.public_subnets[count.index]
-  type       = "String"
+  count = 3
+  name  = "/${terraform.workspace}/public-subnet-${count.index}/id"
+  value = module.vpc.public_subnets[count.index]
+  type  = "String"
   depends_on = [
     module.vpc
   ]
 }
 
 resource "aws_ssm_parameter" "private_subnets" {
-  count      = 3
-  name       = "/${terraform.workspace}/private-subnet-${count.index}/id"
-  value      = module.vpc.private_subnets[count.index]
-  type       = "String"
+  count = 3
+  name  = "/${terraform.workspace}/private-subnet-${count.index}/id"
+  value = module.vpc.private_subnets[count.index]
+  type  = "String"
   depends_on = [
     module.vpc
   ]
 }
 
 resource "aws_ssm_parameter" "vpc" {
-  name       = "/${terraform.workspace}/vpc/id"
-  value      = module.vpc.vpc_id
-  type       = "String"
+  name  = "/${terraform.workspace}/vpc/id"
+  value = module.vpc.vpc_id
+  type  = "String"
   depends_on = [
     module.vpc
   ]

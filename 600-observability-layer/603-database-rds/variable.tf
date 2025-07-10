@@ -23,12 +23,12 @@ variable "rds_engine_version" {
   type        = string
   default     = "8.0.40"
 }
-variable "rds_allocated_storage"{
+variable "rds_allocated_storage" {
   description = "The OpenMetadata database RDS allocated storage"
   type        = number
   default     = 20
 }
-variable "rds_storage_type"{
+variable "rds_storage_type" {
   description = "The OpenMetadata database RDS storage type"
   type        = string
   default     = "standard"

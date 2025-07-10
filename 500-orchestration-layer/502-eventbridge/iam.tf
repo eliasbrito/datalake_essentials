@@ -31,7 +31,7 @@ resource "aws_iam_policy" "iam_policy_for_eventbridge" {
           "states:StartExecution"
         ],
         "Resource" : "${data.aws_ssm_parameter.state_machine.value}"
-      },{
+        }, {
         "Effect" : "Allow",
         "Action" : [
           "events:PutRule",

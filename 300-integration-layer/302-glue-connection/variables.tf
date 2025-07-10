@@ -14,9 +14,9 @@ variable "connection_type_name" {
 }
 
 # este secret referenciado abaixo não foi criado em nenhuma camada anterior. Criei na mão para teste de deploy
-# a ideia desse secret aqui é para ter conexão com RDS se este for criado em algum momento no lake do cliente
+# a ideia desse secret aqui é para ter conexão com RDS se este for criado em algum momento.
 variable "secret_secrets_manager_name" {
   description = "AWS Secrets Manager secret name"
   type        = string
-  default     = "datalake-essentials-secrets-test-mysql" #voltar o valor para "<secrets_manager_secret_name>" depois do teste de deply
+  default     = "<secrets_manager_secret_name>" #voltar o valor para "<secrets_manager_secret_name>" depois do teste de deply
 }

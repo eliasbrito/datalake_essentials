@@ -2,9 +2,9 @@
 # OUTPUTS
 #######################################################################################################################
 output "glue_job_name" {
-  value = "${aws_glue_job.glue_job.name}"
+  value = aws_glue_job.glue_job.name
 }
 
 output "glue_job_arn" {
-  value = "${aws_glue_job.glue_job.arn}"
+  value = aws_glue_job.glue_job.arn
 }

@@ -34,7 +34,7 @@ resource "aws_iam_policy" "iam_policy_for_step_function" {
       },
       {
         "Effect" : "Allow",
-        "Action" : [          
+        "Action" : [
           "glue:StartJobRun",
           "glue:GetJobRun",
           "glue:GetJobRuns",
@@ -42,12 +42,12 @@ resource "aws_iam_policy" "iam_policy_for_step_function" {
         ],
         "Resource" : [
           "${data.aws_ssm_parameter.raw_to_cleaned_job_arn.value}",
-          "${data.aws_ssm_parameter.cleaned_to_curated_job_arn.value}"    
+          "${data.aws_ssm_parameter.cleaned_to_curated_job_arn.value}"
         ]
       },
       {
         "Effect" : "Allow",
-        "Action" : [          
+        "Action" : [
           "glue:StartCrawler",
           "glue:GetCrawler"
         ],
@@ -66,35 +66,35 @@ resource "aws_iam_policy" "iam_policy_for_step_function" {
         ]
       },
       {
-        "Effect": "Allow",
-        "Action": [
-            "ecs:RunTask"
+        "Effect" : "Allow",
+        "Action" : [
+          "ecs:RunTask"
         ],
-        "Resource": [
-            "${data.aws_ssm_parameter.aws_ecs_task_definition.value}"
+        "Resource" : [
+          "${data.aws_ssm_parameter.aws_ecs_task_definition.value}"
         ]
       },
       {
-        "Effect": "Allow",
-        "Action": [
+        "Effect" : "Allow",
+        "Action" : [
           "events:PutTargets",
           "events:PutRule",
           "events:DescribeRule"
         ],
-        "Resource": [
+        "Resource" : [
           "arn:aws:events:${var.aws_region}:${data.aws_caller_identity.current.account_id}:rule/StepFunctionsGetEventsForECSTaskRule"
         ]
       },
       {
-        "Action": "iam:PassRole",
-        "Effect": "Allow",
-        "Resource": [
+        "Action" : "iam:PassRole",
+        "Effect" : "Allow",
+        "Resource" : [
           "${data.aws_ssm_parameter.aws_ecs_task_definition_execution_role_arn.value}",
           "${data.aws_ssm_parameter.aws_ecs_task_definition_task_role_arn.value}"
         ],
-        "Condition": {
-          "StringLike": {
-            "iam:PassedToService": "ecs-tasks.amazonaws.com"
+        "Condition" : {
+          "StringLike" : {
+            "iam:PassedToService" : "ecs-tasks.amazonaws.com"
           }
         }
       }
@@ -115,7 +115,7 @@ resource "aws_iam_policy_attachment" "iam_attach_policy_for_step_function" {
 # ATTACHMENT NEW POLICY TASKS
 resource "aws_iam_policy" "iam_policy_for_task_to_step" {
   name = "${module.workspace.organization}-ecs-full-load-step-function-policy-${module.workspace.environment}"
-  
+
   policy = jsonencode({
     Version = "2012-10-17",
     Statement = [

@@ -108,8 +108,8 @@ resource "aws_ssm_parameter" "rds_postgres_db_name" {
 }
 
 resource "aws_ssm_parameter" "rds_postgres_endpoint" {
-  name  = "/${module.workspace.environment}/rds_postgres/endpoint"
-  type  = "String"
+  name = "/${module.workspace.environment}/rds_postgres/endpoint"
+  type = "String"
   #value = aws_db_instance.openmetadata_postgresql.endpoint # use este para Aurora Postgres
   value = split(":", aws_db_instance.openmetadata_postgresql.endpoint)[0] # Remove a porta do endpoint para RDS Postgres
 }

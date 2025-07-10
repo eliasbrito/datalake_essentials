@@ -2,8 +2,8 @@
 # VARIABLES
 ######################################################################################################################
 variable "aws_region" {
-  type        = string
-  default     = ""
+  type    = string
+  default = ""
 }
 variable "account_id" {
   description = ""
@@ -12,6 +12,6 @@ variable "account_id" {
 }
 # BUCKET NAME
 variable "logging_bucket_prefix" {
-  type        = string
-  default     = "sal"
+  type    = string
+  default = "sal"
 }

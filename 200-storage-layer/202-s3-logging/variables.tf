@@ -16,5 +16,26 @@ variable "account_id" {
 variable "logging_bucket_prefix" {
   description = "Logging bucket name"
   type        = string
-  default     = "sal"
+  default     = "log"
+}
+
+locals {
+  # Usa o workspace atual ou "dev" como padrão
+  environment = terraform.workspace == "default" ? "dev" : terraform.workspace
+
+  # Configurações específicas por ambiente
+  env_config = {
+    dev = {
+      # Variaveis de dev
+    }
+    staging = {
+      # Variaveis de staging
+    }
+    prod = {
+      # Variaveis de prod
+    }
+  }
+
+  # Obtém a configuração do ambiente atual ou usa dev como padrão
+  current_env_config = lookup(local.env_config, local.environment, local.env_config.dev)
 }

@@ -85,6 +85,7 @@ resource "aws_iam_role_policy_attachment" "S3StateBucketRole_attach3" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonS3FullAccess"
 }
 
+
 ######################################################################################################################
 # BUCKET BACKEND
 ######################################################################################################################
@@ -113,3 +114,28 @@ resource "aws_s3_bucket_versioning" "backend_bucket_bucket_versioning_config" {
     status = "Enabled"
   }
 }
+
+
+# Bloquear acesso público ao bucket
+resource "aws_s3_bucket_public_access_block" "backend_bucket_bucket" {
+  bucket = aws_s3_bucket.backend_bucket_bucket.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+# Tabela DynamoDB para lock do estado
+resource "aws_dynamodb_table" "backend_bucket_bucket" {
+  name         = "${var.customer_name}-terraform-locks"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "LockID"
+
+  attribute {
+    name = "LockID"
+    type = "S"
+  }
+}
+
+

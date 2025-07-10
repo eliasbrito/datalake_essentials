@@ -11,6 +11,6 @@ module "workspace" {
 # RESOURCE CONFIGURATION
 #######################################################################################################################
 module "secrets_manager" {
-  source          = "../../modules/secrets-manager"
-  secrets_name    = "${module.workspace.environment}/${var.secrets_name}"
+  source       = "../../modules/secrets-manager"
+  secrets_name = "${module.workspace.environment}/${var.secrets_name}"
 }

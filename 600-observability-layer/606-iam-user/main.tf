@@ -103,7 +103,7 @@ resource "aws_iam_policy" "openmetadata_policy" {
           "${data.aws_ssm_parameter.ssm_param_support_bucket.value}/*",
         ]
       },
-			{
+      {
         Effect = "Allow",
         Action = [
           "glue:GetTable",
@@ -128,7 +128,7 @@ resource "aws_iam_policy" "openmetadata_policy" {
           "arn:aws:glue:${var.aws_region}:${data.aws_caller_identity.current.account_id}:database/*",
           "arn:aws:glue:${var.aws_region}:${data.aws_caller_identity.current.account_id}:table/*/*"
         ]
-			}
+      }
     ]
   })
 }

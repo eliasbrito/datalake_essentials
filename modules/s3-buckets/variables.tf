@@ -2,8 +2,8 @@
 # VARIABLES
 ######################################################################################################################
 variable "aws_region" {
-  type        = string
-  default     = ""
+  type    = string
+  default = ""
 }
 
 variable "account_id" {
@@ -13,36 +13,36 @@ variable "account_id" {
 }
 # BUCKET NAME
 variable "bucket_prefix" {
-  type        = string
-  default     = ""
+  type    = string
+  default = ""
 }
 
 # VERSIONING
-variable  "enable_versioning" {
-  type        = string
-  default     = "Enabled"
+variable "enable_versioning" {
+  type    = string
+  default = "Enabled"
 }
 
 # LOGGING
-variable  "enable_logging" {
-  type        = string
-  default     = ""
+variable "enable_logging" {
+  type    = string
+  default = ""
 }
 
 # ACL
-variable  "bucket_acl" {
-  type        = string
-  default     = ""
+variable "bucket_acl" {
+  type    = string
+  default = ""
 }
 
 # BUCKET POLICY
-variable  "bucket_policy" {
-  type        = string
-  default     = ""
+variable "bucket_policy" {
+  type    = string
+  default = ""
 }
 
 # EVENT EVENTBRIDGE
-variable  "events_eventbridge" {
-  type        = string
-  default     = false
+variable "events_eventbridge" {
+  type    = string
+  default = false
 }

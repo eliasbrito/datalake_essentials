@@ -6,5 +6,5 @@ rds_db_name            = "openmetadata_db"
 rds_backup_retention   = 7
 rds_backup_window      = "01:00-03:00"
 rds_maintenance_window = "sun:05:00-sun:06:00"
-rds_allocated_storage  = 20 
+rds_allocated_storage  = 20
 rds_storage_type       = "standard"

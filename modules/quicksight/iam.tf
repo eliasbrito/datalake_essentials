@@ -1,9 +1,9 @@
 
 # QUICKSIGHT IAM POLICY
 resource "aws_iam_policy" "data_source_quicksight_policy" {
-  name = "${var.organization_prefix}-quicksight-${module.workspace.environment}-policy"
+  name        = "${var.organization_prefix}-quicksight-${module.workspace.environment}-policy"
   path        = "/"
-  description = "The ${module.workspace.organization} policy to allow s3 and Athena to quicksight"  
+  description = "The ${module.workspace.organization} policy to allow s3 and Athena to quicksight"
   policy      = <<EOT
 {
     "Version": "2012-10-17",
@@ -111,30 +111,30 @@ resource "aws_iam_policy" "data_source_quicksight_policy" {
 EOT 
 }
 
-resource "aws_iam_role" "data_source_quicksight_execution_role" {  
+resource "aws_iam_role" "data_source_quicksight_execution_role" {
   name = "${var.organization_prefix}-quicksight-${module.workspace.environment}-role"
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
       {
         Action = "sts:AssumeRole"
-        Effect = "Allow"          
+        Effect = "Allow"
         Principal = {
           Service = "quicksight.amazonaws.com"
         }
       },
     ]
-  })  
+  })
 }
 
 # QUICKSIGHT ATACH POLICY IN ROLE
 resource "aws_iam_role_policy_attachment" "data_source_quicksight_role" {
-  role       = "${aws_iam_role.data_source_quicksight_execution_role.name}"
-  policy_arn = "${aws_iam_policy.data_source_quicksight_policy.arn}"
+  role       = aws_iam_role.data_source_quicksight_execution_role.name
+  policy_arn = aws_iam_policy.data_source_quicksight_policy.arn
 }
 
 resource "aws_ssm_parameter" "quicksight_role_arn" {
-  name      = "/${module.workspace.environment}/quicksight-role/arn"
-  value     = aws_iam_role.data_source_quicksight_execution_role.arn
-  type      = "String"
+  name  = "/${module.workspace.environment}/quicksight-role/arn"
+  value = aws_iam_role.data_source_quicksight_execution_role.arn
+  type  = "String"
 }
