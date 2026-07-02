@@ -1,40 +1,56 @@
 #------------------------------------------------------------------------------
-# Variables
+# Variables globais
 #------------------------------------------------------------------------------
+variable "project_name" {
+  description = "Nome do projeto para padronização de nomenclatura"
+  type        = string
+  default     = "DataLake Essentials"
+}
+
 variable "aws_region" {
+  description = "Região da AWS para deploy do bucket"
   type        = string
-  default     = ""
 }
+
 variable "account_id" {
-  description = ""
+  description = "ID da conta AWS (usado para compor o nome único do bucket)"
   type        = string
-  default     = ""
 }
-### BUCKET NAME
+
+variable "kms_key_arn" {
+  description = "ARN da Chave KMS da Fundação (Se nulo, usa a encriptação AES256 padrão do S3)"
+  type        = string
+  default     = null
+}
+
+#------------------------------------------------------------------------------
+# Configurações do Bucket
+#------------------------------------------------------------------------------
 variable "bucket_prefix" {
+  description = "Nome/Prefixo funcional do bucket (ex: raw, trusted, refined)"
   type        = string
-  default     = ""
 }
-### VERSIONING
-variable  "enable_versioning" {
+
+variable "enable_versioning" {
+  description = "Habilita o versionamento de objetos (Enabled / Suspended)"
   type        = string
   default     = "Enabled"
 }
 
-### LOGGING
-variable  "enable_logging" {
+variable "enable_logging" {
+  description = "ID do bucket destino para salvar os logs de acesso. Deixe vazio para desativar."
   type        = string
   default     = ""
 }
 
-### ACL
-variable  "bucket_acl" {
+variable "bucket_acl" {
+  description = "Define a ACL do bucket. Se null, o controle de acesso por ACL é desativado (Recomendação AWS)."
   type        = string
-  default     = ""
+  default     = null
 }
 
-### BUCKET POLICY
-variable  "bucket_policy" {
+variable "bucket_policy" {
+  description = "Documento JSON com a política de acesso (Bucket Policy)"
   type        = string
   default     = ""
 }

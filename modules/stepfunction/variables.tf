@@ -1,15 +1,34 @@
-variable "name" {
-  description = "Name of the stepfunction"
+#------------------------------------------------------------------------------
+# Variables
+#------------------------------------------------------------------------------
+
+variable "project_name" {
+  description = "Nome do projeto para padronização"
   type        = string
-  default     = "datalake-stepfunctions"
+}
+
+variable "name" {
+  description = "Nome base da Step Function"
+  type        = string
 }
 
 variable "type" {
-  description = "Type of stepfunction"
+  description = "Tipo da Step Function (STANDARD ou EXPRESS)"
   type        = string
   default     = "STANDARD"
 }
 
-variable "aws_region" {
-  default = "us-east-1"
+variable "state_machine_definition" {
+  description = "String JSON contendo a definição completa (Amazon States Language) da máquina de estados"
+  type        = string
+}
+
+variable "glue_job_arns_to_allow" {
+  description = "Lista de ARNs de Glue Jobs que esta Step Function tem permissão para executar"
+  type        = list(string)
+}
+
+variable "glue_crawler_arns_to_allow" {
+  description = "Lista de ARNs de Glue Crawlers que esta Step Function tem permissão para executar"
+  type        = list(string)
 }

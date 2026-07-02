@@ -10,7 +10,7 @@ The name is composed as follows:
 This organization is populated by the workspace module.
 #### Terraform example:
 
-`"${module.workspace.organization}-${var.dynamodb_table_name}-${module.workspace.environment}"`
+`"${var.project_name}-${var.dynamodb_table_name}-${terraform.workspace}"`
 
 The module consists of the following parameters:
 

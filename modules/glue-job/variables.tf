@@ -1,6 +1,18 @@
 #------------------------------------------------------------------------------
 # Variables
 #------------------------------------------------------------------------------
+
+variable "project_name" {
+  description = "Nome do projeto para padronização de nomenclatura"
+  type        = string
+}
+
+variable "security_configuration_name" {
+  description = "Nome da configuração de segurança (KMS) associada ao Glue Job"
+  type        = string
+  default     = null
+}
+
 variable "job_name" {
   type        = string
   default     = "glue-job"

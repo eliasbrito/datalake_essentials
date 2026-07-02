@@ -15,7 +15,7 @@ This module is responsible for creating the DMS, the resources created are:
 The organization name and environment are populated in the workspace module.
 
 #### Terraform example:
-`"${module.workspace.organization}-${var.dms_replication_instance_name}-${module.workspace.environment}"`
+`"${var.project_name}-${var.dms_replication_instance_name}-${terraform.workspace}"`
 
 * The source and target endpoint variables are the same. What differs from each other in the module call is the prefix at the beginning of the name.
 

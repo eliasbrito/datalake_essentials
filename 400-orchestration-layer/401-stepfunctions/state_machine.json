@@ -1,0 +1,43 @@
+{
+  "Comment": "Pipeline de Orquestração do Data Lake (Raw -> Cleaned -> Curated)",
+  "StartAt": "Job_Raw_To_Cleaned",
+  "States": {
+    
+    "Job_Raw_To_Cleaned": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName": "${job_raw_to_cleaned_name}"
+      },
+      "Next": "Job_Cleaned_To_Curated",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "Falha_No_Pipeline"
+        }
+      ]
+    },
+
+    "Job_Cleaned_To_Curated": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName": "${job_cleaned_to_curated_name}"
+      },
+      "End": true,
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Next": "Falha_No_Pipeline"
+        }
+      ]
+    },
+
+    "Falha_No_Pipeline": {
+      "Type": "Fail",
+      "Error": "JobFailed",
+      "Cause": "Um dos Jobs do Glue falhou durante o processamento de dados."
+    }
+    
+  }
+}

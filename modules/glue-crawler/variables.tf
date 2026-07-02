@@ -1,6 +1,13 @@
 #------------------------------------------------------------------------------
 # Variables
 #------------------------------------------------------------------------------
+
+variable "security_configuration_name" {
+  description = "Nome da configuração de segurança (KMS) associada ao Glue Crawler"
+  type        = string
+  default     = null
+}
+
 #Databases
 variable "bucket_name" {
   type        = string

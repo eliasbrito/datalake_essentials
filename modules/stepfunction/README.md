@@ -9,7 +9,7 @@ No parameters are needed, but there are some optional parameter such as:
 | Name | Description | Type | Default |
 |------|-------------|------|:---------:|
 | definition | The stepfunction definition. It needs to be into jsondecode() | `json` | See main.tf file |
-| name | The name of stepfunction | `string` | `datalake-stepfunctions-${module.workspace.environment}` |
+| name | The name of stepfunction | `string` | `datalake-stepfunctions-${terraform.workspace}` |
 | role_arn | Arn of IAM role that should be associated wich the stepfunction | `json` | See main.tf |
 | type |  Type of stepfunction(STANDARD or EXPRESS) | `string` | `STANDARD` |
 

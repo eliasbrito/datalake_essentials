@@ -1,37 +1,29 @@
-# ######################################################################################################################
-# # THE MODULE BLOCK 
-# ######################################################################################################################
-module "workspace" {
-    source         = "../workspace"
-    workspace_name = terraform.workspace
-}
-# ######################################################################################################################
-# # S3 BUCKETS
-# ######################################################################################################################
+################################################################################
+# S3 BUCKETS
+################################################################################
 resource "aws_s3_bucket" "s3_bucket" {
-  bucket = "${module.workspace.organization}-${var.bucket_prefix}-${var.aws_region}-${var.account_id}-${module.workspace.environment}"
+  bucket = "${var.project_name}-${var.bucket_prefix}-${var.aws_region}-${var.account_id}-${terraform.workspace}"
 
   tags = {
-    "Resource" = "aws_s3_bucket",
-    "Name"     = "${module.workspace.organization}-${var.bucket_prefix}-${var.aws_region}-${var.account_id}-${module.workspace.environment}"
+    "Resource" = "aws_s3_bucket"
+    "Name"     = "${var.project_name}-${var.bucket_prefix}-${var.aws_region}-${var.account_id}-${terraform.workspace}"
   }
 }
 
 resource "aws_s3_bucket_ownership_controls" "s3_bucket_acl_enable" {
   count  = var.bucket_acl != null ? 1 : 0
-
   bucket = aws_s3_bucket.s3_bucket.id
+  
   rule {
     object_ownership = "ObjectWriter"
   }
-
 }
 
 resource "aws_s3_bucket_acl" "s3_bucket_acl" {
   count  = var.bucket_acl != null ? 1 : 0
-
   bucket = aws_s3_bucket.s3_bucket.id
   acl    = var.bucket_acl
+  
   depends_on = [
     aws_s3_bucket_ownership_controls.s3_bucket_acl_enable
   ]
@@ -39,20 +31,23 @@ resource "aws_s3_bucket_acl" "s3_bucket_acl" {
 
 resource "aws_s3_bucket_ownership_controls" "s3_bucket_acl_disabled" {
   count  = var.bucket_acl == null ? 1 : 0
-
   bucket = aws_s3_bucket.s3_bucket.id
+  
   rule {
     object_ownership = "BucketOwnerEnforced"
   }
+  
   depends_on = [aws_s3_bucket_acl.s3_bucket_acl]
 }
 
+# Se passar uma Chave KMS, ele usa KMS. Se não passar, ele vai para o AES256.
 resource "aws_s3_bucket_server_side_encryption_configuration" "s3_bucket_server_side_encryption" {
   bucket = aws_s3_bucket.s3_bucket.bucket
 
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
+      sse_algorithm     = var.kms_key_arn != null ? "aws:kms" : "AES256"
+      kms_master_key_id = var.kms_key_arn
     }
   }
 }
@@ -68,22 +63,22 @@ resource "aws_s3_bucket_public_access_block" "s3_bucket_public_access_block" {
 
 resource "aws_s3_bucket_versioning" "s3_bucket_versioning_config" {
   bucket = aws_s3_bucket.s3_bucket.id
+  
   versioning_configuration {
-    status = "${var.enable_versioning}"
+    status = var.enable_versioning
   }
 }
 
 resource "aws_s3_bucket_logging" "s3_bucket_logging_config" {
-  count = var.enable_logging != "" ? 1 : 0
+  count  = var.enable_logging != "" ? 1 : 0
   bucket = aws_s3_bucket.s3_bucket.id
 
-  target_bucket = "${var.enable_logging}"
+  target_bucket = var.enable_logging
   target_prefix = "${aws_s3_bucket.s3_bucket.id}/"
 }
 
 resource "aws_s3_bucket_policy" "s3_bucket_policy" {
   count  = var.bucket_policy != "" ? 1 : 0
-
   bucket = aws_s3_bucket.s3_bucket.id
-  policy = "${var.bucket_policy}"
+  policy = var.bucket_policy
 }

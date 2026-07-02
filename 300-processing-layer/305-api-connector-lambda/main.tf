@@ -1,0 +1,111 @@
+################################################################################
+# DATA INPUT CONFIGURATION
+################################################################################
+
+data "aws_ssm_parameter" "kms_key_arn" {
+  name = "/${terraform.workspace}/foundation/kms/arn"
+}
+
+data "aws_ssm_parameter" "raw_bucket_name" {
+  name = "/${terraform.workspace}/raw-bucket/name"
+}
+
+################################################################################
+# IAM ROLE & POLICY (Privilégio Mínimo)
+################################################################################
+
+resource "aws_iam_role" "lambda_role" {
+  name               = "${var.project_name}-api-lambda-role-${terraform.workspace}"
+  assume_role_policy = jsonencode({
+    Version   = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        }
+      }
+    ]
+  })
+}
+
+resource "aws_iam_policy" "lambda_policy" {
+  name        = "${var.project_name}-api-lambda-policy-${terraform.workspace}"
+  description = "Policy for API Connector Lambda"
+  policy      = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "S3Access"
+        Effect = "Allow"
+        Action = [
+          "s3:PutObject",
+          "s3:GetObject"
+        ]
+        Resource = [
+          "arn:aws:s3:::${data.aws_ssm_parameter.raw_bucket_name.value}",
+          "arn:aws:s3:::${data.aws_ssm_parameter.raw_bucket_name.value}/*"
+        ]
+      },
+      {
+        Sid    = "KMSAccess"
+        Effect = "Allow"
+        Action = [
+          "kms:Decrypt",
+          "kms:GenerateDataKey" 
+        ]
+        Resource = [data.aws_ssm_parameter.kms_key_arn.value]
+      },
+      {
+        Sid    = "CloudWatchLogs"
+        Effect = "Allow"
+        Action = [
+          "logs:CreateLogGroup",
+          "logs:CreateLogStream",
+          "logs:PutLogEvents"
+        ]
+        Resource = ["arn:aws:logs:*:*:*"]
+      }
+    ]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_attach" {
+  role       = aws_iam_role.lambda_role.name
+  policy_arn = aws_iam_policy.lambda_policy.arn
+}
+
+################################################################################
+# COMPACTAÇÃO AUTOMÁTICA DO CÓDIGO (.ZIP) 
+################################################################################
+
+data "archive_file" "lambda_zip" {
+  type        = "zip"
+  source_dir  = "${path.module}/src"
+  output_path = "${path.module}/lambda_function_payload.zip"
+}
+
+################################################################################
+# LAMBDA FUNCTION
+################################################################################
+
+resource "aws_lambda_function" "generic_api_lambda" {
+  filename         = data.archive_file.lambda_zip.output_path
+  source_code_hash = data.archive_file.lambda_zip.output_base64sha256
+  
+  function_name    = "api-connector-lambda-${terraform.workspace}"
+  role             = aws_iam_role.lambda_role.arn
+  handler          = "index.handler"
+  
+  runtime          = var.lambda_runtime
+  timeout          = var.lambda_timeout
+  memory_size      = var.lambda_memory_size
+
+  environment {
+    variables = {
+      ENVIRONMENT = terraform.workspace 
+      DEST_BUCKET = data.aws_ssm_parameter.raw_bucket_name.value 
+    }
+  }
+}

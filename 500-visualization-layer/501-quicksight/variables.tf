@@ -1,11 +1,17 @@
-variable "region" {
-    description = "aws_region"
-    default = "us-east-1"
+#------------------------------------------------------------------------------
+# Variables
+#------------------------------------------------------------------------------
+
+variable "aws_region" {
+    description = "AWS Region"
+    type        = string
+    default     = "us-east-1"
 }
 
-variable "prefix" {
-    description = "Organization prefix"
-    default = "slv"
+variable "project_name" {
+    description = "Organization prefix / Project Name"
+    type        = string
+    default     = "DataLake Essentials"
 }
 
 variable "athena_output"{

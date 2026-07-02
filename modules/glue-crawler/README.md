@@ -16,8 +16,8 @@ The name of the database, crawler, roles and policies have an `Environment` at t
 This environment is populated by the workspace module.
 
 #### Terraform example:
-`"${var.cleaned_crawler_database}_${module.workspace.environment}"`
-`"${var.cleaned_crawler_name}_${module.workspace.environment}"`
+`"${var.cleaned_crawler_database}_${terraform.workspace}"`
+`"${var.cleaned_crawler_name}_${terraform.workspace}"`
 
 The module consists of the following parameters:
 
