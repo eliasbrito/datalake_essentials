@@ -4,7 +4,22 @@
 #########################################
 #####     SOURCE ENDPOINT          ######
 #########################################
+<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
+
+variable "aws_region" {
+  type    = string
+  default = "us-east-1"
+}
+
+variable "project_name" {
+  type    = string
+  default = "DataLake Essentials"
+}
+
+variable source_dms_endpoint_database_name {
+=======
 variable "source_dms_endpoint_database_name" {
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
   description = "Name of the endpoint database"
   type        = string
   default     = "source-database"
@@ -29,12 +44,16 @@ variable "source_dms_endpoint_extra_connection_attributes" {
   type        = string
   default     = ""
 }
+<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
+variable source_dms_endpoint_password {
+=======
 variable "source_dms_endpoint_kms_key_arn" {
   description = "ARN for the KMS key that will be used to encrypt the connection"
   type        = string
   default     = ""
 }
 variable "source_dms_endpoint_password" {
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
   description = "Password to be used to login to the endpoint database"
   type        = string
   default     = "source-endpoint-password"
@@ -88,12 +107,16 @@ variable "target_dms_endpoint_extra_connection_attributes" {
   type        = string
   default     = ""
 }
+<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
+variable target_dms_endpoint_password {
+=======
 variable "target_dms_endpoint_kms_key_arn" {
   description = "ARN for the KMS key that will be used to encrypt the connection."
   type        = string
   default     = ""
 }
 variable "target_dms_endpoint_password" {
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
   description = "Password to be used to login to the endpoint database."
   type        = string
   default     = "target-endpoint-password"
@@ -131,6 +154,8 @@ variable "dms_replication_subnet_group_name" {
   type        = string
   default     = "dms-replication-subnet-group"
 }
+<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
+=======
 variable "dms_replication_subnet_id_0" {
   description = "A list of the EC2 subnet IDs for the subnet group"
   type        = string
@@ -142,6 +167,7 @@ variable "dms_replication_subnet_id_1" {
   default     = ""
 }
 
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
 
 #########################################
 #####   REPLICATION INSTANCE       ######
@@ -171,12 +197,16 @@ variable "dms_replication_instance_engine_version" {
   type        = string
   default     = ""
 }
+<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
+variable dms_replication_instance_multi_az {
+=======
 variable "dms_replication_instance_kms_key_arn" {
   description = "The name for the replication subnet group"
   type        = string
   default     = ""
 }
 variable "dms_replication_instance_multi_az" {
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
   description = " Specifies if the replication instance is a multi-az deployment"
   type        = bool
   default     = false
@@ -196,12 +226,15 @@ variable "dms_replication_instance_name" {
   type        = string
   default     = "dms-replication-instance"
 }
+<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
+=======
 variable "dms_replication_instance_vpc_security_group_ids" {
   description = " A list of VPC security group IDs to be used with the replication instance"
   type        = string
   default     = ""
 }
 
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
 
 #########################################
 ######      REPLICATION TASK       ######

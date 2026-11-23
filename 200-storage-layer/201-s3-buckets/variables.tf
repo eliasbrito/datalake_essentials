@@ -2,11 +2,19 @@
 # VARIABLES
 ######################################################################################################################
 variable "aws_region" {
-  description = "The AWS region to work in"
+  description = "A região da AWS"
   type        = string
   default     = "us-east-1"
 }
 
+<<<<<<< HEAD:200-storage-layer/201-s3-buckets/variables.tf
+variable "project_name" {
+  description = "O nome global do projeto para tagueamento"
+  type        = string
+  default     = "DataLake Essentials"
+}
+=======
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/203-s3-buckets/variables.tf
 
 ### BUCKET NAME
 variable "raw_bucket_prefix" {

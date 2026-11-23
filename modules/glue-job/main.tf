@@ -9,6 +9,19 @@ locals {
 
 data "aws_caller_identity" "current" {}
 
+<<<<<<< HEAD
+#------------------------------------------------------------------------------
+# Glue Job
+#------------------------------------------------------------------------------
+resource "aws_glue_job" "glue_job" {
+  name               = "${var.project_name}-${var.job_name}-${terraform.workspace}"
+  role_arn           = var.role_glue_job_arn
+  glue_version       = var.glue_version
+  number_of_workers  = var.number_of_workers
+  worker_type        = var.worker_type
+  
+  security_configuration = var.security_configuration_name
+=======
 module "workspace" {
   source         = "../workspace"
   workspace_name = terraform.workspace
@@ -23,11 +36,24 @@ resource "aws_glue_job" "glue_job" {
   glue_version      = var.glue_version
   number_of_workers = var.number_of_workers
   worker_type       = var.worker_type
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200
 
   command {
     script_location = "s3://${var.support_bucket_name}${var.script_location_s3}${var.script_file_name}"
   }
 
+<<<<<<< HEAD
+  default_arguments = {
+    "--source_bucket_name"      = var.source_bucket_name
+    "--destination_bucket_name" = var.destination_bucket_name
+    "--job-bookmark-option"     = lookup(var.bookmark_options, var.arguments["job_bookmark_option"])
+    "--job-language"            = var.arguments["job_language"]
+    "--enable-job-insights"     = var.arguments["enable_job_insights"]
+  }
+
+  description = var.description
+  max_retries = var.max_retries 
+=======
   default_arguments = merge(
     {
       "--source_bucket_name"      = "${var.source_bucket_name}",
@@ -42,6 +68,7 @@ resource "aws_glue_job" "glue_job" {
 
   description = var.description
   max_retries = var.max_retries
+>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200
   timeout     = var.timeout
 
   execution_property {
