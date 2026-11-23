@@ -1,40 +1,48 @@
-#------------------------------------------------------------------------------
-# Variables
-#------------------------------------------------------------------------------
+######################################################################################################################
+# VARIABLES
+######################################################################################################################
 variable "aws_region" {
-  type        = string
-  default     = ""
+  type    = string
+  default = ""
 }
+
 variable "account_id" {
   description = ""
   type        = string
   default     = ""
 }
-### BUCKET NAME
+# BUCKET NAME
 variable "bucket_prefix" {
-  type        = string
-  default     = ""
-}
-### VERSIONING
-variable  "enable_versioning" {
-  type        = string
-  default     = "Enabled"
+  type    = string
+  default = ""
 }
 
-### LOGGING
-variable  "enable_logging" {
-  type        = string
-  default     = ""
+# VERSIONING
+variable "enable_versioning" {
+  type    = string
+  default = "Enabled"
 }
 
-### ACL
-variable  "bucket_acl" {
-  type        = string
-  default     = ""
+# LOGGING
+variable "enable_logging" {
+  type    = string
+  default = ""
 }
 
-### BUCKET POLICY
-variable  "bucket_policy" {
-  type        = string
-  default     = ""
+# ACL
+variable "bucket_acl" {
+  type    = string
+  default = ""
+}
+
+# BUCKET POLICY
+variable "bucket_policy" {
+  type    = string
+  default = ""
+}
+
+# EVENT EVENTBRIDGE
+variable "events_eventbridge" {
+  type    = string
+  default = false
 }

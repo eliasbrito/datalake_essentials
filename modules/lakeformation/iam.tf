@@ -27,7 +27,7 @@ resource "aws_iam_role_policy" "lakeformation_s3_data_access" {
   name = "lakeformation_s3_data_access"
   role = aws_iam_role.lakeformation_role.id
 
-  policy      = <<EOT
+  policy = <<EOT
 {
   "Version": "2012-10-17",
   "Statement": [
