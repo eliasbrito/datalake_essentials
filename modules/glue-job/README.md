@@ -82,7 +82,10 @@ These inputs must be filled according to the usage case.
 | max_retries | Number of retries | `number` | `0` |
 | timeout | The job timeout in minutes | `number` | `2880` |
 | max_concurrent | The maximum number of concurrent runs that are allowed for this job | `number` | `1` |
-| arguments | Arguments of job | `string` | `"python", "disabled", "false"` |
+| arguments | Arguments of job | `map(string)` | `"python", "disabled", "false"` |
+| extra_py_files | List of S3 URIs passed via `--extra-py-files` | `list(string)` | `[]` |
+| additional_python_modules | List of pip packages passed via `--additional-python-modules` | `list(string)` | `[]` |
+| extra_arguments | Additional Glue job arguments merged into `default_arguments` | `map(string)` | `{}` |
 
 These variables receive values that are collected inside the layer and passed in the module call.
 

@@ -125,3 +125,25 @@ variable "max_concurrent_raw_to_cleaned" {
   description = "The maximum number of concurrent runs allowed for a job"
   default     = 1
 }
+
+variable "additional_python_modules_raw_to_cleaned" {
+  description = "Additional Python packages for the raw-to-cleaned Glue job (--additional-python-modules)"
+  type        = list(string)
+  default     = []
+}
+variable "additional_python_modules_cleaned_to_curated" {
+  description = "Additional Python packages for the cleaned-to-curated Glue job (--additional-python-modules)"
+  type        = list(string)
+  default     = []
+}
+
+variable "extra_arguments_raw_to_cleaned" {
+  description = "Extra Glue default_arguments for the raw-to-cleaned job"
+  type        = map(string)
+  default     = {}
+}
+variable "extra_arguments_cleaned_to_curated" {
+  description = "Extra Glue default_arguments for the cleaned-to-curated job"
+  type        = map(string)
+  default     = {}
+}

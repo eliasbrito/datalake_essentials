@@ -92,3 +92,21 @@ variable "destination_bucket_name" {
   description = "Destination bucket name"
   default     = ""
 }
+
+variable "extra_py_files" {
+  description = "List of S3 URIs (.py, .zip, .whl) passed to Glue via --extra-py-files"
+  type        = list(string)
+  default     = []
+}
+
+variable "additional_python_modules" {
+  description = "List of Python packages installed at job startup via --additional-python-modules"
+  type        = list(string)
+  default     = []
+}
+
+variable "extra_arguments" {
+  description = "Additional Glue job default_arguments merged into the job configuration"
+  type        = map(string)
+  default     = {}
+}

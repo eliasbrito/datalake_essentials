@@ -31,7 +31,11 @@ data "aws_ssm_parameter" "ssm_param_curated_bucket_name"{
 
 data "aws_ssm_parameter" "ssm_param_raw_bucket_name"{
     name = "/${module.workspace.environment}/raw-bucket/name"
-} 
+}
+
+data "aws_ssm_parameter" "ssm_param_data_eng_utils_s3_uri" {
+  name = "/${module.workspace.environment}/shared-libs/data-eng-utils/s3-uri"
+}
 
 ######################################################################################################################
 # RESOURCE CONFIGURATION
@@ -44,7 +48,10 @@ module "glue_raw_to_cleaned" {
   number_of_workers       = "${var.number_of_workers_raw_to_cleaned}"
   script_location_s3      = "${var.script_location_s3_raw_to_cleaned}"
   script_file_name        = "${var.script_file_name_raw_to_cleaned}"
-  arguments               = "${var.arguments_raw_to_cleaned}"
+  arguments                 = var.arguments_raw_to_cleaned
+  extra_py_files            = [data.aws_ssm_parameter.ssm_param_data_eng_utils_s3_uri.value]
+  additional_python_modules = var.additional_python_modules_raw_to_cleaned
+  extra_arguments           = var.extra_arguments_raw_to_cleaned
   support_bucket_name     = "${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}"
   source_bucket_name      = "${data.aws_ssm_parameter.ssm_param_raw_bucket_name.value}"
   destination_bucket_name = "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
@@ -64,7 +71,10 @@ module "glue_cleaned_to_curated" {
   number_of_workers       = "${var.number_of_workers_cleaned_to_curated}"
   script_location_s3      = "${var.script_location_s3_cleaned_to_curated}"
   script_file_name        = "${var.script_file_name_cleaned_to_curated}"
-  arguments               = "${var.arguments_cleaned_to_curated}"
+  arguments                 = var.arguments_cleaned_to_curated
+  extra_py_files            = [data.aws_ssm_parameter.ssm_param_data_eng_utils_s3_uri.value]
+  additional_python_modules = var.additional_python_modules_cleaned_to_curated
+  extra_arguments           = var.extra_arguments_cleaned_to_curated
   support_bucket_name     = "${data.aws_ssm_parameter.ssm_param_support_bucket_name.value}"
   source_bucket_name      = "${data.aws_ssm_parameter.ssm_param_cleaned_bucket_name.value}"
   destination_bucket_name = "${data.aws_ssm_parameter.ssm_param_curated_bucket_name.value}"
