@@ -13,10 +13,12 @@ locals {
         Sid    = "S3Access"
         Effect = "Allow"
         Action = [
-          "s3:DeleteObject",
+          "s3:PutObject",
           "s3:GetObject",
+          "s3:DeleteObject",
           "s3:ListBucket",
-          "s3:PutObject"
+          "s3:ListBucketMultipartUploads",
+          "s3:AbortMultipartUpload"
         ]
         Resource = local.s3_resources
       }
@@ -26,6 +28,7 @@ locals {
         Sid    = "KMSAccess"
         Effect = "Allow"
         Action = [
+          "kms:Encrypt",
           "kms:Decrypt",
           "kms:GenerateDataKey",
           "kms:DescribeKey"

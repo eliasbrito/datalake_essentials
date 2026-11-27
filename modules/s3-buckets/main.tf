@@ -1,6 +1,7 @@
 ################################################################################
-# S3 BUCKET 
+# S3 BUCKET
 ################################################################################
+
 resource "aws_s3_bucket" "s3_bucket" {
   bucket = "${var.project_name}-${var.bucket_prefix}-${var.aws_region}-${var.account_id}-${terraform.workspace}"
 
@@ -11,8 +12,9 @@ resource "aws_s3_bucket" "s3_bucket" {
 }
 
 ################################################################################
-# CONTROLE DE POSSE E ACL 
+# CONTROLE DE POSSE E ACL
 ################################################################################
+
 resource "aws_s3_bucket_ownership_controls" "s3_bucket_acl_enable" {
   count  = var.bucket_acl != null && var.bucket_acl != "" ? 1 : 0
   bucket = aws_s3_bucket.s3_bucket.id
@@ -46,8 +48,9 @@ resource "aws_s3_bucket_ownership_controls" "s3_bucket_acl_disabled" {
 }
 
 ################################################################################
-# SEGURANÇA: CRIPTOGRAFIA E BLOQUEIO PÚBLICO
+# SEGURANÇA: CRIPTOGRAFIA (COM BUCKET KEY FINOPS) E BLOQUEIO PÚBLICO
 ################################################################################
+
 resource "aws_s3_bucket_server_side_encryption_configuration" "s3_bucket_server_side_encryption" {
   bucket = aws_s3_bucket.s3_bucket.id
 
@@ -56,6 +59,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "s3_bucket_server_
       sse_algorithm     = var.kms_key_arn != null && var.kms_key_arn != "" ? "aws:kms" : "AES256"
       kms_master_key_id = var.kms_key_arn != null && var.kms_key_arn != "" ? var.kms_key_arn : null
     }
+    bucket_key_enabled = var.kms_key_arn != null && var.kms_key_arn != "" ? true : false
   }
 }
 
@@ -69,8 +73,9 @@ resource "aws_s3_bucket_public_access_block" "s3_bucket_public_access_block" {
 }
 
 ################################################################################
-# VERSIONAMENTO E LOGS DE AUDITORIA
+# VERSIONAMENTO, LOGS DE AUDITORIA E LIMPEZA FINOPS
 ################################################################################
+
 resource "aws_s3_bucket_versioning" "s3_bucket_versioning_config" {
   bucket = aws_s3_bucket.s3_bucket.id
 
@@ -92,9 +97,26 @@ resource "aws_s3_bucket_logging" "s3_bucket_logging_config" {
   }
 }
 
+# FinOps: remove automaticamente pedaços órfãos de envios que falharam pela metade
+resource "aws_s3_bucket_lifecycle_configuration" "s3_bucket_lifecycle_multipart" {
+  bucket = aws_s3_bucket.s3_bucket.id
+
+  rule {
+    id     = "limpar-uploads-incompletos"
+    status = "Enabled"
+
+    filter {}
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+  }
+}
+
 ################################################################################
 # POLÍTICA PERSONALIZADA E EVENTBRIDGE (OPCIONAIS)
 ################################################################################
+
 resource "aws_s3_bucket_policy" "s3_bucket_policy" {
   count  = var.bucket_policy != null && var.bucket_policy != "" ? 1 : 0
   bucket = aws_s3_bucket.s3_bucket.id

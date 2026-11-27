@@ -1,5 +1,13 @@
 ################################################################################
-# DATA INPUT CONFIGURATION 
+# RASCUNHOS INTERNOS (Padronização do Nome da Função)
+################################################################################
+
+locals {
+  function_name = "${var.project_name}-api-connector-lambda-${terraform.workspace}"
+}
+
+################################################################################
+# DATA INPUT CONFIGURATION (Leitura da Fundação, Bucket Raw e Lambda Layer)
 ################################################################################
 
 data "aws_caller_identity" "current" {}
@@ -17,7 +25,7 @@ data "aws_ssm_parameter" "data_eng_utils_layer_arn" {
 }
 
 ################################################################################
-# IAM ROLE & POLICY 
+# IAM ROLE & POLICY (Privilégio Mínimo — Bucket Raw, KMS, Segredos e Logs)
 ################################################################################
 
 resource "aws_iam_role" "lambda_role" {
@@ -45,7 +53,7 @@ resource "aws_iam_policy" "lambda_policy" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "S3Access"
+        Sid    = "S3ReadWriteRaw"
         Effect = "Allow"
         Action = [
           "s3:PutObject",
@@ -81,12 +89,12 @@ resource "aws_iam_policy" "lambda_policy" {
         Sid    = "CloudWatchLogs"
         Effect = "Allow"
         Action = [
-          "logs:CreateLogGroup",
           "logs:CreateLogStream",
           "logs:PutLogEvents"
         ]
         Resource = [
-          "arn:aws:logs:${var.aws_region}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/${var.project_name}-api-connector-lambda-${terraform.workspace}*"
+          "arn:aws:logs:${var.aws_region}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/${local.function_name}",
+          "arn:aws:logs:${var.aws_region}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/${local.function_name}:*"
         ]
       }
     ]
@@ -99,40 +107,57 @@ resource "aws_iam_role_policy_attachment" "lambda_attach" {
 }
 
 ################################################################################
-# COMPACTAÇÃO AUTOMÁTICA DO CÓDIGO (.ZIP)
+# CLOUDWATCH LOG GROUP (FinOps: Validade Automática dos Logs)
+################################################################################
+
+resource "aws_cloudwatch_log_group" "lambda_logs" {
+  name              = "/aws/lambda/${local.function_name}"
+  retention_in_days = var.log_retention_days
+}
+
+################################################################################
+# COMPACTAÇÃO AUTOMÁTICA DO CÓDIGO (.ZIP NA PASTA BUILDS)
 ################################################################################
 
 data "archive_file" "lambda_zip" {
   type        = "zip"
   source_dir  = "${path.module}/src"
-  output_path = "${path.module}/lambda_function_payload.zip"
+  output_path = "${path.module}/builds/lambda_function_payload.zip"
 }
 
 ################################################################################
-# LAMBDA FUNCTION 
+# LAMBDA FUNCTION - CONECTOR PADRÃO DE API 
 ################################################################################
 
 resource "aws_lambda_function" "generic_api_lambda" {
   filename         = data.archive_file.lambda_zip.output_path
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
 
-  function_name = "${var.project_name}-api-connector-lambda-${terraform.workspace}"
+  function_name = local.function_name
   role          = aws_iam_role.lambda_role.arn
   handler       = "index.handler"
 
   runtime     = var.lambda_runtime
   timeout     = var.lambda_timeout
   memory_size = var.lambda_memory_size
-  layers = [
-    data.aws_ssm_parameter.data_eng_utils_layer_arn.value
-  ]
+
+  layers = concat(
+    [data.aws_ssm_parameter.data_eng_utils_layer_arn.value],
+    var.extra_layer_arns
+  )
 
   environment {
     variables = {
-      ENVIRONMENT = terraform.workspace
-      DEST_BUCKET = data.aws_ssm_parameter.raw_bucket_name.value
+      ENVIRONMENT  = terraform.workspace
+      PROJECT_NAME = var.project_name
+      DEST_BUCKET  = data.aws_ssm_parameter.raw_bucket_name.value
     }
   }
+
+  depends_on = [
+    aws_iam_role_policy_attachment.lambda_attach,
+    aws_cloudwatch_log_group.lambda_logs
+  ]
 }
 
 ################################################################################

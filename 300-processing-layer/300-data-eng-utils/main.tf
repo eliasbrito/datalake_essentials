@@ -53,6 +53,7 @@ resource "aws_lambda_layer_version" "data_eng_utils" {
   source_code_hash         = data.archive_file.data_eng_utils_layer.output_base64sha256
   compatible_runtimes      = var.lambda_compatible_runtimes
   compatible_architectures = var.lambda_compatible_architectures
+  skip_destroy = true
 }
 
 ################################################################################

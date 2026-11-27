@@ -1,5 +1,5 @@
 ################################################################################
-# DATA INPUT CONFIGURATION (Leitura do Mural Central - Parameter Store)
+# DATA INPUT CONFIGURATION (Parameter Store)
 ################################################################################
 
 data "aws_caller_identity" "current" {}
@@ -25,7 +25,7 @@ data "aws_ssm_parameter" "support_bucket_name" {
 }
 
 ################################################################################
-# MODULE - QUICKSIGHT (Chamada do Molde Genérico Padrão Ouro)
+# MODULE - QUICKSIGHT 
 ################################################################################
 
 module "quicksight" {
@@ -40,16 +40,19 @@ module "quicksight" {
   support_bucket_arn    = data.aws_ssm_parameter.support_bucket_arn.value
   support_bucket_name   = data.aws_ssm_parameter.support_bucket_name.value
 
-  athena_output         = var.athena_output
-  athena_workgroup_name = var.athena_workgroup_name
-  group_prefix          = var.group_prefix
-  member_name           = var.member_name
-  table_schema_dataset  = var.table_schema_dataset
-  athena_table          = var.athena_table
+  aws_data_catalog       = var.aws_data_catalog
+  athena_output          = var.athena_output
+  athena_workgroup_name  = var.athena_workgroup_name
+  group_prefix           = var.group_prefix
+  member_name            = var.member_name
+  table_schema_dataset   = var.table_schema_dataset
+  athena_table           = var.athena_table
+  permissions_datasource = var.permissions_datasource
+  permissions_dataset    = var.permissions_dataset
 }
 
 ################################################################################
-# PARAMETER STORE OUTPUT (Publicação do Crachá para o Lake Formation)
+# PARAMETER STORE OUTPUTS 
 ################################################################################
 
 resource "aws_ssm_parameter" "quicksight_role_arn" {
@@ -57,4 +60,11 @@ resource "aws_ssm_parameter" "quicksight_role_arn" {
   type      = "String"
   overwrite = true
   value     = module.quicksight.quicksight_role_arn
+}
+
+resource "aws_ssm_parameter" "athena_workgroup_name" {
+  name      = "/${terraform.workspace}/athena-workgroup/name"
+  type      = "String"
+  overwrite = true
+  value     = module.quicksight.athena_workgroup_name
 }

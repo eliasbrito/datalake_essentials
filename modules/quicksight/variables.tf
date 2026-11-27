@@ -67,6 +67,12 @@ variable "athena_output" {
   default     = "aws-athena-query-results"
 }
 
+variable "athena_bytes_scanned_cutoff_per_query" {
+  description = "Limite máximo de bytes lidos por consulta no Athena para proteção FinOps (padrão: 10 GB = 10737418240 bytes)"
+  type        = number
+  default     = 10737418240
+}
+
 #------------------------------------------------------------------------------
 # Variables - QuickSight (Grupos, Usuários, Tabelas e Permissões)
 #------------------------------------------------------------------------------

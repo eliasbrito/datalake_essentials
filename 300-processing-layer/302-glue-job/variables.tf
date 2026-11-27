@@ -1,66 +1,153 @@
-######################################################################################################################
-# VARIABLES
-######################################################################################################################
+################################################################################
+# VARIÁVEIS GLOBAIS
+################################################################################
+
 variable "aws_region" {
-  type    = string
-  default = "us-east-1"
+  description = "A região da AWS onde os Glue Jobs serão criados"
+  type        = string
+  default     = "us-east-1"
 }
 
 variable "project_name" {
-  type    = string
-  default = "datalake-essentials"
+  description = "O nome global do projeto para padronização de nomenclatura e tags"
+  type        = string
+  default     = "datalake-essentials"
 }
 
+################################################################################
+# NOMES E DESCRIÇÕES DOS GLUE JOBS
+################################################################################
+
 variable "name_raw_to_cleaned" {
-  description = "Nome do job"
+  description = "Nome base do Glue Job que processa dados de raw para cleaned"
   type        = string
   default     = "raw-to-cleaned"
 }
 
 variable "name_cleaned_to_curated" {
-  description = "Nome do job"
+  description = "Nome base do Glue Job que processa dados de cleaned para curated"
   type        = string
   default     = "cleaned-to-curated"
 }
 
+variable "description_raw_to_cleaned" {
+  description = "Descrição do Glue Job de transformação de raw para cleaned"
+  type        = string
+  default     = "Glue Job responsável por limpar e padronizar dados do bucket raw para o bucket cleaned"
+}
+
+variable "description_cleaned_to_curated" {
+  description = "Descrição do Glue Job de transformação de cleaned para curated"
+  type        = string
+  default     = "Glue Job responsável por enriquecer e modelar dados do bucket cleaned para o bucket curated"
+}
+
+################################################################################
+# CAPACIDADE E FINOPS 
+################################################################################
+
+variable "glue_version_raw_to_cleaned" {
+  description = "Versão do motor AWS Glue utilizada no job raw para cleaned"
+  type        = string
+  default     = "4.0"
+}
+
+variable "glue_version_cleaned_to_curated" {
+  description = "Versão do motor AWS Glue utilizada no job cleaned para curated"
+  type        = string
+  default     = "4.0"
+}
+
+variable "worker_type_raw_to_cleaned" {
+  description = "Tipo de máquina (worker) alocada no job raw para cleaned (G.1X, G.2X, G.4X ou G.8X)"
+  type        = string
+  default     = "G.1X"
+}
+
+variable "worker_type_cleaned_to_curated" {
+  description = "Tipo de máquina (worker) alocada no job cleaned para curated (G.1X, G.2X, G.4X ou G.8X)"
+  type        = string
+  default     = "G.1X"
+}
+
 variable "number_of_workers_raw_to_cleaned" {
+  description = "Quantidade de máquinas (workers) alocadas no job raw para cleaned (mínimo econômico: 2)"
   type        = number
-  description = "O número de workers de um `worker_type` definido que são alocados quando um job é executado."
-  default     = 5
+  default     = 2
 }
 
 variable "number_of_workers_cleaned_to_curated" {
+  description = "Quantidade de máquinas (workers) alocadas no job cleaned para curated (mínimo econômico: 2)"
   type        = number
-  description = "O número de workers de um `worker_type` definido que são alocados quando um job é executado."
-  default     = 5
+  default     = 2
 }
 
+variable "timeout_raw_to_cleaned" {
+  description = "Tempo limite máximo de execução em minutos para o job raw para cleaned (trava FinOps)"
+  type        = number
+  default     = 60
+}
+
+variable "timeout_cleaned_to_curated" {
+  description = "Tempo limite máximo de execução em minutos para o job cleaned para curated (trava FinOps)"
+  type        = number
+  default     = 60
+}
+
+variable "max_retries_raw_to_cleaned" {
+  description = "Número máximo de tentativas automáticas caso o job raw para cleaned falhe"
+  type        = number
+  default     = 0
+}
+
+variable "max_retries_cleaned_to_curated" {
+  description = "Número máximo de tentativas automáticas caso o job cleaned para curated falhe"
+  type        = number
+  default     = 0
+}
+
+variable "max_concurrent_raw_to_cleaned" {
+  description = "Número máximo de execuções simultâneas permitidas para o job raw para cleaned"
+  type        = number
+  default     = 1
+}
+
+variable "max_concurrent_cleaned_to_curated" {
+  description = "Número máximo de execuções simultâneas permitidas para o job cleaned para curated"
+  type        = number
+  default     = 1
+}
+
+################################################################################
+# SCRIPTS E ARGUMENTOS PADRÃO
+################################################################################
+
 variable "script_location_s3_raw_to_cleaned" {
-  description = "Localização do script no S3"
+  description = "Pasta dentro do bucket support onde fica salvo o script raw para cleaned"
   type        = string
   default     = "/glue_job/job_raw_to_cleaned/"
 }
 
 variable "script_location_s3_cleaned_to_curated" {
-  description = "Localização do script no S3"
+  description = "Pasta dentro do bucket support onde fica salvo o script cleaned para curated"
   type        = string
   default     = "/glue_job/job_cleaned_to_curated/"
 }
 
 variable "script_file_name_raw_to_cleaned" {
-  description = "Nome do arquivo do script de raw para cleaned"
+  description = "Nome do arquivo Python do script de raw para cleaned"
   type        = string
   default     = "script_job_raw_to_cleaned.py"
 }
 
 variable "script_file_name_cleaned_to_curated" {
-  description = "Nome do arquivo do script de cleaned para curated"
+  description = "Nome do arquivo Python do script de cleaned para curated"
   type        = string
   default     = "script_job_cleaned_to_curated.py"
 }
 
 variable "arguments_raw_to_cleaned" {
-  description = "O mapa de argumentos padrão para o job"
+  description = "Mapa de argumentos padrão para o Glue Job de raw para cleaned"
   type        = map(string)
   default = {
     job_language        = "python"
@@ -70,95 +157,11 @@ variable "arguments_raw_to_cleaned" {
 }
 
 variable "arguments_cleaned_to_curated" {
-  description = "O mapa de argumentos padrão para o job"
+  description = "Mapa de argumentos padrão para o Glue Job de cleaned para curated"
   type        = map(string)
   default = {
     job_language        = "python"
     job_bookmark_option = "enabled"
     enable_job_insights = "false"
   }
-}
-
-variable "glue_version_cleaned_to_curated" {
-  type        = string
-  description = "A versão do Glue a ser utilizada."
-  default     = "4.0"
-}
-
-variable "glue_version_raw_to_cleaned" {
-  type        = string
-  description = "A versão do Glue a ser utilizada."
-  default     = "4.0"
-}
-
-variable "worker_type_cleaned_to_curated" {
-  type        = string
-  description = "O tipo de worker pré-definido alocado quando um job é executado. Aceita os valores `Standard`, `G.1X` ou `G.2X`."
-  default     = "G.1X"
-}
-
-variable "worker_type_raw_to_cleaned" {
-  type        = string
-  description = "O tipo de worker pré-definido alocado quando um job é executado. Aceita os valores `Standard`, `G.1X` ou `G.2X`."
-  default     = "G.1X"
-}
-
-variable "description_cleaned_to_curated" {
-  description = "Descrição do job"
-  default     = "Glue job responsible for processing bucket data from cleaned to curated"
-}
-
-variable "description_raw_to_cleaned" {
-  description = "Descrição do job"
-  default     = "Glue job responsible for processing bucket data from raw to cleaned"
-}
-
-variable "max_retries_cleaned_to_curated" {
-  description = "O número máximo de vezes para tentar executar este job novamente caso ele falhe"
-  default     = 0
-}
-
-variable "max_retries_raw_to_cleaned" {
-  description = "O número máximo de vezes para tentar executar este job novamente caso ele falhe"
-  default     = 0
-}
-
-variable "timeout_cleaned_to_curated" {
-  description = "Tempo limite de execução do job em minutos"
-  default     = 2880
-}
-
-variable "timeout_raw_to_cleaned" {
-  description = "Tempo limite de execução do job em minutos"
-  default     = 2880
-}
-
-variable "max_concurrent_cleaned_to_curated" {
-  description = "O número máximo de execuções simultâneas permitidas para um job"
-  default     = 1
-}
-
-variable "max_concurrent_raw_to_cleaned" {
-  description = "O número máximo de execuções simultâneas permitidas para um job"
-  default     = 1
-}
-
-variable "extra_py_files_raw_to_cleaned" {
-  description = "Os caminhos no Amazon S3 para o módulo adicional com as funções utilizadas"
-  default     = ["src/functions/functions_raw_to_cleaned.py"]
-}
-
-variable "extra_py_files_cleaned_to_curated" {
-  description = "Os caminhos no Amazon S3 para o módulo adicional com as funções utilizadas"
-  default     = ["src/functions/functions_cleaned_to_curated.py"]
-}
-
-variable "parameter_iceberg_cleaned_to_curated" {
-  description = "Parâmetro iceberg do job"
-  default     = "iceberg"
-}
-
-variable "parameter_conf_cleaned_to_curated" {
-  description = "Parâmetro de configuração (conf) do job"
-  default     = "spark.sql.extensions=org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions --conf spark.sql.catalog.glue_catalog=org.apache.iceberg.spark.SparkCatalog --conf spark.sql.catalog.glue_catalog.warehouse=s3://"
 }

@@ -1,10 +1,11 @@
 ######################################################################################################################
-# DATA INPUT CONFIGURATION
+# DATA INPUT CONFIGURATION (Leitura da Fundação, Buckets e Biblioteca Utils)
 ######################################################################################################################
 
 data "aws_ssm_parameter" "kms_key_arn" {
   name = "/${terraform.workspace}/foundation/kms/arn"
 }
+
 data "aws_ssm_parameter" "ssm_param_support_bucket_name" {
   name = "/${terraform.workspace}/support-bucket/name"
 }
@@ -21,6 +22,11 @@ data "aws_ssm_parameter" "ssm_param_raw_bucket_name" {
   name = "/${terraform.workspace}/raw-bucket/name"
 }
 
+# Endereço S3 da biblioteca compartilhada data_eng_utils.py (camada 300-data-eng-utils)
+data "aws_ssm_parameter" "data_eng_utils_s3_uri" {
+  name = "/${terraform.workspace}/shared-libs/data-eng-utils/s3-uri"
+}
+
 ################################################################################
 # UPLOAD DOS SCRIPTS PYTHON PARA O BUCKET DE SUPORTE
 ################################################################################
@@ -28,17 +34,17 @@ data "aws_ssm_parameter" "ssm_param_raw_bucket_name" {
 resource "aws_s3_object" "upload_script_raw_to_cleaned" {
   bucket = data.aws_ssm_parameter.ssm_param_support_bucket_name.value
   key    = "glue_job/job_raw_to_cleaned/${var.script_file_name_raw_to_cleaned}"
-  source = "${path.module}/src/script_job_raw_to_cleaned.py"
+  source = "${path.module}/src/${var.script_file_name_raw_to_cleaned}"
 
-  # O etag garante que o Terraform só fará um novo upload se você alterar o código .py!
-  etag = filemd5("${path.module}/src/script_job_raw_to_cleaned.py")
+  # O etag garante que o Terraform só faz um novo envio se o arquivo .py mudar
+  etag = filemd5("${path.module}/src/${var.script_file_name_raw_to_cleaned}")
 }
 
 resource "aws_s3_object" "upload_script_cleaned_to_curated" {
   bucket = data.aws_ssm_parameter.ssm_param_support_bucket_name.value
   key    = "glue_job/job_cleaned_to_curated/${var.script_file_name_cleaned_to_curated}"
-  source = "${path.module}/src/script_job_cleaned_to_curated.py"
-  etag   = filemd5("${path.module}/src/script_job_cleaned_to_curated.py")
+  source = "${path.module}/src/${var.script_file_name_cleaned_to_curated}"
+  etag   = filemd5("${path.module}/src/${var.script_file_name_cleaned_to_curated}")
 }
 
 ######################################################################################################################
@@ -63,6 +69,7 @@ module "glue_raw_to_cleaned" {
   max_retries             = var.max_retries_raw_to_cleaned
   timeout                 = var.timeout_raw_to_cleaned
   max_concurrent          = var.max_concurrent_raw_to_cleaned
+  extra_py_files          = [data.aws_ssm_parameter.data_eng_utils_s3_uri.value]
 }
 
 module "glue_cleaned_to_curated" {
@@ -84,6 +91,7 @@ module "glue_cleaned_to_curated" {
   max_retries             = var.max_retries_cleaned_to_curated
   timeout                 = var.timeout_cleaned_to_curated
   max_concurrent          = var.max_concurrent_cleaned_to_curated
+  extra_py_files          = [data.aws_ssm_parameter.data_eng_utils_s3_uri.value]
 }
 
 ######################################################################################################################
@@ -91,41 +99,43 @@ module "glue_cleaned_to_curated" {
 ######################################################################################################################
 
 resource "aws_ssm_parameter" "glue_raw_to_cleaned" {
-  name  = "/${terraform.workspace}/job-raw-to-cleaned/name"
-  type  = "String"
-  value = module.glue_raw_to_cleaned.glue_job_name
+  name      = "/${terraform.workspace}/job-raw-to-cleaned/name"
+  type      = "String"
+  overwrite = true
+  value     = module.glue_raw_to_cleaned.glue_job_name
 }
 
 resource "aws_ssm_parameter" "raw_to_cleaned_role_arn" {
   name      = "/${terraform.workspace}/job-raw-to-cleaned-role/arn"
-  value     = aws_iam_role.role_raw_to_cleaned.arn
   type      = "String"
   overwrite = true
+  value     = aws_iam_role.role_raw_to_cleaned.arn
 }
 
 resource "aws_ssm_parameter" "raw_to_cleaned_role_name" {
   name      = "/${terraform.workspace}/job-raw-to-cleaned-role/name"
-  value     = aws_iam_role.role_raw_to_cleaned.name
   type      = "String"
   overwrite = true
+  value     = aws_iam_role.role_raw_to_cleaned.name
 }
 
 resource "aws_ssm_parameter" "job_cleaned_to_curated_name" {
-  name  = "/${terraform.workspace}/job-cleaned-to-curated/name"
-  type  = "String"
-  value = module.glue_cleaned_to_curated.glue_job_name
+  name      = "/${terraform.workspace}/job-cleaned-to-curated/name"
+  type      = "String"
+  overwrite = true
+  value     = module.glue_cleaned_to_curated.glue_job_name
 }
 
 resource "aws_ssm_parameter" "cleaned_to_curated_role_arn" {
   name      = "/${terraform.workspace}/job-cleaned-to-curated-role/arn"
-  value     = aws_iam_role.role_cleaned_to_curated.arn
   type      = "String"
   overwrite = true
+  value     = aws_iam_role.role_cleaned_to_curated.arn
 }
 
 resource "aws_ssm_parameter" "cleaned_to_curated_role_name" {
   name      = "/${terraform.workspace}/job-cleaned-to-curated-role/name"
-  value     = aws_iam_role.role_cleaned_to_curated.name
   type      = "String"
   overwrite = true
+  value     = aws_iam_role.role_cleaned_to_curated.name
 }

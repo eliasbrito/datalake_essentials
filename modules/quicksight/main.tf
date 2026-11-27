@@ -1,5 +1,5 @@
 ################################################################################
-# ATHENA WORKGROUP (Consultas SQL)
+# ATHENA WORKGROUP (Consultas SQL com Proteção FinOps e Criptografia KMS)
 ################################################################################
 
 resource "aws_athena_workgroup" "work_group_datalake_template" {
@@ -9,9 +9,15 @@ resource "aws_athena_workgroup" "work_group_datalake_template" {
   configuration {
     enforce_workgroup_configuration    = true
     publish_cloudwatch_metrics_enabled = true
+    bytes_scanned_cutoff_per_query     = var.athena_bytes_scanned_cutoff_per_query
 
     result_configuration {
       output_location = "s3://${var.support_bucket_name}/${var.athena_output}-${var.aws_region}-${var.account_id}/"
+
+      encryption_configuration {
+        encryption_option = var.kms_key_arn != null && var.kms_key_arn != "" ? "SSE_KMS" : "SSE_S3"
+        kms_key_arn       = var.kms_key_arn != null && var.kms_key_arn != "" ? var.kms_key_arn : null
+      }
     }
   }
 }

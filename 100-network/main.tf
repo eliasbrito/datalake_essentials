@@ -1,7 +1,7 @@
 ################################################################################
-# DATA SOURCES
+# DATA SOURCES 
 ################################################################################
-# Busca as zonas de disponibilidade da região automaticamente
+
 data "aws_availability_zones" "available" {
   state = "available"
 }
@@ -70,6 +70,7 @@ resource "aws_nat_gateway" "this" {
   count         = var.create_vpc ? 1 : 0
   allocation_id = aws_eip.nat[0].id
   subnet_id     = aws_subnet.public[0].id
+  depends_on    = [aws_internet_gateway.this]
 
   tags = {
     Name = "nat-${terraform.workspace}-${var.project_name}"
@@ -117,26 +118,59 @@ resource "aws_route_table_association" "private" {
 }
 
 ################################################################################
-# PARAMETER STORE OUTPUTS (A Ponte da Camada)
+# VPC GATEWAY ENDPOINTS (FinOps + Segurança: Atalho Interno Gratuito)
+################################################################################
+
+# Atalho direto e gratuito para os buckets S3 (evita pagar tráfego no NAT Gateway)
+resource "aws_vpc_endpoint" "s3" {
+  count             = var.create_vpc ? 1 : 0
+  vpc_id            = aws_vpc.this[0].id
+  service_name      = "com.amazonaws.${var.aws_region}.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = [aws_route_table.private[0].id, aws_route_table.public[0].id]
+
+  tags = {
+    Name = "vpce-${terraform.workspace}-${var.project_name}-s3"
+  }
+}
+
+# Atalho direto e gratuito para o DynamoDB (tabela de controle e metadados)
+resource "aws_vpc_endpoint" "dynamodb" {
+  count             = var.create_vpc ? 1 : 0
+  vpc_id            = aws_vpc.this[0].id
+  service_name      = "com.amazonaws.${var.aws_region}.dynamodb"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = [aws_route_table.private[0].id, aws_route_table.public[0].id]
+
+  tags = {
+    Name = "vpce-${terraform.workspace}-${var.project_name}-dynamodb"
+  }
+}
+
+################################################################################
+# PARAMETER STORE OUTPUTS 
 ################################################################################
 
 # Salva o VPC ID (seja o recém criado ou o existente do cliente)
 resource "aws_ssm_parameter" "vpc_id" {
-  name  = "/${terraform.workspace}/network/vpc/id"
-  type  = "String"
-  value = var.create_vpc ? aws_vpc.this[0].id : var.existing_vpc_id
+  name      = "/${terraform.workspace}/network/vpc/id"
+  type      = "String"
+  overwrite = true
+  value     = var.create_vpc ? aws_vpc.this[0].id : var.existing_vpc_id
 }
 
 # Salva a Subnet Privada 0 (AZ A)
 resource "aws_ssm_parameter" "subnet_private_0" {
-  name  = "/${terraform.workspace}/network/subnets/private/0"
-  type  = "String"
-  value = var.create_vpc ? aws_subnet.private[0].id : var.existing_private_subnet_ids[0]
+  name      = "/${terraform.workspace}/network/subnets/private/0"
+  type      = "String"
+  overwrite = true
+  value     = var.create_vpc ? aws_subnet.private[0].id : var.existing_private_subnet_ids[0]
 }
 
 # Salva a Subnet Privada 1 (AZ B)
 resource "aws_ssm_parameter" "subnet_private_1" {
-  name  = "/${terraform.workspace}/network/subnets/private/1"
-  type  = "String"
-  value = var.create_vpc ? aws_subnet.private[1].id : var.existing_private_subnet_ids[1]
+  name      = "/${terraform.workspace}/network/subnets/private/1"
+  type      = "String"
+  overwrite = true
+  value     = var.create_vpc ? aws_subnet.private[1].id : var.existing_private_subnet_ids[1]
 }

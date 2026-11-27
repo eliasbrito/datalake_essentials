@@ -1,166 +1,127 @@
-######################################################################################################################
-# VARIABLES
-######################################################################################################################
+################################################################################
+# VARIÁVEIS GLOBAIS
+################################################################################
+
 variable "aws_region" {
-  description = "A região da AWS"
+  description = "A região da AWS onde os buckets S3 serão criados"
   type        = string
   default     = "us-east-1"
 }
 
 variable "project_name" {
-  description = "O nome global do projeto para tagueamento"
+  description = "O nome global do projeto para padronização de tags"
   type        = string
   default     = "datalake-essentials"
 }
 
-### BUCKET NAME
+################################################################################
+# PREFIXOS DOS BUCKETS (ARQUITETURA MEDALHÃO + SUPORTE)
+################################################################################
+
 variable "raw_bucket_prefix" {
-  description = "Nome do bucket raw"
+  description = "Prefixo do bucket raw (camada Bronze - dados brutos)"
   type        = string
   default     = "raw"
 }
+
 variable "cleaned_bucket_prefix" {
-  description = "Nome do bucket cleaned"
+  description = "Prefixo do bucket cleaned (camada Silver - dados limpos)"
   type        = string
   default     = "cleaned"
 }
+
 variable "curated_bucket_prefix" {
-  description = "Nome do bucket padrão"
+  description = "Prefixo do bucket curated (camada Gold - dados prontos para negócio)"
   type        = string
   default     = "curated"
 }
+
 variable "support_bucket_prefix" {
-  description = "Nome do bucket de suporte"
+  description = "Prefixo do bucket support (scripts, bibliotecas compartilhadas e logs temporários)"
   type        = string
   default     = "support"
 }
 
-### VERSIONING
+################################################################################
+# VERSIONAMENTO (Histórico de versões dos arquivos)
+################################################################################
+
 variable "raw_enable_versioning" {
-  description = "Habilitar versionamento"
+  description = "Habilitar histórico de versões no bucket raw (Enabled ou Suspended)"
   type        = string
   default     = "Enabled"
 }
+
 variable "cleaned_enable_versioning" {
-  description = "Habilitar versionamento"
+  description = "Habilitar histórico de versões no bucket cleaned (Enabled ou Suspended)"
   type        = string
   default     = "Enabled"
 }
+
 variable "curated_enable_versioning" {
-  description = "Habilitar versionamento"
+  description = "Habilitar histórico de versões no bucket curated (Enabled ou Suspended)"
   type        = string
   default     = "Enabled"
 }
+
 variable "support_enable_versioning" {
-  description = "Habilitar versionamento"
+  description = "Habilitar histórico de versões no bucket support (Enabled ou Suspended)"
   type        = string
   default     = "Enabled"
 }
 
-### LOGGING
+################################################################################
+# LOGS DE AUDITORIA (Envio para o bucket infra_logs da camada 000)
+################################################################################
+
 variable "raw_enable_logging" {
-  description = "Habilitar registro de logs"
+  description = "Habilitar envio de logs de acesso do bucket raw para o bucket infra_logs"
   type        = string
   default     = "Enabled"
 }
+
 variable "cleaned_enable_logging" {
-  description = "Habilitar registro de logs"
+  description = "Habilitar envio de logs de acesso do bucket cleaned para o bucket infra_logs"
   type        = string
   default     = "Enabled"
 }
+
 variable "curated_enable_logging" {
-  description = "Habilitar registro de logs"
+  description = "Habilitar envio de logs de acesso do bucket curated para o bucket infra_logs"
   type        = string
   default     = "Enabled"
 }
+
 variable "support_enable_logging" {
-  description = "Habilitar registro de logs"
+  description = "Habilitar envio de logs de acesso do bucket support para o bucket infra_logs"
   type        = string
   default     = "Enabled"
 }
 
-### ACL
+################################################################################
+# ACL (Recomendação oficial AWS: manter null para desabilitar ACLs)
+################################################################################
+
 variable "raw_bucket_acl" {
-  description = "Os valores válidos são private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write e null para desabilitar a ACL"
+  description = "ACL opcional do bucket raw (manter null para seguir o padrão moderno da AWS sem ACLs)"
   type        = string
-  default     = "log-delivery-write"
+  default     = null
 }
+
 variable "cleaned_bucket_acl" {
-  description = "Os valores válidos são private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write e null para desabilitar a ACL"
+  description = "ACL opcional do bucket cleaned (manter null para seguir o padrão moderno da AWS sem ACLs)"
   type        = string
   default     = null
 }
+
 variable "curated_bucket_acl" {
-  description = "Os valores válidos são private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write e null para desabilitar a ACL"
+  description = "ACL opcional do bucket curated (manter null para seguir o padrão moderno da AWS sem ACLs)"
   type        = string
-  default     = "log-delivery-write"
+  default     = null
 }
+
 variable "support_bucket_acl" {
-  description = "Os valores válidos são private, public-read, public-read-write, aws-exec-read, authenticated-read, log-delivery-write e null para desabilitar a ACL"
-  type        = string
-  default     = "log-delivery-write"
-}
-
-### BUCKET POLICY
-variable "raw_bucket_policy_path" {
-  description = "Esta variável só deve ser preenchida caso seja necessário criar uma política de bucket"
+  description = "ACL opcional do bucket support (manter null para seguir o padrão moderno da AWS sem ACLs)"
   type        = string
   default     = null
-}
-variable "cleaned_bucket_policy_path" {
-  description = "Esta variável só deve ser preenchida caso seja necessário criar uma política de bucket"
-  type        = string
-  default     = null
-}
-variable "curated_bucket_policy_path" {
-  description = "Esta variável só deve ser preenchida caso seja necessário criar uma política de bucket"
-  type        = string
-  default     = null
-}
-variable "support_bucket_policy_path" {
-  description = "Esta variável só deve ser preenchida caso seja necessário criar uma política de bucket"
-  type        = string
-  default     = null
-}
-
-### EVENT EVENTBRIDGE
-variable "raw_bucket_events_eventbridge" {
-  description = "Esta variável só deve ser preenchida caso seja necessário criar eventos para o EventBridge"
-  type        = string
-  default     = false
-}
-variable "cleaned_bucket_events_eventbridge" {
-  description = "Esta variável só deve ser preenchida caso seja necessário criar eventos para o EventBridge"
-  type        = string
-  default     = false
-}
-variable "curated_bucket_events_eventbridge" {
-  description = "Esta variável só deve ser preenchida caso seja necessário criar eventos para o EventBridge"
-  type        = string
-  default     = false
-}
-variable "support_bucket_events_eventbridge" {
-  description = "Esta variável só deve ser preenchida caso seja necessário criar eventos para o EventBridge"
-  type        = string
-  default     = false
-}
-
-
-locals {
-  # Usa o workspace atual ou "dev" como padrão
-  environment = terraform.workspace == "default" ? "dev" : terraform.workspace
-
-  # Configurações específicas por ambiente
-  env_config = {
-    dev = {
-      # Variaveis de dev
-    }
-    staging = {
-      # Variaveis de staging
-    }
-    prod = {
-      # Variaveis de prod
-    }
-  }
-
 }

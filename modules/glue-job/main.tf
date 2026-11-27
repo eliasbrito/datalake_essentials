@@ -1,17 +1,19 @@
 ################################################################################
-# RASCUNHOS INTERNOS (Arquivos Python Extras)
+# RASCUNHOS INTERNOS (Normalização de Caminhos e Chave KMS)
 ################################################################################
+
 locals {
-  extra_py_files_filenames = [for file in var.extra_py_files : basename(file)]
-  extra_py_files_paths     = [for filename in local.extra_py_files_filenames : "s3://${var.support_bucket_name}${var.script_location_s3}function/${filename}"]
-  extra_py_files_parameter = length(var.extra_py_files) > 0 ? { "--extra-py-files" = join(",", local.extra_py_files_paths) } : {}
+  has_kms_key      = var.kms_key_arn != null && var.kms_key_arn != ""
+  clean_script_dir = trim(var.script_location_s3, "/")
+  clean_script_key = local.clean_script_dir != "" ? "${local.clean_script_dir}/${trimprefix(var.script_file_name, "/")}" : trimprefix(var.script_file_name, "/")
 }
 
 ################################################################################
-# CONFIGURAÇÃO DE SEGURANÇA 
+# CONFIGURAÇÃO DE SEGURANÇA (Criptografia via KMS)
 ################################################################################
+
 resource "aws_glue_security_configuration" "this" {
-  count = var.kms_key_arn != null ? 1 : 0
+  count = local.has_kms_key ? 1 : 0
   name  = "${var.project_name}-${var.job_name}-sec-config-${terraform.workspace}"
 
   encryption_configuration {
@@ -30,8 +32,9 @@ resource "aws_glue_security_configuration" "this" {
 }
 
 ################################################################################
-# GLUE JOB (Processamento)
+# GLUE JOB (Processamento Spark)
 ################################################################################
+
 resource "aws_glue_job" "glue_job" {
   name              = "${var.project_name}-${var.job_name}-${terraform.workspace}"
   role_arn          = var.role_glue_job_arn
@@ -39,19 +42,22 @@ resource "aws_glue_job" "glue_job" {
   number_of_workers = var.number_of_workers
   worker_type       = var.worker_type
 
-  security_configuration = var.kms_key_arn != null ? aws_glue_security_configuration.this[0].name : var.security_configuration_name
+  security_configuration = local.has_kms_key ? aws_glue_security_configuration.this[0].name : var.security_configuration_name
 
   command {
-    script_location = "s3://${var.support_bucket_name}${var.script_location_s3}${var.script_file_name}"
+    name            = "glueetl"
+    python_version  = "3"
+    script_location = "s3://${var.support_bucket_name}/${local.clean_script_key}"
   }
 
   default_arguments = merge(
     {
-      "--source_bucket_name"      = var.source_bucket_name
-      "--destination_bucket_name" = var.destination_bucket_name
-      "--job-bookmark-option"     = lookup(var.bookmark_options, var.arguments["job_bookmark_option"])
-      "--job-language"            = var.arguments["job_language"]
-      "--enable-job-insights"     = var.arguments["enable_job_insights"]
+      "--source_bucket_name"               = var.source_bucket_name
+      "--destination_bucket_name"          = var.destination_bucket_name
+      "--job-bookmark-option"              = lookup(var.bookmark_options, lookup(var.arguments, "job_bookmark_option", "disabled"), "job-bookmark-disable")
+      "--job-language"                     = lookup(var.arguments, "job_language", "python")
+      "--enable-job-insights"              = lookup(var.arguments, "enable_job_insights", "false")
+      "--enable-continuous-cloudwatch-log" = "true"
     },
     length(var.extra_py_files) > 0 ? { "--extra-py-files" = join(",", var.extra_py_files) } : {},
     length(var.additional_python_modules) > 0 ? { "--additional-python-modules" = join(",", var.additional_python_modules) } : {},

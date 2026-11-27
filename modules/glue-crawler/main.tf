@@ -2,7 +2,8 @@
 # DATABASES
 ################################################################################
 resource "aws_glue_catalog_database" "database" {
-  name = "${var.crawler_database_name}_${terraform.workspace}"
+  name        = "${var.crawler_database_name}_${terraform.workspace}"
+  description = "Catálogo de dados ${var.crawler_database_name} do projeto ${var.project_name} - ambiente ${terraform.workspace}"
 }
 
 ################################################################################
@@ -22,5 +23,10 @@ resource "aws_glue_crawler" "crawler" {
     content {
       path = "s3://${var.bucket_name}/${trimprefix(s3_target.value, "/")}"
     }
+  }
+
+  schema_change_policy {
+    delete_behavior = "LOG"
+    update_behavior = "UPDATE_IN_DATABASE"
   }
 }

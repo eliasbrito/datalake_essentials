@@ -1,3 +1,7 @@
+################################################################################
+# RASCUNHOS INTERNOS (Ativação dos Logs de Auditoria)
+################################################################################
+
 locals {
   export_attributes = ["arn", "name"]
 
@@ -5,38 +9,29 @@ locals {
   cleaned_enable_logging = var.cleaned_enable_logging == "Enabled" ? data.aws_ssm_parameter.logging_bucket_name.value : ""
   curated_enable_logging = var.curated_enable_logging == "Enabled" ? data.aws_ssm_parameter.logging_bucket_name.value : ""
   support_enable_logging = var.support_enable_logging == "Enabled" ? data.aws_ssm_parameter.logging_bucket_name.value : ""
-
-  raw_bucket_acl     = var.raw_bucket_acl != null ? var.raw_bucket_acl : null
-  cleaned_bucket_acl = var.cleaned_bucket_acl != null ? var.cleaned_bucket_acl : null
-  curated_bucket_acl = var.curated_bucket_acl != null ? var.curated_bucket_acl : null
-  support_bucket_acl = var.support_bucket_acl != null ? var.support_bucket_acl : null
-
-  raw_bucket_policy     = var.raw_bucket_policy_path != null ? templatefile(var.raw_bucket_policy_path, {}) : null
-  cleaned_bucket_policy = var.cleaned_bucket_policy_path != null ? templatefile(var.cleaned_bucket_policy_path, {}) : null
-  curated_bucket_policy = var.curated_bucket_policy_path != null ? templatefile(var.curated_bucket_policy_path, {}) : null
-  support_bucket_policy = var.support_bucket_policy_path != null ? templatefile(var.support_bucket_policy_path, {}) : null
 }
 
 ################################################################################
-# DATA INPUT CONFIGURATION
+# DATA INPUT CONFIGURATION (Leitura da Camada 000-foundation)
 ################################################################################
+
 data "aws_caller_identity" "current" {}
 
-# Bucket de logs da Fundação
+# Nome do bucket de logs criado na Fundação
 data "aws_ssm_parameter" "logging_bucket_name" {
   name = "/${terraform.workspace}/foundation/s3-logs/name"
 }
 
-# Chave KMS da Fundação
+# Endereço da chave mestra KMS criada na Fundação
 data "aws_ssm_parameter" "kms_key_arn" {
   name = "/${terraform.workspace}/foundation/kms/arn"
 }
 
 ################################################################################
-# RESOURCE CONFIGURATION
+# RESOURCE CONFIGURATION (Criação dos 4 Buckets via Módulo)
 ################################################################################
 
-# RAW BUCKET 
+# RAW BUCKET (Bronze)
 module "raw_s3_bucket" {
   source = "../../modules/s3-buckets"
 
@@ -45,11 +40,11 @@ module "raw_s3_bucket" {
   bucket_prefix     = var.raw_bucket_prefix
   enable_versioning = var.raw_enable_versioning
   enable_logging    = local.raw_enable_logging
-  bucket_acl        = local.raw_bucket_acl
+  bucket_acl        = var.raw_bucket_acl
   kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value
 }
 
-# CLEANED BUCKET 🥈
+# CLEANED BUCKET (Silver)
 module "cleaned_s3_bucket" {
   source = "../../modules/s3-buckets"
 
@@ -58,11 +53,11 @@ module "cleaned_s3_bucket" {
   bucket_prefix     = var.cleaned_bucket_prefix
   enable_versioning = var.cleaned_enable_versioning
   enable_logging    = local.cleaned_enable_logging
-  bucket_acl        = local.cleaned_bucket_acl
+  bucket_acl        = var.cleaned_bucket_acl
   kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value
 }
 
-# CURATED BUCKET 
+# CURATED BUCKET (Gold)
 module "curated_s3_bucket" {
   source = "../../modules/s3-buckets"
 
@@ -71,11 +66,11 @@ module "curated_s3_bucket" {
   bucket_prefix     = var.curated_bucket_prefix
   enable_versioning = var.curated_enable_versioning
   enable_logging    = local.curated_enable_logging
-  bucket_acl        = local.curated_bucket_acl
+  bucket_acl        = var.curated_bucket_acl
   kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value
 }
 
-# SUPPORT BUCKET 🛠️
+# SUPPORT BUCKET (Suporte)
 module "support_s3_bucket" {
   source = "../../modules/s3-buckets"
 
@@ -84,12 +79,12 @@ module "support_s3_bucket" {
   bucket_prefix     = var.support_bucket_prefix
   enable_versioning = var.support_enable_versioning
   enable_logging    = local.support_enable_logging
-  bucket_acl        = local.support_bucket_acl
+  bucket_acl        = var.support_bucket_acl
   kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value
 }
 
 ################################################################################
-# PARAMETER STORE OUTPUTS
+# PARAMETER STORE OUTPUTS 
 ################################################################################
 
 # RAW BUCKET

@@ -1,5 +1,5 @@
 ################################################################################
-# DATA INPUT CONFIGURATION 
+# DATA INPUT CONFIGURATION (Leitura da Fundação, Buckets e Biblioteca Utils)
 ################################################################################
 
 data "aws_caller_identity" "current" {}
@@ -21,7 +21,7 @@ data "aws_ssm_parameter" "data_eng_utils_s3_uri" {
 }
 
 ################################################################################
-# IAM ROLE & POLICY 
+# IAM ROLE & POLICY (Privilégio Mínimo por Bucket e Segredos do Ambiente)
 ################################################################################
 
 resource "aws_iam_role" "glue_api_role" {
@@ -49,7 +49,19 @@ resource "aws_iam_policy" "glue_api_policy" {
     Version = "2012-10-17"
     Statement = [
       {
-        Sid    = "S3Access"
+        Sid    = "S3ReadOnlySupport"
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject",
+          "s3:ListBucket"
+        ]
+        Resource = [
+          "arn:aws:s3:::${data.aws_ssm_parameter.support_bucket_name.value}",
+          "arn:aws:s3:::${data.aws_ssm_parameter.support_bucket_name.value}/*"
+        ]
+      },
+      {
+        Sid    = "S3ReadWriteRaw"
         Effect = "Allow"
         Action = [
           "s3:GetObject",
@@ -57,8 +69,6 @@ resource "aws_iam_policy" "glue_api_policy" {
           "s3:ListBucket"
         ]
         Resource = [
-          "arn:aws:s3:::${data.aws_ssm_parameter.support_bucket_name.value}",
-          "arn:aws:s3:::${data.aws_ssm_parameter.support_bucket_name.value}/*",
           "arn:aws:s3:::${data.aws_ssm_parameter.raw_bucket_name.value}",
           "arn:aws:s3:::${data.aws_ssm_parameter.raw_bucket_name.value}/*"
         ]
@@ -105,7 +115,7 @@ resource "aws_iam_role_policy_attachment" "glue_api_attach" {
 }
 
 ################################################################################
-# GLUE SECURITY CONFIGURATION 
+# GLUE SECURITY CONFIGURATION (Criptografia S3 via Chave KMS)
 ################################################################################
 
 resource "aws_glue_security_configuration" "api_glue_sec_config" {
@@ -128,7 +138,7 @@ resource "aws_glue_security_configuration" "api_glue_sec_config" {
 }
 
 ################################################################################
-# GLUE JOB - API CONNECTOR 
+# GLUE JOB - CONECTOR PADRÃO DE API (Modo Python Shell)
 ################################################################################
 
 resource "aws_glue_job" "generic_api_glue_job" {
@@ -136,20 +146,28 @@ resource "aws_glue_job" "generic_api_glue_job" {
   role_arn               = aws_iam_role.glue_api_role.arn
   max_capacity           = var.glue_max_capacity
   timeout                = var.glue_timeout
+  max_retries            = var.glue_max_retries
   security_configuration = aws_glue_security_configuration.api_glue_sec_config.name
 
   command {
     name            = "pythonshell"
-    script_location = "s3://${data.aws_ssm_parameter.support_bucket_name.value}/scripts/generic_api_script.py"
+    script_location = "s3://${data.aws_ssm_parameter.support_bucket_name.value}/scripts/${var.script_file_name}"
     python_version  = var.glue_python_version
   }
 
-  default_arguments = {
-    "--additional-python-modules" = "requests,pandas"
-    "--extra-py-files"            = data.aws_ssm_parameter.data_eng_utils_s3_uri.value
-    "--environment"               = terraform.workspace
-    "--raw_bucket_name"           = data.aws_ssm_parameter.raw_bucket_name.value
+  execution_property {
+    max_concurrent_runs = var.glue_max_concurrent_runs
   }
+
+  default_arguments = merge(
+    {
+      "library-set"       = "analytics"
+      "--extra-py-files"  = data.aws_ssm_parameter.data_eng_utils_s3_uri.value
+      "--environment"     = terraform.workspace
+      "--raw_bucket_name" = data.aws_ssm_parameter.raw_bucket_name.value
+    },
+    length(var.additional_python_modules) > 0 ? { "--additional-python-modules" = join(",", var.additional_python_modules) } : {}
+  )
 }
 
 ################################################################################

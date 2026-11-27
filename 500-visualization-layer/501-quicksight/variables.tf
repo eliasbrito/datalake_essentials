@@ -14,11 +14,6 @@ variable "project_name" {
   default     = "datalake-essentials"
 }
 
-variable "account_id" {
-  description = "ID numérico da conta AWS atual"
-  type        = string
-}
-
 #------------------------------------------------------------------------------
 # Variables - Athena
 #------------------------------------------------------------------------------

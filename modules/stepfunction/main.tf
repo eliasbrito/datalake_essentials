@@ -42,17 +42,6 @@ locals {
 }
 
 ################################################################################
-# STEP FUNCTION (STATE MACHINE)
-################################################################################
-
-resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
-  name       = "${var.project_name}-${var.name}-${terraform.workspace}"
-  role_arn   = aws_iam_role.statemachine_role.arn
-  type       = var.type
-  definition = var.state_machine_definition
-}
-
-################################################################################
 # IAM ROLE & POLICIES 
 ################################################################################
 
@@ -89,4 +78,19 @@ resource "aws_iam_role_policy_attachment" "statemachine_attachment" {
   count      = length(local.policy_statements) > 0 ? 1 : 0
   role       = aws_iam_role.statemachine_role.name
   policy_arn = aws_iam_policy.statemachine_policy[0].arn
+}
+
+################################################################################
+# STEP FUNCTION (STATE MACHINE)
+################################################################################
+
+resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
+  name       = "${var.project_name}-${var.name}-${terraform.workspace}"
+  role_arn   = aws_iam_role.statemachine_role.arn
+  type       = var.type
+  definition = var.state_machine_definition
+
+  depends_on = [
+    aws_iam_role_policy_attachment.statemachine_attachment
+  ]
 }

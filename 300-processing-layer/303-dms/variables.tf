@@ -13,6 +13,12 @@ variable "project_name" {
   default     = "datalake-essentials"
 }
 
+variable "create_dms" {
+  description = "Interruptor FinOps: se true, cria a infraestrutura do DMS; se false, mantém desligado com custo zero"
+  type        = bool
+  default     = false
+}
+
 #########################################
 #####     SOURCE ENDPOINT          ######
 #########################################

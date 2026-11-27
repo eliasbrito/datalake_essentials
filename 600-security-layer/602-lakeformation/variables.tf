@@ -1,5 +1,5 @@
 #------------------------------------------------------------------------------
-# Variables
+# Variables - Globais
 #------------------------------------------------------------------------------
 
 variable "aws_region" {
@@ -14,6 +14,26 @@ variable "project_name" {
   default     = "datalake-essentials"
 }
 
+#------------------------------------------------------------------------------
+# Variables - Interruptores de Integração (Desacoplamento e FinOps)
+#------------------------------------------------------------------------------
+
+variable "enable_api_connectors_permissions" {
+  description = "Se true, lê automaticamente no Mural Central os crachás das camadas 304 e 305 e libera acesso ao bucket Raw"
+  type        = bool
+  default     = true
+}
+
+variable "enable_quicksight_permissions" {
+  description = "Se true, lê o crachá da camada 501-quicksight e libera acesso somente leitura na camada Curated (ative somente após subir a 501)"
+  type        = bool
+  default     = false
+}
+
+#------------------------------------------------------------------------------
+# Variables - Tabelas Específicas e Opcionais
+#------------------------------------------------------------------------------
+
 variable "cleaned_tables" {
   description = "Lista opcional de nomes de tabelas específicas na camada Cleaned"
   type        = list(string)
@@ -27,7 +47,7 @@ variable "query_tables" {
 }
 
 variable "extra_raw_access_role_arns" {
-  description = "Lista opcional de ARNs de crachás IAM extras (ex: Conectores de API 304/305) com acesso ao bucket Raw"
+  description = "Lista opcional de ARNs de crachás IAM extras adicionais com acesso ao bucket Raw"
   type        = list(string)
   default     = []
 }

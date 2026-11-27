@@ -60,3 +60,27 @@ module "stepfunction" {
   })
 }
 
+################################################################################
+# PARAMETER STORE OUTPUTS 
+################################################################################
+
+resource "aws_ssm_parameter" "stepfunction_name" {
+  name      = "/${terraform.workspace}/stepfunction/name"
+  type      = "String"
+  overwrite = true
+  value     = module.stepfunction.state_machine_name
+}
+
+resource "aws_ssm_parameter" "stepfunction_arn" {
+  name      = "/${terraform.workspace}/stepfunction/arn"
+  type      = "String"
+  overwrite = true
+  value     = module.stepfunction.state_machine_arn
+}
+
+resource "aws_ssm_parameter" "stepfunction_role_arn" {
+  name      = "/${terraform.workspace}/stepfunction/role-arn"
+  type      = "String"
+  overwrite = true
+  value     = module.stepfunction.statemachine_role_arn
+}

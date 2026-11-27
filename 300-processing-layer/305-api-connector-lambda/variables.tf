@@ -1,5 +1,5 @@
 #------------------------------------------------------------------------------
-# Variables
+# Variables - Globais
 #------------------------------------------------------------------------------
 
 variable "aws_region" {
@@ -14,6 +14,10 @@ variable "project_name" {
   default     = "datalake-essentials"
 }
 
+#------------------------------------------------------------------------------
+# Variables - Motor AWS Lambda (Performance e FinOps)
+#------------------------------------------------------------------------------
+
 variable "lambda_runtime" {
   description = "Versão do ambiente Python usada para executar o código no Lambda"
   type        = string
@@ -27,7 +31,19 @@ variable "lambda_timeout" {
 }
 
 variable "lambda_memory_size" {
-  description = "Quantidade de memória RAM em MB alocada para o Lambda (entre 128 e 10240)"
+  description = "Quantidade de memória RAM em MB alocada para o Lambda (256 MB equilibra velocidade e custo)"
   type        = number
-  default     = 128
+  default     = 256
+}
+
+variable "log_retention_days" {
+  description = "Quantidade de dias que os logs do Lambda ficam guardados no CloudWatch antes de expirar (FinOps)"
+  type        = number
+  default     = 30
+}
+
+variable "extra_layer_arns" {
+  description = "Lista opcional de ARNs de Lambda Layers adicionais (ex: AWSSDKPandas ou biblioteca requests)"
+  type        = list(string)
+  default     = []
 }
