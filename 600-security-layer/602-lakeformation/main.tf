@@ -6,7 +6,7 @@ data "aws_ssm_parameter" "kms_key_arn" {
   name = "/${terraform.workspace}/foundation/kms/arn"
 }
 
-# Baldes S3 (Camada 200)
+# buckets S3 (Camada 200)
 data "aws_ssm_parameter" "support_bucket_arn" {
   name = "/${terraform.workspace}/support-bucket/arn"
 }
@@ -63,7 +63,7 @@ module "lakeformation" {
   project_name = var.project_name
   kms_key_arn  = data.aws_ssm_parameter.kms_key_arn.value
 
-  # 1. Baldes que serão registrados sob governança
+  # 1. buckets que serão registrados sob governança
   buckets_to_register = {
     support = data.aws_ssm_parameter.support_bucket_arn.value
     raw     = data.aws_ssm_parameter.raw_bucket_arn.value
@@ -71,7 +71,7 @@ module "lakeformation" {
     curated = data.aws_ssm_parameter.curated_bucket_arn.value
   }
 
-  # 2. Permissões físicas nos baldes (incluindo porta pronta para o Conector Padrão no Raw)
+  # 2. Permissões físicas nos buckets (incluindo porta pronta para o Conector Padrão no Raw)
   data_location_permissions = merge(
     {
       crawler_cleaned_bucket = {

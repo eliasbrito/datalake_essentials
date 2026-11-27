@@ -18,11 +18,11 @@ Este módulo cria um robô de processamento (AWS Glue Job) padronizado para o Da
 | `glue_version` | Versão do motor AWS Glue | `string` | `"4.0"` |
 | `worker_type` | Porte da máquina alocada (`Standard`, `G.1X` ou `G.2X`) | `string` | `"G.1X"` |
 | `number_of_workers` | Quantidade de máquinas alocadas durante a execução | `number` | `2` |
-| `support_bucket_name` | Nome do balde S3 de suporte onde o script Python está salvo | `string` | `""` |
-| `script_location_s3` | Caminho da pasta do script dentro do balde de suporte | `string` | `""` |
+| `support_bucket_name` | Nome do bucket S3 de suporte onde o script Python está salvo | `string` | `""` |
+| `script_location_s3` | Caminho da pasta do script dentro do bucket de suporte | `string` | `""` |
 | `script_file_name` | Nome do arquivo `.py` principal que o robô vai executar | `string` | `""` |
-| `source_bucket_name` | Nome do balde S3 de origem dos dados | `string` | `""` |
-| `destination_bucket_name` | Nome do balde S3 de destino dos dados | `string` | `""` |
+| `source_bucket_name` | Nome do bucket S3 de origem dos dados | `string` | `""` |
+| `destination_bucket_name` | Nome do bucket S3 de destino dos dados | `string` | `""` |
 | `arguments` | Mapa de argumentos padrão (`job_language`, `job_bookmark_option`, `enable_job_insights`) | `map(string)` | `python` / `disabled` / `false` |
 | `bookmark_options` | Dicionário tradutor de opções de bookmark (`enabled`, `disabled`, `paused`) | `map(string)` | Mapa interno AWS Glue |
 | `extra_py_files` | Lista de caminhos de arquivos Python auxiliares carregados antes do script | `list(string)` | `[]` |

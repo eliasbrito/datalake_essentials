@@ -21,7 +21,7 @@ resource "aws_iam_role" "role_raw_to_cleaned" {
 resource "aws_iam_policy" "policy_raw_to_cleaned" {
   name        = "${var.project_name}-job-raw-to-cleaned-policy-${terraform.workspace}"
   path        = "/"
-  description = "Policy to job glue raw to cleaned"
+  description = "Política para o job Glue de raw para cleaned"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -96,7 +96,7 @@ resource "aws_iam_role" "role_cleaned_to_curated" {
 resource "aws_iam_policy" "policy_cleaned_to_curated" {
   name        = "${var.project_name}-job-cleaned-to-curated-policy-${terraform.workspace}"
   path        = "/"
-  description = "Policy to job glue cleaned to curated"
+  description = "Política para o job Glue de cleaned para curated"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [

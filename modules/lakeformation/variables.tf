@@ -9,19 +9,19 @@ variable "project_name" {
 }
 
 variable "kms_key_arn" {
-  description = "ARN opcional da chave KMS para o Lake Formation criptografar e ler dados nos baldes"
+  description = "ARN opcional da chave KMS para o Lake Formation criptografar e ler dados nos buckets"
   type        = string
   default     = null
 }
 
 variable "buckets_to_register" {
-  description = "Mapa de baldes S3 que serão registrados no Lake Formation (ex: { raw = 'arn:aws:s3:::...' })"
+  description = "Mapa de buckets S3 que serão registrados no Lake Formation (ex: { raw = 'arn:aws:s3:::...' })"
   type        = map(string)
   default     = {}
 }
 
 variable "data_location_permissions" {
-  description = "Mapa de permissões de acesso físico aos baldes registrados (DATA_LOCATION_ACCESS)"
+  description = "Mapa de permissões de acesso físico aos buckets registrados (DATA_LOCATION_ACCESS)"
   type = map(object({
     principal  = string
     bucket_key = string

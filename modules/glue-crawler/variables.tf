@@ -9,7 +9,7 @@ variable "project_name" {
 }
 
 variable "bucket_name" {
-  description = "Nome do balde S3 que o Crawler vai vasculhar"
+  description = "Nome do bucket S3 que o Crawler vai vasculhar"
   type        = string
 }
 
@@ -35,7 +35,7 @@ variable "crawler_table_prefix" {
 }
 
 variable "crawler_targets" {
-  description = "Lista de pastas dentro do balde S3 que o Crawler deve rastrear (use [\"\"] para o balde inteiro)"
+  description = "Lista de pastas dentro do bucket S3 que o Crawler deve rastrear (use [\"\"] para o bucket inteiro)"
   type        = list(string)
   default     = [""]
 }

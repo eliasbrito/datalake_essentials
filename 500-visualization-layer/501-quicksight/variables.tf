@@ -36,7 +36,7 @@ variable "athena_workgroup_name" {
 }
 
 variable "athena_output" {
-  description = "Prefixo da pasta no balde de suporte para salvar resultados do Athena"
+  description = "Prefixo da pasta no bucket de suporte para salvar resultados do Athena"
   type        = string
   default     = "aws-athena-query-results"
 }

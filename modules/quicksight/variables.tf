@@ -31,17 +31,17 @@ variable "curated_database_name" {
 }
 
 variable "curated_bucket_arn" {
-  description = "Endereço único (ARN) do balde S3 da camada Ouro (curated)"
+  description = "Endereço único (ARN) do bucket S3 da camada Ouro (curated)"
   type        = string
 }
 
 variable "support_bucket_arn" {
-  description = "Endereço único (ARN) do balde S3 de suporte (support)"
+  description = "Endereço único (ARN) do bucket S3 de suporte (support)"
   type        = string
 }
 
 variable "support_bucket_name" {
-  description = "Nome legível do balde S3 de suporte onde o Athena salva os resultados das consultas"
+  description = "Nome legível do bucket S3 de suporte onde o Athena salva os resultados das consultas"
   type        = string
 }
 
@@ -62,7 +62,7 @@ variable "athena_workgroup_name" {
 }
 
 variable "athena_output" {
-  description = "Prefixo da pasta no balde de suporte para salvar resultados do Athena"
+  description = "Prefixo da pasta no bucket de suporte para salvar resultados do Athena"
   type        = string
   default     = "aws-athena-query-results"
 }

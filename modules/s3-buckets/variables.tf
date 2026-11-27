@@ -8,12 +8,12 @@ variable "project_name" {
 }
 
 variable "aws_region" {
-  description = "Região da AWS onde o balde será criado"
+  description = "Região da AWS onde o bucket será criado"
   type        = string
 }
 
 variable "account_id" {
-  description = "ID da conta AWS (usado para garantir que o nome do balde seja único no mundo)"
+  description = "ID da conta AWS (usado para garantir que o nome do bucket seja único no mundo)"
   type        = string
 }
 
@@ -27,7 +27,7 @@ variable "kms_key_arn" {
 # Configurações do Bucket
 #------------------------------------------------------------------------------
 variable "bucket_prefix" {
-  description = "Prefixo funcional do balde (ex: raw, cleaned, curated, support)"
+  description = "Prefixo funcional do bucket (ex: raw, cleaned, curated, support)"
   type        = string
 }
 
@@ -38,13 +38,13 @@ variable "enable_versioning" {
 }
 
 variable "enable_logging" {
-  description = "Nome do balde de destino para salvar os logs de acesso (deixe vazio para desativar)"
+  description = "Nome do bucket de destino para salvar os logs de acesso (deixe vazio para desativar)"
   type        = string
   default     = ""
 }
 
 variable "bucket_acl" {
-  description = "Define a ACL do balde (se null, desativa ACL seguindo a recomendação da AWS)"
+  description = "Define a ACL do bucket (se null, desativa ACL seguindo a recomendação da AWS)"
   type        = string
   default     = null
 }
@@ -56,7 +56,7 @@ variable "bucket_policy" {
 }
 
 variable "events_eventbridge" {
-  description = "Se true, envia notificações para o Amazon EventBridge quando arquivos chegarem ao balde"
+  description = "Se true, envia notificações para o Amazon EventBridge quando arquivos chegarem ao bucket"
   type        = bool
   default     = false
 }

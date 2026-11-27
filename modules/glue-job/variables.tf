@@ -27,30 +27,30 @@ variable "job_name" {
 
 variable "glue_version" {
   type        = string
-  description = "The version of Glue to use."
+  description = "A versão do Glue a ser utilizada."
   default     = "4.0"
 }
 
 variable "worker_type" {
   type        = string
-  description = "The type of predefined worker that is allocated when a job runs. Accepts a value of Standard, G.1X, or G.2X."
+  description = "O tipo de worker pré-definido alocado quando um job é executado. Aceita os valores Standard, G.1X ou G.2X."
   default     = "G.1X"
 }
 
 variable "number_of_workers" {
   type        = number
-  description = "The number of workers of a defined worker_type that are allocated when a job runs."
+  description = "O número de workers de um worker_type definido que são alocados quando um job é executado."
   default     = 2
 }
 
 variable "script_location_s3" {
-  description = "Script location in s3"
+  description = "Localização do script no S3"
   type        = string
   default     = ""
 }
 
 variable "script_file_name" {
-  description = "Script file name"
+  description = "Nome do arquivo do script"
   type        = string
   default     = ""
 }
@@ -65,31 +65,31 @@ variable "bookmark_options" {
 }
 
 variable "description" {
-  description = "Description of the job"
+  description = "Descrição do job"
   type        = string
   default     = ""
 }
 
 variable "max_retries" {
-  description = "The maximum number of times to retry this job if it fails"
+  description = "O número máximo de vezes para tentar executar este job novamente caso ele falhe"
   type        = number
   default     = 0
 }
 
 variable "timeout" {
-  description = "The job timeout in minutes"
+  description = "Tempo limite de execução do job em minutos"
   type        = number
   default     = 2880
 }
 
 variable "max_concurrent" {
-  description = "The maximum number of concurrent runs allowed for a job"
+  description = "O número máximo de execuções simultâneas permitidas para um job"
   type        = number
   default     = 1
 }
 
 variable "arguments" {
-  description = "The map of default arguments for the job"
+  description = "O mapa de argumentos padrão para o job"
   type        = map(string)
   default = {
     job_language        = "python"
@@ -99,33 +99,27 @@ variable "arguments" {
 }
 
 variable "role_glue_job_arn" {
-  description = "Glue job role arn"
+  description = "ARN da role (função de permissão) do Glue Job"
   type        = string
   default     = ""
 }
 
 variable "support_bucket_name" {
-  description = "Support bucket name"
+  description = "Nome do bucket de suporte"
   type        = string
   default     = ""
 }
 
 variable "source_bucket_name" {
-  description = "Source bucket name"
+  description = "Nome do bucket de origem"
   type        = string
   default     = ""
 }
 
 variable "destination_bucket_name" {
-  description = "Destination bucket name"
+  description = "Nome do bucket de destino"
   type        = string
   default     = ""
-}
-
-variable "extra_py_files" {
-  description = "The Amazon S3 paths to additional Python modules that AWS Glue adds to the Python path before running your script"
-  type        = list(string)
-  default     = []
 }
 
 variable "extra_py_files" {

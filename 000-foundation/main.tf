@@ -53,7 +53,7 @@ resource "aws_s3_bucket" "infra_logs" {
   force_destroy = false
 }
 
-# Encriptação nativa do balde de logs usando a nossa própria chave KMS
+# Encriptação nativa do bucket de logs usando a nossa própria chave KMS
 resource "aws_s3_bucket_server_side_encryption_configuration" "infra_logs" {
   bucket = aws_s3_bucket.infra_logs.id
 

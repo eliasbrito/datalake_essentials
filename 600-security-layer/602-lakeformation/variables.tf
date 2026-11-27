@@ -27,7 +27,7 @@ variable "query_tables" {
 }
 
 variable "extra_raw_access_role_arns" {
-  description = "Lista opcional de ARNs de crachás IAM extras (ex: Conectores de API 304/305) com acesso ao balde Raw"
+  description = "Lista opcional de ARNs de crachás IAM extras (ex: Conectores de API 304/305) com acesso ao bucket Raw"
   type        = list(string)
   default     = []
 }

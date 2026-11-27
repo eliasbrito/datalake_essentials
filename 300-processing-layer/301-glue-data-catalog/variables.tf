@@ -13,48 +13,48 @@ variable "project_name" {
 
 # DATABASE NAME
 variable "cleaned_crawler_database_name" {
-  description = "Glue database name"
+  description = "Nome do banco de dados do Glue"
   type        = string
   default     = "cleaned"
 }
 variable "curated_crawler_database_name" {
-  description = "Glue database name"
+  description = "Nome do banco de dados do Glue"
   type        = string
   default     = "curated"
 }
 
 # CRAWLER NAME
 variable "cleaned_crawler_name" {
-  description = "Glue crawler name"
+  description = "Nome do crawler do Glue"
   type        = string
   default     = "cleaned"
 }
 variable "curated_crawler_name" {
-  description = "Glue crawler name"
+  description = "Nome do crawler do Glue"
   type        = string
   default     = "curated"
 }
 
 # TABLE PREFIX
 variable "cleaned_crawler_table_prefix" {
-  description = "Table prefix"
+  description = "Prefixo da tabela"
   type        = string
   default     = ""
 }
 variable "curated_crawler_table_prefix" {
-  description = "Table prefix"
+  description = "Prefixo da tabela"
   type        = string
   default     = ""
 }
 
 # TARGETS
 variable "cleaned_crawler_targets" {
-  description = "Buckets target paths"
+  description = "Caminhos de destino dos buckets"
   type        = list(string)
   default     = ["cleaned/"]
 }
 variable "curated_crawler_targets" {
-  description = "Buckets target paths"
+  description = "Caminhos de destino dos buckets"
   type        = list(string)
   default     = ["curated/"]
 }

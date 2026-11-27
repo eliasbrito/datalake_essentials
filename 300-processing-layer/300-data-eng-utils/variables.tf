@@ -19,7 +19,7 @@ variable "project_name" {
 #------------------------------------------------------------------------------
 
 variable "s3_prefix" {
-  description = "Pasta dentro do balde support onde os arquivos da biblioteca serão salvos"
+  description = "Pasta dentro do bucket support onde os arquivos da biblioteca serão salvos"
   type        = string
   default     = "shared-libs/data-eng-utils"
 }

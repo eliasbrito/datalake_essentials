@@ -7,7 +7,7 @@ output "lakeformation_role_arn" {
   value       = module.lakeformation.lakeformation_role_arn
 }
 
-output "registered_s3_locations" {
-  description = "Mapa com os baldes S3 registrados sob governança do AWS Lake Formation"
-  value       = { for zone, resource in aws_lakeformation_resource.s3_buckets : zone => resource.arn }
+output "registered_s3_buckets" {
+  description = "Mapa com os buckets S3 registrados sob governança do AWS Lake Formation"
+  value       = module.lakeformation.registered_s3_buckets
 }

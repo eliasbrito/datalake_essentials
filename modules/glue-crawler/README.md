@@ -1,6 +1,6 @@
 ## AWS Glue Crawler
 
-Este módulo cria um banco de dados (Database) no AWS Glue Data Catalog e um robô rastreador (Glue Crawler) apontando para um ou mais caminhos dentro de um balde Amazon S3.
+Este módulo cria um banco de dados (Database) no AWS Glue Data Catalog e um robô rastreador (Glue Crawler) apontando para um ou mais caminhos dentro de um bucket Amazon S3.
 
 ### Recursos criados
 * `aws_glue_catalog_database`: Estante virtual no formato `<crawler_database_name>_<workspace>`
@@ -11,12 +11,12 @@ Este módulo cria um banco de dados (Database) no AWS Glue Data Catalog e um rob
 | Nome | Descrição | Tipo | Padrão | Obrigatório |
 |------|-----------|------|--------|:-----------:|
 | `project_name` | Nome do projeto para padronização | `string` | `"datalake-essentials"` | Não |
-| `bucket_name` | Nome do balde S3 alvo | `string` | — | Sim |
+| `bucket_name` | Nome do bucket S3 alvo | `string` | — | Sim |
 | `crawler_database_name` | Nome base do banco no Glue Catalog | `string` | — | Sim |
 | `crawler_name` | Nome base do Glue Crawler | `string` | — | Sim |
 | `crawler_role` | ARN da IAM Role usada pelo Crawler | `string` | — | Sim |
 | `crawler_table_prefix` | Prefixo para as tabelas criadas | `string` | `""` | Não |
-| `crawler_targets` | Lista de subpastas dentro do balde S3 | `list(string)` | `[""]` | Não |
+| `crawler_targets` | Lista de subpastas dentro do bucket S3 | `list(string)` | `[""]` | Não |
 | `schedule` | Expressão cron de agendamento | `string` | `null` | Não |
 | `security_configuration_name` | Nome da configuração de segurança KMS | `string` | `null` | Não |
 

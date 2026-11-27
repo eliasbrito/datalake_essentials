@@ -1,5 +1,5 @@
 ################################################################################
-# 1. REGISTRO DINÂMICO DOS BALDES S3 (Data Lake Locations)
+# 1. REGISTRO DINÂMICO DOS buckets S3 (Data Lake Locations)
 ################################################################################
 
 resource "aws_lakeformation_resource" "buckets" {
@@ -10,7 +10,7 @@ resource "aws_lakeformation_resource" "buckets" {
 }
 
 ################################################################################
-# 2. PERMISSÕES DE ACESSO FÍSICO AOS BALDES (DATA_LOCATION_ACCESS)
+# 2. PERMISSÕES DE ACESSO FÍSICO AOS buckets (DATA_LOCATION_ACCESS)
 ################################################################################
 
 resource "aws_lakeformation_permissions" "data_location" {

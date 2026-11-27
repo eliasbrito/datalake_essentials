@@ -3,21 +3,21 @@
 #------------------------------------------------------------------------------
 
 output "raw_bucket_name" {
-  description = "Nome do balde Raw (Bronze)"
+  description = "Nome do bucket Raw (Bronze)"
   value       = module.raw_s3_bucket.bucket_id
 }
 
 output "cleaned_bucket_name" {
-  description = "Nome do balde Cleaned (Silver)"
+  description = "Nome do bucket Cleaned (Silver)"
   value       = module.cleaned_s3_bucket.bucket_id
 }
 
 output "curated_bucket_name" {
-  description = "Nome do balde Curated (Gold)"
+  description = "Nome do bucket Curated (Gold)"
   value       = module.curated_s3_bucket.bucket_id
 }
 
 output "support_bucket_name" {
-  description = "Nome do balde de Suporte"
+  description = "Nome do bucket de Suporte"
   value       = module.support_s3_bucket.bucket_id
 }
