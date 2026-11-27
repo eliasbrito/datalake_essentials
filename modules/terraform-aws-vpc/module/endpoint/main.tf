@@ -52,7 +52,7 @@ resource "aws_vpc_endpoint_route_table_association" "public_s3" {
 }
 
 ############################
-# VPC Endpoint for DynamoDB
+# VPC Endpoint for dynamodb
 ############################
 data "aws_vpc_endpoint_service" "dynamodb" {
   count = var.enable_dynamodb_endpoint ? 1 : 0

@@ -1,35 +1,29 @@
 ## AWS Glue Crawler
-This module is responsible for creating the crawlers, the resources created are:
 
-* Cleaned crawler
-* Cleaned database
-* Cleaned tables
-* Curated crawler
-* Curated database
-* Curated tables
-* Role and Policy for cleaned and curated
-* Parameter store
+Este módulo cria um banco de dados (Database) no AWS Glue Data Catalog e um robô rastreador (Glue Crawler) apontando para um ou mais caminhos dentro de um balde Amazon S3.
 
-#### Observation
-The name of the database, crawler, roles and policies have an `Environment` at the end of the name.
+### Recursos criados
+* `aws_glue_catalog_database`: Estante virtual no formato `<crawler_database_name>_<workspace>`
+* `aws_glue_crawler`: Robô rastreador no formato `<project_name>-<crawler_name>-<workspace>`
 
-This environment is populated by the workspace module.
+### Parâmetros de entrada
 
-#### Terraform example:
-`"${var.cleaned_crawler_database}_${terraform.workspace}"`
-`"${var.cleaned_crawler_name}_${terraform.workspace}"`
+| Nome | Descrição | Tipo | Padrão | Obrigatório |
+|------|-----------|------|--------|:-----------:|
+| `project_name` | Nome do projeto para padronização | `string` | `"datalake-essentials"` | Não |
+| `bucket_name` | Nome do balde S3 alvo | `string` | — | Sim |
+| `crawler_database_name` | Nome base do banco no Glue Catalog | `string` | — | Sim |
+| `crawler_name` | Nome base do Glue Crawler | `string` | — | Sim |
+| `crawler_role` | ARN da IAM Role usada pelo Crawler | `string` | — | Sim |
+| `crawler_table_prefix` | Prefixo para as tabelas criadas | `string` | `""` | Não |
+| `crawler_targets` | Lista de subpastas dentro do balde S3 | `list(string)` | `[""]` | Não |
+| `schedule` | Expressão cron de agendamento | `string` | `null` | Não |
+| `security_configuration_name` | Nome da configuração de segurança KMS | `string` | `null` | Não |
 
-The module consists of the following parameters:
+### Saídas (Outputs)
 
-| Name | Description | Type | Default |
-|------|-------------|------|:---------:|
-| cleaned_crawler_database | Glue database name | `string` | `cleaned` |
-| cleaned_crawler_name | Glue crawler name | `string` | `cleaned` |
-| cleaned_crawler_table_prefix | The table prefix used for catalog tables that are created | `string` | `""` |
-| cleaned_crawler_targets |  Buckets target paths | `any` | `cleaned/` |
-| cleaned_tables_name |  List of tables for cleaned | `any` | `cleaned` |
-| curated_crawler_database | Glue database name | `string` | `curated` |
-| curated_crawler_name | Glue crawler name | `string` | `curated` |
-| curated_crawler_table_prefix | The table prefix used for catalog tables that are created | `string` | `""` |
-| curated_crawler_targets | Buckets target paths | `any` | `curated/` |
-| curated_tables_name | List of tables for curated | `any` | `table_1, table_2` |
+| Nome | Descrição |
+|------|-----------|
+| `crawler_arn` | ARN do AWS Glue Crawler criado |
+| `crawler_name` | Nome do AWS Glue Crawler criado |
+| `glue_catalog_database_name` | Nome do AWS Glue Catalog Database criado |

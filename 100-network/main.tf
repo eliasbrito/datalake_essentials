@@ -117,7 +117,7 @@ resource "aws_route_table_association" "private" {
 }
 
 ################################################################################
-# PARAMETER STORE OUTPUTS (A Ponte Mágica da Camada)
+# PARAMETER STORE OUTPUTS (A Ponte da Camada)
 ################################################################################
 
 # Salva o VPC ID (seja o recém criado ou o existente do cliente)

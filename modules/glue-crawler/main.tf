@@ -1,5 +1,3 @@
-data "aws_caller_identity" "current" {}
-
 ################################################################################
 # DATABASES
 ################################################################################
@@ -11,18 +9,18 @@ resource "aws_glue_catalog_database" "database" {
 # CRAWLER
 ################################################################################
 resource "aws_glue_crawler" "crawler" {
-  name                   = "${var.crawler_name}_${terraform.workspace}"
+  name                   = "${var.project_name}-${var.crawler_name}-${terraform.workspace}"
   database_name          = aws_glue_catalog_database.database.name
   role                   = var.crawler_role
   table_prefix           = var.crawler_table_prefix
-  
+  schedule               = var.schedule
   security_configuration = var.security_configuration_name
 
   dynamic "s3_target" {
     for_each = var.crawler_targets
-    
+
     content {
-      path = "s3://${var.bucket_name}/${s3_target.value}"
+      path = "s3://${var.bucket_name}/${trimprefix(s3_target.value, "/")}"
     }
   }
 }

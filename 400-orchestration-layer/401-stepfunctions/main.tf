@@ -1,7 +1,7 @@
 data "aws_caller_identity" "current" {}
 
 ################################################################################
-# DATA INPUT CONFIGURATION (Buscando os valores das Camadas 301 e 302)
+# DATA INPUT CONFIGURATION 
 ################################################################################
 
 # --- GLUE JOBS ---
@@ -59,3 +59,4 @@ module "stepfunction" {
     curated_crawler_name        = data.aws_ssm_parameter.curated_crawler_name.value
   })
 }
+

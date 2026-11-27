@@ -1,31 +1,27 @@
-# **Datalake-Template Lakeformation Module**
+## AWS Lake Formation (Módulo Genérico)
 
-This template creates the following resources on Lakeformation:
+Este módulo cria a estrutura de governança no AWS Lake Formation de forma 100% desacoplada: cria o crachá IAM com permissões dinâmicas para S3 e KMS, registra os baldes S3 informados e aplica permissões de localização, bancos e tabelas no Glue Data Catalog.
 
-1. Create an IAM Role for the s3 buckets that will be registered in Datalake locations.
+### Recursos criados
+* `aws_iam_role` e `aws_iam_role_policy`: Crachá do Lake Formation com acesso automático a todos os baldes informados em `buckets_to_register` e à chave `kms_key_arn`
+* `aws_lakeformation_resource`: Registro dos baldes S3 sob governança
+* `aws_lakeformation_permissions`: Permissões de `DATA_LOCATION_ACCESS`, bancos (`database`), curingas de tabelas (`wildcard`) e tabelas específicas
 
-2. Create and attach a IAM Policy for the Role created before.
+### Parâmetros de entrada
 
-3. Register the support, raw, cleaned and curated bucket in Datalake locations.
+| Nome | Descrição | Tipo | Padrão |
+|------|-----------|------|--------|
+| `project_name` | Nome global do projeto | `string` | `"datalake-essentials"` |
+| `kms_key_arn` | ARN da chave KMS para criptografia (opcional) | `string` | `null` |
+| `buckets_to_register` | Mapa `{ apelido = arn }` de baldes S3 para registrar | `map(string)` | `{}` |
+| `data_location_permissions` | Mapa de permissões de acesso aos baldes (`principal`, `bucket_key`) | `map(object)` | `{}` |
+| `database_permissions` | Mapa de permissões em Databases (`principal`, `database_name`, `permissions`) | `map(object)` | `{}` |
+| `table_wildcard_permissions` | Mapa de permissões para todas as tabelas de um Database | `map(object)` | `{}` |
+| `specific_table_permissions` | Mapa de permissões para tabelas individuais pelo nome | `map(object)` | `{}` |
 
-4. Allow the crawlers to access their respectives s3 buckets and Databases and/or tables.
+### Saídas (Outputs)
 
-6. Allows the glue jobs to access their respectives s3 buckets.
-
-7. Allows Quicksight to access their respectives s3 buckets and Databases and/or tables.
-
-## **Usage**
-
-### **How to use this Lakeformation Module**
-
-1. Go to the Lakeformation layer path (`\datalake-tamplate\600-security-layer\602-lakeformation`) in your terminal.
-
-2. Use `terraform init` in the terminal.
-
-3. Use `terraform worspace list` to check the workspace you are working in.
-
-4. Use `terraform workspace select <workspace_name>` to select the workspace that you want. If it doesn't exist, use `terraform workspace new <workspace_name>` and select the workspace you created using the `terraform workspace select` command.
-
-5. Use `terraform workspace plan` and check if everything is ok.
-
-6. If is OK, do `terraform apply` to deploy the module.
+| Nome | Descrição |
+|------|-----------|
+| `lakeformation_role_arn` | ARN do crachá IAM criado para o AWS Lake Formation |
+| `registered_s3_buckets` | Mapa `{ apelido = arn }` dos baldes S3 registrados |

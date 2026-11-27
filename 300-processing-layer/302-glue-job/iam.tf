@@ -70,7 +70,7 @@ resource "aws_iam_policy" "policy_raw_to_cleaned" {
 
 resource "aws_iam_role_policy_attachment" "policy_attachment_raw_to_cleaned" {
   role       = aws_iam_role.role_raw_to_cleaned.name
-  policy_arn = "aws_iam_policy.policy_raw_to_cleaned.arn
+  policy_arn = aws_iam_policy.policy_raw_to_cleaned.arn
 }
 
 #------------------------------------------------------------------------------

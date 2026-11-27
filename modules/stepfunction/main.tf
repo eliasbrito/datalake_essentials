@@ -1,23 +1,64 @@
 ################################################################################
+# RASCUNHOS INTERNOS (Montagem Dinâmica das Permissões)
+################################################################################
+
+locals {
+  policy_statements = concat(
+    length(var.glue_job_arns_to_allow) > 0 ? [
+      {
+        Sid    = "GlueJobsAccess"
+        Effect = "Allow"
+        Action = [
+          "glue:StartJobRun",
+          "glue:GetJobRun",
+          "glue:GetJobRuns",
+          "glue:BatchStopJobRun"
+        ]
+        Resource = var.glue_job_arns_to_allow
+      }
+    ] : [],
+    length(var.glue_crawler_arns_to_allow) > 0 ? [
+      {
+        Sid    = "GlueCrawlersAccess"
+        Effect = "Allow"
+        Action = [
+          "glue:StartCrawler",
+          "glue:GetCrawler"
+        ]
+        Resource = var.glue_crawler_arns_to_allow
+      }
+    ] : [],
+    length(var.lambda_arns_to_allow) > 0 ? [
+      {
+        Sid    = "LambdaAccess"
+        Effect = "Allow"
+        Action = [
+          "lambda:InvokeFunction"
+        ]
+        Resource = var.lambda_arns_to_allow
+      }
+    ] : []
+  )
+}
+
+################################################################################
 # STEP FUNCTION (STATE MACHINE)
 ################################################################################
 
 resource "aws_sfn_state_machine" "data_pipeline_state_machine" {
-  name       = "${var.name}-${terraform.workspace}"
+  name       = "${var.project_name}-${var.name}-${terraform.workspace}"
   role_arn   = aws_iam_role.statemachine_role.arn
   type       = var.type
-  
-  # A máquina de estados agora é injetada de fora, tornando o módulo 100% dinâmico!
-  definition = var.state_machine_definition 
+  definition = var.state_machine_definition
 }
 
 ################################################################################
-# IAM ROLE & POLICIES (Least Privilege)
+# IAM ROLE & POLICIES 
 ################################################################################
 
 resource "aws_iam_role" "statemachine_role" {
-  name = "${var.project_name}-statemachine-role-${terraform.workspace}"
-  
+  name = "${var.project_name}-${var.name}-role-${terraform.workspace}"
+
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
@@ -33,37 +74,19 @@ resource "aws_iam_role" "statemachine_role" {
 }
 
 resource "aws_iam_policy" "statemachine_policy" {
-  name        = "${var.project_name}-statemachine-policy-${terraform.workspace}"
+  count       = length(local.policy_statements) > 0 ? 1 : 0
+  name        = "${var.project_name}-${var.name}-policy-${terraform.workspace}"
   path        = "/"
-  description = "Politica de execucao para a Step Function do projeto ${var.project_name}"
-  
-  # A política também passa a ser construída dinamicamente com base nas variáveis recebidas
+  description = "Política de execução para a Step Function ${var.name} do projeto ${var.project_name}"
+
   policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Allow"
-        Action = [
-          "glue:StartJobRun",
-          "glue:GetJobRun",
-          "glue:GetJobRuns",
-          "glue:BatchStopJobRun"
-        ]
-        Resource = var.glue_job_arns_to_allow
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "glue:StartCrawler",
-          "glue:GetCrawler"
-        ]
-        Resource = var.glue_crawler_arns_to_allow
-      }
-    ]
+    Version   = "2012-10-17"
+    Statement = local.policy_statements
   })
 }
 
 resource "aws_iam_role_policy_attachment" "statemachine_attachment" {
+  count      = length(local.policy_statements) > 0 ? 1 : 0
   role       = aws_iam_role.statemachine_role.name
-  policy_arn = aws_iam_policy.statemachine_policy.arn
+  policy_arn = aws_iam_policy.statemachine_policy[0].arn
 }

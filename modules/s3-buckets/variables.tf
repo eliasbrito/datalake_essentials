@@ -1,34 +1,24 @@
-<<<<<<< HEAD
 #------------------------------------------------------------------------------
 # Variables globais
 #------------------------------------------------------------------------------
 variable "project_name" {
-  description = "Nome do projeto para padronização de nomenclatura"
+  description = "Nome do projeto para padronização de nomenclatura (use letras minúsculas e hífen)"
   type        = string
-  default     = "DataLake Essentials"
+  default     = "datalake-essentials"
 }
 
 variable "aws_region" {
-  description = "Região da AWS para deploy do bucket"
+  description = "Região da AWS onde o balde será criado"
   type        = string
-=======
-######################################################################################################################
-# VARIABLES
-######################################################################################################################
-variable "aws_region" {
-  type    = string
-  default = ""
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200
 }
 
 variable "account_id" {
-  description = "ID da conta AWS (usado para compor o nome único do bucket)"
+  description = "ID da conta AWS (usado para garantir que o nome do balde seja único no mundo)"
   type        = string
 }
-<<<<<<< HEAD
 
 variable "kms_key_arn" {
-  description = "ARN da Chave KMS da Fundação (Se nulo, usa a encriptação AES256 padrão do S3)"
+  description = "ARN da Chave KMS da Fundação (se nulo, usa a criptografia AES256 padrão do S3)"
   type        = string
   default     = null
 }
@@ -37,66 +27,36 @@ variable "kms_key_arn" {
 # Configurações do Bucket
 #------------------------------------------------------------------------------
 variable "bucket_prefix" {
-  description = "Nome/Prefixo funcional do bucket (ex: raw, trusted, refined)"
+  description = "Prefixo funcional do balde (ex: raw, cleaned, curated, support)"
   type        = string
 }
 
 variable "enable_versioning" {
-  description = "Habilita o versionamento de objetos (Enabled / Suspended)"
+  description = "Habilita o versionamento de arquivos (Enabled ou Suspended)"
   type        = string
   default     = "Enabled"
 }
 
 variable "enable_logging" {
-  description = "ID do bucket destino para salvar os logs de acesso. Deixe vazio para desativar."
+  description = "Nome do balde de destino para salvar os logs de acesso (deixe vazio para desativar)"
   type        = string
   default     = ""
 }
 
 variable "bucket_acl" {
-  description = "Define a ACL do bucket. Se null, o controle de acesso por ACL é desativado (Recomendação AWS)."
+  description = "Define a ACL do balde (se null, desativa ACL seguindo a recomendação da AWS)"
   type        = string
   default     = null
 }
 
 variable "bucket_policy" {
-  description = "Documento JSON com a política de acesso (Bucket Policy)"
+  description = "Documento JSON opcional com política de acesso personalizada (Bucket Policy)"
   type        = string
-  default     = ""
-=======
-# BUCKET NAME
-variable "bucket_prefix" {
-  type    = string
-  default = ""
+  default     = null
 }
 
-# VERSIONING
-variable "enable_versioning" {
-  type    = string
-  default = "Enabled"
-}
-
-# LOGGING
-variable "enable_logging" {
-  type    = string
-  default = ""
-}
-
-# ACL
-variable "bucket_acl" {
-  type    = string
-  default = ""
-}
-
-# BUCKET POLICY
-variable "bucket_policy" {
-  type    = string
-  default = ""
-}
-
-# EVENT EVENTBRIDGE
 variable "events_eventbridge" {
-  type    = string
-  default = false
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200
+  description = "Se true, envia notificações para o Amazon EventBridge quando arquivos chegarem ao balde"
+  type        = bool
+  default     = false
 }

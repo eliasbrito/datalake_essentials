@@ -1,13 +1,6 @@
-<<<<<<<< HEAD:300-processing-layer/302-glue-job/variables.tf
-#------------------------------------------------------------------------------
-# Variables
-#------------------------------------------------------------------------------
-
-========
 ######################################################################################################################
 # VARIABLES
 ######################################################################################################################
->>>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:400-extraction-layer/402-glue-job/variables.tf
 variable "aws_region" {
   type    = string
   default = "us-east-1"
@@ -15,7 +8,7 @@ variable "aws_region" {
 
 variable "project_name" {
   type    = string
-  default = "DataLake Essentials"
+  default = "datalake-essentials"
 }
 
 variable "name_raw_to_cleaned" {

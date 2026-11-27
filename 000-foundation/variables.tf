@@ -11,5 +11,5 @@ variable "aws_region" {
 variable "project_name" {
   description = "O nome global do projeto para tagueamento"
   type        = string
-  default     = "DataLake Essentials"
+  default     = "datalake-essentials"
 }

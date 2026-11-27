@@ -7,19 +7,19 @@ data "aws_ssm_parameter" "kms_key_arn" {
 }
 
 data "aws_ssm_parameter" "cleaned_bucket_arn" {
-  name = "/${terraform.workspace}/datalake-cleaned-zone-bucket/arn" # Assumindo o prefixo da sua variavel global
+  name = "/${terraform.workspace}/cleaned-bucket/arn"
 }
 
 data "aws_ssm_parameter" "cleaned_bucket_name" {
-  name = "/${terraform.workspace}/datalake-cleaned-zone-bucket/name"
+  name = "/${terraform.workspace}/cleaned-bucket/name"
 }
 
 data "aws_ssm_parameter" "curated_bucket_arn" {
-  name = "/${terraform.workspace}/datalake-curated-zone-bucket/arn" # Assumindo o prefixo da sua variavel global
+  name = "/${terraform.workspace}/curated-bucket/arn"
 }
 
 data "aws_ssm_parameter" "curated_bucket_name" {
-  name = "/${terraform.workspace}/datalake-curated-zone-bucket/name"
+  name = "/${terraform.workspace}/curated-bucket/name"
 }
 
 ################################################################################
@@ -274,7 +274,6 @@ resource "aws_glue_crawler" "cleaned" {
   table_prefix  = var.cleaned_crawler_table_prefix
 
   s3_target {
-    # Aqui a interpolação ${} é necessária porque estamos juntando o texto "s3://" com o valor do parâmetro
     path = "s3://${data.aws_ssm_parameter.cleaned_bucket_name.value}/" 
   }
 
@@ -298,4 +297,64 @@ resource "aws_glue_crawler" "curated" {
     Layer       = "300-processing-layer"
     Environment = terraform.workspace
   }
+}
+
+################################################################################
+# PARAMETER STORE OUTPUTS (Para o Step Functions)
+################################################################################
+
+resource "aws_ssm_parameter" "cleaned_crawler_name" {
+  name      = "/${terraform.workspace}/cleaned-crawler/name"
+  type      = "String"
+  overwrite = true
+  value     = aws_glue_crawler.cleaned.name
+}
+
+resource "aws_ssm_parameter" "cleaned_crawler_arn" {
+  name      = "/${terraform.workspace}/cleaned-crawler/arn"
+  type      = "String"
+  overwrite = true
+  value     = aws_glue_crawler.cleaned.arn
+}
+
+resource "aws_ssm_parameter" "curated_crawler_name" {
+  name      = "/${terraform.workspace}/curated-crawler/name"
+  type      = "String"
+  overwrite = true
+  value     = aws_glue_crawler.curated.name
+}
+
+resource "aws_ssm_parameter" "curated_crawler_arn" {
+  name      = "/${terraform.workspace}/curated-crawler/arn"
+  type      = "String"
+  overwrite = true
+  value     = aws_glue_crawler.curated.arn
+}
+
+resource "aws_ssm_parameter" "curated_database_name" {
+  name      = "/${terraform.workspace}/curated-database/name"
+  type      = "String"
+  overwrite = true
+  value     = aws_glue_catalog_database.curated.name
+}
+
+resource "aws_ssm_parameter" "cleaned_crawler_role_arn" {
+  name      = "/${terraform.workspace}/cleaned-crawler-role/arn"
+  type      = "String"
+  overwrite = true
+  value     = aws_iam_role.cleaned_crawler_role.arn
+}
+
+resource "aws_ssm_parameter" "curated_crawler_role_arn" {
+  name      = "/${terraform.workspace}/curated-crawler-role/arn"
+  type      = "String"
+  overwrite = true
+  value     = aws_iam_role.curated_crawler_role.arn
+}
+
+resource "aws_ssm_parameter" "cleaned_database_name" {
+  name      = "/${terraform.workspace}/cleaned-database/name"
+  type      = "String"
+  overwrite = true
+  value     = aws_glue_catalog_database.cleaned.name
 }

@@ -9,7 +9,7 @@ variable "aws_region" {
 
 variable "project_name" {
   type    = string
-  default = "DataLake Essentials"
+  default = "datalake-essentials"
 }
 
 variable "step_function_name" {

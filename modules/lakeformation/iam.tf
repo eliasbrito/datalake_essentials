@@ -1,11 +1,50 @@
 ################################################################################
-# LAKEFORMATION IAM ROLE & POLICIES
+# RASCUNHOS INTERNOS (Montagem Dinâmica da Política de Segurança)
+################################################################################
+
+locals {
+  s3_resources = flatten([
+    for arn in values(var.buckets_to_register) : [arn, "${arn}/*"]
+  ])
+
+  policy_statements = concat(
+    length(local.s3_resources) > 0 ? [
+      {
+        Sid    = "S3Access"
+        Effect = "Allow"
+        Action = [
+          "s3:DeleteObject",
+          "s3:GetObject",
+          "s3:ListBucket",
+          "s3:PutObject"
+        ]
+        Resource = local.s3_resources
+      }
+    ] : [],
+    var.kms_key_arn != null && var.kms_key_arn != "" ? [
+      {
+        Sid    = "KMSAccess"
+        Effect = "Allow"
+        Action = [
+          "kms:Decrypt",
+          "kms:GenerateDataKey",
+          "kms:DescribeKey"
+        ]
+        Resource = [var.kms_key_arn]
+      }
+    ] : []
+  )
+}
+
+################################################################################
+# LAKEFORMATION IAM ROLE & POLICY 
 ################################################################################
 
 resource "aws_iam_role" "lakeformation_role" {
-  name               = "${var.project_name}-lakeformation-role-${terraform.workspace}"
+  name = "${var.project_name}-lakeformation-role-${terraform.workspace}"
+
   assume_role_policy = jsonencode({
-    Version   = "2012-10-17"
+    Version = "2012-10-17"
     Statement = [
       {
         Action = "sts:AssumeRole"
@@ -19,78 +58,12 @@ resource "aws_iam_role" "lakeformation_role" {
 }
 
 resource "aws_iam_role_policy" "lakeformation_s3_data_access" {
-  name = "lakeformation_s3_data_access"
-  role = aws_iam_role.lakeformation_role.id
+  count = length(local.policy_statements) > 0 ? 1 : 0
+  name  = "${var.project_name}-lakeformation-s3-access-${terraform.workspace}"
+  role  = aws_iam_role.lakeformation_role.id
 
-<<<<<<< HEAD
   policy = jsonencode({
     Version   = "2012-10-17"
-    Statement = [
-      {
-        Sid    = "S3Access"
-        Effect = "Allow"
-        Action = [
-          "s3:DeleteObject",
-          "s3:GetObject",
-          "s3:ListBucket",
-          "s3:PutObject"
-        ]
-        Resource = [             
-          data.aws_ssm_parameter.support_bucket_arn.value,       
-          "${data.aws_ssm_parameter.support_bucket_arn.value}/*",
-          data.aws_ssm_parameter.raw_bucket_arn.value,       
-          "${data.aws_ssm_parameter.raw_bucket_arn.value}/*",
-          data.aws_ssm_parameter.cleaned_bucket_arn.value,       
-          "${data.aws_ssm_parameter.cleaned_bucket_arn.value}/*",
-          data.aws_ssm_parameter.curated_bucket_arn.value,
-          "${data.aws_ssm_parameter.curated_bucket_arn.value}/*"
-        ]
-      },
-      {
-        Sid    = "KMSAccess" 
-        Effect = "Allow"
-        Action = [
-          "kms:Decrypt",
-          "kms:GenerateDataKey"
-        ]
-        Resource = [data.aws_ssm_parameter.kms_key_arn.value]
-      }
-    ]
+    Statement = local.policy_statements
   })
-=======
-  policy = <<EOT
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "Stmt1671033881735",
-      "Action": [
-        "s3:DeleteObject",
-        "s3:GetObject",
-        "s3:ListBucket",
-        "s3:PutObject"
-      ],
-      "Effect": "Allow",
-       "Resource":[             
-       "${data.aws_ssm_parameter.support_bucket_arn.value}",       
-       "${data.aws_ssm_parameter.support_bucket_arn.value}/*",
-       "${data.aws_ssm_parameter.raw_bucket_arn.value}",       
-       "${data.aws_ssm_parameter.raw_bucket_arn.value}/*",
-       "${data.aws_ssm_parameter.cleaned_bucket_arn.value}",       
-       "${data.aws_ssm_parameter.cleaned_bucket_arn.value}/*",
-       "${data.aws_ssm_parameter.curated_bucket_arn.value}",
-       "${data.aws_ssm_parameter.curated_bucket_arn.value}/*"
-       ]
-    }
-  ]
-}
-EOT
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200
-}
-
-resource "aws_ssm_parameter" "lakeformation_role_arn" {
-  name      = "/${terraform.workspace}/lakeformation-role/arn"
-  value     = aws_iam_role.lakeformation_role.arn
-  type      = "String"
-  overwrite = true
 }

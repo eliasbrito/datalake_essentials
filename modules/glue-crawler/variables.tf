@@ -2,47 +2,52 @@
 # Variables
 #------------------------------------------------------------------------------
 
-variable "security_configuration_name" {
-  description = "Nome da configuração de segurança (KMS) associada ao Glue Crawler"
+variable "project_name" {
+  description = "Nome do projeto para padronização de nomenclatura"
   type        = string
-  default     = null
+  default     = "datalake-essentials"
 }
 
-#Databases
 variable "bucket_name" {
+  description = "Nome do balde S3 que o Crawler vai vasculhar"
   type        = string
-  default     = ""
-}
-
-variable "bucket_arn" {
-  type        = string
-  default     = ""
 }
 
 variable "crawler_database_name" {
+  description = "Nome base do banco de dados (estante) no Glue Data Catalog"
   type        = string
-  default     = ""
-} 
+}
 
-#Crawler name
 variable "crawler_name" {
+  description = "Nome base do AWS Glue Crawler"
   type        = string
-  default     = ""
 }
 
-#Crawler role
 variable "crawler_role" {
+  description = "ARN (endereço único) do crachá IAM com permissão para o Crawler rodar"
   type        = string
-  default     = ""
 }
 
-#Table prefix
 variable "crawler_table_prefix" {
+  description = "Prefixo opcional adicionado na frente do nome de cada tabela descoberta"
   type        = string
   default     = ""
 }
 
 variable "crawler_targets" {
-  type        = any
-  default     = []
+  description = "Lista de pastas dentro do balde S3 que o Crawler deve rastrear (use [\"\"] para o balde inteiro)"
+  type        = list(string)
+  default     = [""]
+}
+
+variable "schedule" {
+  description = "Expressão cron opcional para rodar o Crawler automaticamente (ex: cron(0 12 * * ? *)). Se null, roda apenas sob demanda"
+  type        = string
+  default     = null
+}
+
+variable "security_configuration_name" {
+  description = "Nome da configuração de segurança (KMS) associada ao Glue Crawler (opcional)"
+  type        = string
+  default     = null
 }

@@ -1,139 +1,97 @@
 ################################################################################
-# 1. GLOBAL BUDGET (Maximum Protection Fence)
+# CATÁLOGO DE ORÇAMENTOS DO DATA LAKE 
 ################################################################################
-resource "aws_budgets_budget" "datalake_global" {
-  name         = "datalake-global-cost-${terraform.workspace}"
-  budget_type  = "COST"
-  limit_amount = var.global_limit
-  limit_unit   = "USD"
-  time_unit    = "MONTHLY"
 
-  notification {
-    comparison_operator        = "GREATER_THAN"
-    threshold                  = 90
-    threshold_type             = "PERCENTAGE"
-    notification_type          = "ACTUAL"
-    subscriber_email_addresses = [var.alert_email]
+locals {
+  budgets = {
+    global-cost = {
+      limit_amount      = var.global_limit
+      threshold         = 90
+      notification_type = "ACTUAL"
+      cost_filters      = []
+    }
+    layer200-cost = {
+      limit_amount      = var.layer_200_limit
+      threshold         = 85
+      notification_type = "FORECASTED"
+      cost_filters = [
+        {
+          name   = "TagKeyValue"
+          values = ["user:Layer$200-storage-layer"]
+        }
+      ]
+    }
+    layer300-cost = {
+      limit_amount      = var.layer_300_limit
+      threshold         = 85
+      notification_type = "FORECASTED"
+      cost_filters = [
+        {
+          name   = "TagKeyValue"
+          values = ["user:Layer$300-processing-layer"]
+        }
+      ]
+    }
+    layer400-cost = {
+      limit_amount      = var.layer_400_limit
+      threshold         = 85
+      notification_type = "FORECASTED"
+      cost_filters = [
+        {
+          name   = "TagKeyValue"
+          values = ["user:Layer$400-orchestration-layer"]
+        }
+      ]
+    }
+    layer500-cost = {
+      limit_amount      = var.layer_500_limit
+      threshold         = 85
+      notification_type = "FORECASTED"
+      cost_filters = [
+        {
+          name   = "TagKeyValue"
+          values = ["user:Layer$500-visualization-layer"]
+        }
+      ]
+    }
+    layer600-cost = {
+      limit_amount      = var.layer_600_limit
+      threshold         = 85
+      notification_type = "FORECASTED"
+      cost_filters = [
+        {
+          name   = "TagKeyValue"
+          values = ["user:Layer$600-security-layer"]
+        }
+      ]
+    }
+    cloudwatch-cost = {
+      limit_amount      = var.cloudwatch_limit
+      threshold         = 80
+      notification_type = "ACTUAL"
+      cost_filters = [
+        {
+          name   = "Service"
+          values = ["Amazon CloudWatch"]
+        }
+      ]
+    }
   }
 }
 
 ################################################################################
-# 2. LAYER 200 BUDGET (STORAGE)
+# CHAMADA DO MÓDULO GENÉRICO (Fabrica os 7 Orçamentos Automaticamente)
 ################################################################################
-resource "aws_budgets_budget" "layer_200" {
-  name         = "datalake-layer200-cost-${terraform.workspace}"
-  budget_type  = "COST"
-  limit_amount = var.layer_200_limit
-  limit_unit   = "USD"
-  time_unit    = "MONTHLY"
 
-  cost_filter {
-    name   = "TagKeyValue"
-    # O prefixo "user:" indica à AWS que esta é uma tag criada por um usuário
-    values = ["Layer$200-storage-layer"]
-  }
+module "budgets" {
+  source   = "../../modules/budgets"
+  for_each = local.budgets
 
-  notification {
-    comparison_operator        = "GREATER_THAN"
-    threshold                  = 85
-    threshold_type             = "PERCENTAGE"
-    notification_type          = "FORECASTED"
-    subscriber_email_addresses = [var.alert_email]
-  }
-}
-
-################################################################################
-# 3. LAYER 300 BUDGET (PROCESSING)
-################################################################################
-resource "aws_budgets_budget" "layer_300" {
-  name         = "datalake-layer300-cost-${terraform.workspace}"
-  budget_type  = "COST"
-  limit_amount = var.layer_300_limit
-  limit_unit   = "USD"
-  time_unit    = "MONTHLY"
-
-  cost_filter {
-    name   = "TagKeyValue"
-    values = ["Layer$300-processing-layer"]
-  }
-
-  notification {
-    comparison_operator        = "GREATER_THAN"
-    threshold                  = 85
-    threshold_type             = "PERCENTAGE"
-    notification_type          = "FORECASTED"
-    subscriber_email_addresses = [var.alert_email]
-  }
-}
-
-################################################################################
-# 4. LAYER 400 BUDGET (ORCHESTRATION)
-################################################################################
-resource "aws_budgets_budget" "layer_400" {
-  name         = "datalake-layer400-cost-${terraform.workspace}"
-  budget_type  = "COST"
-  limit_amount = var.layer_400_limit
-  limit_unit   = "USD"
-  time_unit    = "MONTHLY"
-
-  cost_filter {
-    name   = "TagKeyValue"
-    values = ["Layer$400-stepfunctions"]
-  }
-
-  notification {
-    comparison_operator        = "GREATER_THAN"
-    threshold                  = 85
-    threshold_type             = "PERCENTAGE"
-    notification_type          = "FORECASTED"
-    subscriber_email_addresses = [var.alert_email]
-  }
-}
-
-################################################################################
-# 5. LAYER 500 BUDGET (VISUALIZATION)
-################################################################################
-resource "aws_budgets_budget" "layer_500" {
-  name         = "datalake-layer500-cost-${terraform.workspace}"
-  budget_type  = "COST"
-  limit_amount = var.layer_500_limit
-  limit_unit   = "USD"
-  time_unit    = "MONTHLY"
-
-  cost_filter {
-    name   = "TagKeyValue"
-    values = ["Layer$500-visualization-layer"]
-  }
-
-  notification {
-    comparison_operator        = "GREATER_THAN"
-    threshold                  = 85
-    threshold_type             = "PERCENTAGE"
-    notification_type          = "FORECASTED"
-    subscriber_email_addresses = [var.alert_email]
-  }
-}
-
-################################################################################
-# 6. SPECIFIC SERVICE BUDGET (CloudWatch Logs)
-################################################################################
-resource "aws_budgets_budget" "service_cloudwatch" {
-  name         = "datalake-cloudwatch-cost-${terraform.workspace}"
-  budget_type  = "COST"
-  limit_amount = var.cloudwatch_limit
-  limit_unit   = "USD"
-  time_unit    = "MONTHLY"
-
-  cost_filter {
-    name   = "Service"
-    values = ["Amazon CloudWatch"] 
-  }
-
-  notification {
-    comparison_operator        = "GREATER_THAN"
-    threshold                  = 80
-    threshold_type             = "PERCENTAGE"
-    notification_type          = "ACTUAL"
-    subscriber_email_addresses = [var.alert_email]
-  }
+  project_name               = var.project_name
+  budget_name                = each.key
+  limit_amount               = each.value.limit_amount
+  threshold                  = each.value.threshold
+  notification_type          = each.value.notification_type
+  cost_filters               = each.value.cost_filters
+  subscriber_email_addresses = [var.alert_email]
 }

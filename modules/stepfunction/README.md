@@ -1,18 +1,28 @@
-# Intro
-Module that creates a stepfunction wich contais two glue jobs and two glue crawlers, each one beeing a pair from cleaned and curated layers(raw_to_cleaned job and cleaned crawler, cleaned_to_curated job and curated crawler)
+## AWS Step Functions
 
-It gets the job's and crawler's parameters from parameter store in data.tf file
+Este módulo cria uma máquina de estados (AWS Step Functions) dinâmica junto com seu crachá e política IAM de Privilégio Mínimo para orquestrar pipelines no Data Lake Essentials.
 
-## **Parameters**
-No parameters are needed, but there are some optional parameter such as:
+### Recursos criados
+* `aws_sfn_state_machine`: Maestro no formato `<project_name>-<name>-<workspace>`
+* `aws_iam_role`: Crachá exclusivo do serviço Step Functions (`<project_name>-<name>-role-<workspace>`)
+* `aws_iam_policy` e `aws_iam_role_policy_attachment` *(criados automaticamente conforme as listas preenchidas)*: Permissões restritas para Glue Jobs, Glue Crawlers e funções Lambda
 
-| Name | Description | Type | Default |
-|------|-------------|------|:---------:|
-| definition | The stepfunction definition. It needs to be into jsondecode() | `json` | See main.tf file |
-| name | The name of stepfunction | `string` | `datalake-stepfunctions-${terraform.workspace}` |
-| role_arn | Arn of IAM role that should be associated wich the stepfunction | `json` | See main.tf |
-| type |  Type of stepfunction(STANDARD or EXPRESS) | `string` | `STANDARD` |
+### Parâmetros de entrada
 
-## **Obs:**
-If you don't wanna use us-east-1 as your deploy region, change the default value of "aws_region" in variables.tf file
+| Nome | Descrição | Tipo | Padrão | Obrigatório |
+|------|-----------|------|--------|:-----------:|
+| `project_name` | Nome global do projeto | `string` | `"datalake-essentials"` | Não |
+| `name` | Nome base da Step Function | `string` | — | Sim |
+| `state_machine_definition` | JSON (Amazon States Language) com o fluxo de execução | `string` | — | Sim |
+| `type` | Tipo da Step Function (`STANDARD` ou `EXPRESS`) | `string` | `"STANDARD"` | Não |
+| `glue_job_arns_to_allow` | Lista de ARNs de Glue Jobs permitidos | `list(string)` | `[]` | Não |
+| `glue_crawler_arns_to_allow` | Lista de ARNs de Glue Crawlers permitidos | `list(string)` | `[]` | Não |
+| `lambda_arns_to_allow` | Lista de ARNs de funções Lambda permitidas | `list(string)` | `[]` | Não |
 
+### Saídas (Outputs)
+
+| Nome | Descrição |
+|------|-----------|
+| `state_machine_arn` | Endereço único (ARN) da Step Function criada |
+| `state_machine_name` | Nome oficial da Step Function criada |
+| `statemachine_role_arn` | Endereço único (ARN) da IAM Role da Step Function |

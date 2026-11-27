@@ -1,80 +1,78 @@
 #------------------------------------------------------------------------------
-# Variables
+# Variables - Global
 #------------------------------------------------------------------------------
-#########################################
-#####     SOURCE ENDPOINT          ######
-#########################################
-<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
-
 variable "aws_region" {
-  type    = string
-  default = "us-east-1"
+  description = "Região da AWS onde o DMS será criado"
+  type        = string
+  default     = "us-east-1"
 }
 
 variable "project_name" {
-  type    = string
-  default = "DataLake Essentials"
+  description = "Nome global do projeto para tagueamento e nomenclatura"
+  type        = string
+  default     = "datalake-essentials"
 }
 
-variable source_dms_endpoint_database_name {
-=======
+#########################################
+#####     SOURCE ENDPOINT          ######
+#########################################
 variable "source_dms_endpoint_database_name" {
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
-  description = "Name of the endpoint database"
+  description = "Nome do banco de dados de origem"
   type        = string
   default     = "source-database"
 }
+
 variable "source_dms_endpoint_name" {
-  description = "Database endpoint indetifier"
+  description = "Identificador do endpoint de origem no DMS"
   type        = string
   default     = "source-dms-endpoint"
 }
+
 variable "source_dms_endpoint_type" {
-  description = "Type of endpoint"
+  description = "Tipo do endpoint (sempre 'source' para origem)"
   type        = string
   default     = "source"
 }
+
 variable "source_dms_endpoint_engine_name" {
-  description = "Type of engine for the endpoint"
+  description = "Motor do banco de dados de origem (ex: aurora, postgres, mysql, sqlserver)"
   type        = string
   default     = "aurora"
 }
+
 variable "source_dms_endpoint_extra_connection_attributes" {
-  description = "Additional attributes associated with the connection"
+  description = "Atributos extras opcionais de conexão na origem"
   type        = string
   default     = ""
 }
-<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
-variable source_dms_endpoint_password {
-=======
-variable "source_dms_endpoint_kms_key_arn" {
-  description = "ARN for the KMS key that will be used to encrypt the connection"
-  type        = string
-  default     = ""
-}
+
 variable "source_dms_endpoint_password" {
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
-  description = "Password to be used to login to the endpoint database"
+  description = "Senha do banco de origem (informe via variável segura ou Secrets Manager em produção)"
   type        = string
-  default     = "source-endpoint-password"
+  sensitive   = true
+  default     = null
 }
+
 variable "source_dms_endpoint_port" {
-  description = "Port used by the endpoint database"
+  description = "Porta de rede usada pelo banco de dados de origem (ex: 3306 para MySQL/Aurora, 5432 para Postgres)"
   type        = number
   default     = 3306
 }
+
 variable "source_dms_endpoint_server_name" {
-  description = "Host name of the server"
+  description = "Endereço (host) do servidor do banco de origem"
   type        = string
   default     = "source-datalake-foundation-server"
 }
+
 variable "source_dms_endpoint_ssl_mode" {
-  description = "SSL mode to use for the connection"
+  description = "Modo de criptografia SSL na conexão de origem (none, require, verify-ca, verify-full)"
   type        = string
   default     = "none"
 }
+
 variable "source_dms_endpoint_username" {
-  description = "User name to be used to login to the endpoint database"
+  description = "Usuário de login no banco de dados de origem"
   type        = string
   default     = "source-endpoint-username"
 }
@@ -83,179 +81,161 @@ variable "source_dms_endpoint_username" {
 #####     TARGET ENDPOINT          ######
 #########################################
 variable "target_dms_endpoint_database_name" {
-  description = "Name of the endpoint database"
+  description = "Nome do banco de dados de destino"
   type        = string
   default     = "target-database"
 }
+
 variable "target_dms_endpoint_name" {
-  description = "Database endpoint indetifier"
+  description = "Identificador do endpoint de destino no DMS"
   type        = string
   default     = "target-dms-endpoint"
 }
+
 variable "target_dms_endpoint_type" {
-  description = "Type of endpoint"
+  description = "Tipo do endpoint (sempre 'target' para destino)"
   type        = string
   default     = "target"
 }
+
 variable "target_dms_endpoint_engine_name" {
-  description = "Type of engine for the endpoint"
+  description = "Motor do destino (ex: aurora, postgres, s3)"
   type        = string
   default     = "aurora"
 }
+
 variable "target_dms_endpoint_extra_connection_attributes" {
-  description = "Additional attributes associated with the connection"
-  type        = string
-  default     = ""
-}
-<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
-variable target_dms_endpoint_password {
-=======
-variable "target_dms_endpoint_kms_key_arn" {
-  description = "ARN for the KMS key that will be used to encrypt the connection."
-  type        = string
-  default     = ""
-}
-variable "target_dms_endpoint_password" {
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
-  description = "Password to be used to login to the endpoint database."
-  type        = string
-  default     = "target-endpoint-password"
-}
-variable "target_dms_endpoint_port" {
-  description = "Port used by the endpoint database"
-  type        = number
-  default     = 3306
-}
-variable "target_dms_endpoint_server_name" {
-  description = "Host name of the server"
-  type        = string
-  default     = "target-datalake-foundation-server"
-}
-variable "target_dms_endpoint_ssl_mode" {
-  description = "SSL mode to use for the connection"
-  type        = string
-  default     = "none"
-}
-variable "target_dms_endpoint_username" {
-  description = "User name to be used to login to the endpoint database"
-  type        = string
-  default     = "target-endpoint-username"
-}
-#########################################
-####   REPLICATION SUBNET GROUP    ######
-#########################################
-variable "dms_replication_subnet_group_description" {
-  description = "Subnet Group description"
-  type        = string
-  default     = "none"
-}
-variable "dms_replication_subnet_group_name" {
-  description = "The name for the replication subnet group"
-  type        = string
-  default     = "dms-replication-subnet-group"
-}
-<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
-=======
-variable "dms_replication_subnet_id_0" {
-  description = "A list of the EC2 subnet IDs for the subnet group"
-  type        = string
-  default     = ""
-}
-variable "dms_replication_subnet_id_1" {
-  description = "A list of the EC2 subnet IDs for the subnet group"
+  description = "Atributos extras opcionais de conexão no destino"
   type        = string
   default     = ""
 }
 
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
+variable "target_dms_endpoint_password" {
+  description = "Senha do banco de destino (informe via variável segura ou Secrets Manager em produção)"
+  type        = string
+  sensitive   = true
+  default     = null
+}
+
+variable "target_dms_endpoint_port" {
+  description = "Porta de rede usada pelo banco de dados de destino"
+  type        = number
+  default     = 3306
+}
+
+variable "target_dms_endpoint_server_name" {
+  description = "Endereço (host) do servidor do banco de destino"
+  type        = string
+  default     = "target-datalake-foundation-server"
+}
+
+variable "target_dms_endpoint_ssl_mode" {
+  description = "Modo de criptografia SSL na conexão de destino"
+  type        = string
+  default     = "none"
+}
+
+variable "target_dms_endpoint_username" {
+  description = "Usuário de login no banco de dados de destino"
+  type        = string
+  default     = "target-endpoint-username"
+}
+
+#########################################
+####   REPLICATION SUBNET GROUP    ######
+#########################################
+variable "dms_replication_subnet_group_description" {
+  description = "Descrição do grupo de subnets privadas onde o DMS vai rodar"
+  type        = string
+  default     = "Subnet group privado para replicação do DMS"
+}
+
+variable "dms_replication_subnet_group_name" {
+  description = "Nome do grupo de subnets do DMS"
+  type        = string
+  default     = "dms-replication-subnet-group"
+}
 
 #########################################
 #####   REPLICATION INSTANCE       ######
 #########################################
 variable "dms_replication_instance_allocated_storage" {
-  description = "The amount of storage to be initially allocated for the replication instance"
+  description = "Espaço de disco em GB reservado para o caminhão do DMS"
   type        = number
   default     = 50
 }
+
 variable "dms_replication_instance_apply_immediately" {
-  description = "Indicates whether the changes should be applied immediately or during the next maintenance window"
+  description = "Se true, aplica mudanças imediatamente; se false, espera a janela de manutenção"
   type        = bool
   default     = false
 }
+
 variable "dms_replication_instance_auto_minor_version_upgrade" {
-  description = "Indicates that minor engine upgrades will be applied automatically to the replication instance during the maintenance window"
+  description = "Se true, atualiza pequenas versões de segurança automaticamente"
   type        = bool
   default     = false
 }
+
 variable "dms_replication_instance_availability_zone" {
-  description = "The EC2 Availability Zone that the replication instance will be created in"
+  description = "Prédio físico (AZ) opcional da instância. Se null, a AWS escolhe automaticamente"
   type        = string
-  default     = ""
+  default     = null
 }
+
 variable "dms_replication_instance_engine_version" {
-  description = "The engine version number of the replication instance"
+  description = "Versão do motor DMS. Se null, a AWS usa automaticamente a versão mais recente estável"
   type        = string
-  default     = ""
+  default     = null
 }
-<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
-variable dms_replication_instance_multi_az {
-=======
-variable "dms_replication_instance_kms_key_arn" {
-  description = "The name for the replication subnet group"
-  type        = string
-  default     = ""
-}
+
 variable "dms_replication_instance_multi_az" {
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
-  description = " Specifies if the replication instance is a multi-az deployment"
+  description = "Se true, cria uma cópia reserva do caminhão em outro prédio físico (alta disponibilidade)"
   type        = bool
   default     = false
 }
+
 variable "dms_replication_instance_publicly_accessible" {
-  description = "Specifies the accessibility options for the replication instance"
+  description = "Se false (recomendado), mantém o DMS escondido na rede privada sem IP público"
   type        = bool
   default     = false
 }
+
 variable "dms_replication_instance_class" {
-  description = "Instance Class"
+  description = "Porte/potência da máquina de replicação (ex: dms.t3.micro para testes)"
   type        = string
   default     = "dms.t3.micro"
 }
+
 variable "dms_replication_instance_name" {
-  description = "The replication instance identifier"
+  description = "Nome base da instância de replicação do DMS"
   type        = string
   default     = "dms-replication-instance"
 }
-<<<<<<< HEAD:300-processing-layer/303-dms/variables.tf
-=======
-variable "dms_replication_instance_vpc_security_group_ids" {
-  description = " A list of VPC security group IDs to be used with the replication instance"
-  type        = string
-  default     = ""
-}
-
->>>>>>> e3a25e7074c5e4dbf23455a08cb3b575039e0200:200-storage-layer/201-dms/variables.tf
 
 #########################################
 ######      REPLICATION TASK       ######
 #########################################
 variable "dms_replication_task_migration_type" {
-  description = "The migration type"
+  description = "Tipo da carga: full-load (tudo de uma vez), cdc (só novidades) ou full-load-and-cdc (ambos)"
   type        = string
   default     = "full-load"
 }
+
 variable "dms_replication_task_name" {
-  description = "The replication task identifier"
+  description = "Nome identificador da tarefa de replicação"
   type        = string
   default     = "dms-replication-task"
 }
+
 variable "dms_replication_task_settings" {
-  description = "An escaped JSON string that contains the task settings"
+  description = "Configurações avançadas em JSON da tarefa (opcional)"
   type        = string
-  default     = ""
+  default     = null
 }
+
 variable "dms_replication_task_table_mappings" {
-  description = "An escaped JSON string that contains the table mappings"
+  description = "Regra em JSON dizendo quais esquemas e tabelas devem ser copiados ('%' significa tudo)"
   type        = string
   default     = "{\"rules\":[{\"rule-type\":\"selection\",\"rule-id\":\"1\",\"rule-name\":\"1\",\"object-locator\":{\"schema-name\":\"%\",\"table-name\":\"%\"},\"rule-action\":\"include\"}]}"
 }

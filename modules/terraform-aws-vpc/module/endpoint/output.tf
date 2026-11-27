@@ -20,12 +20,12 @@ output "vpc_endpoint_s3_dns_entry" {
 }
 
 output "vpc_endpoint_dynamodb_id" {
-  description = "The ID of VPC endpoint for DynamoDB"
+  description = "The ID of VPC endpoint for dynamodb"
   value       = concat(aws_vpc_endpoint.dynamodb.*.id, [""])[0]
 }
 
 output "vpc_endpoint_dynamodb_pl_id" {
-  description = "The prefix list for the DynamoDB VPC endpoint."
+  description = "The prefix list for the dynamodb VPC endpoint."
   value       = concat(aws_vpc_endpoint.dynamodb.*.prefix_list_id, [""])[0]
 }
 

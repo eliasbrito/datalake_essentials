@@ -3,23 +3,31 @@
 #------------------------------------------------------------------------------
 
 variable "aws_region" {
-  type    = string
-  default = "us-east-1"
+  description = "Região da AWS onde o conector será criado"
+  type        = string
+  default     = "us-east-1"
 }
 
 variable "project_name" {
-  type    = string
-  default = "DataLake Essentials"
+  description = "Nome global do projeto para padronização de nomenclatura e tags"
+  type        = string
+  default     = "datalake-essentials"
 }
 
 variable "glue_python_version" {
+  description = "Versão do Python para execução no modo Glue Python Shell (recomendado 3.9)"
   type        = string
-  default     = "3"
-  description = "The Python version for the Glue Job execution"
+  default     = "3.9"
 }
 
 variable "glue_max_capacity" {
+  description = "Capacidade de processamento em DPUs para o Python Shell (aceita 0.0625 ou 1.0)"
   type        = number
   default     = 0.0625
-  description = "The maximum processing capacity (DPUs) allocated for the Glue Job"
+}
+
+variable "glue_timeout" {
+  description = "Tempo máximo em minutos que o Glue Job pode rodar antes de ser interrompido automaticamente"
+  type        = number
+  default     = 60
 }
