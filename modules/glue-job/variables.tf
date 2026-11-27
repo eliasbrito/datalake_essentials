@@ -127,3 +127,21 @@ variable "extra_py_files" {
   type        = list(string)
   default     = []
 }
+
+variable "extra_py_files" {
+  description = "Lista de endereços S3 (.py, .zip, .whl) entregues ao Glue via --extra-py-files"
+  type        = list(string)
+  default     = []
+}
+
+variable "additional_python_modules" {
+  description = "Lista de bibliotecas Python instaladas ao ligar o Glue Job (ex: pg8000, awswrangler)"
+  type        = list(string)
+  default     = []
+}
+
+variable "extra_arguments" {
+  description = "Dicionário opcional de argumentos extras mesclados no default_arguments do Glue Job"
+  type        = map(string)
+  default     = {}
+}

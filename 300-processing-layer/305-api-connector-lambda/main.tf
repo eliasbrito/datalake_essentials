@@ -12,6 +12,10 @@ data "aws_ssm_parameter" "raw_bucket_name" {
   name = "/${terraform.workspace}/raw-bucket/name"
 }
 
+data "aws_ssm_parameter" "data_eng_utils_layer_arn" {
+  name = "/${terraform.workspace}/shared-libs/data-eng-utils/lambda-layer-arn"
+}
+
 ################################################################################
 # IAM ROLE & POLICY 
 ################################################################################
@@ -119,6 +123,9 @@ resource "aws_lambda_function" "generic_api_lambda" {
   runtime     = var.lambda_runtime
   timeout     = var.lambda_timeout
   memory_size = var.lambda_memory_size
+  layers = [
+    data.aws_ssm_parameter.data_eng_utils_layer_arn.value
+  ]
 
   environment {
     variables = {

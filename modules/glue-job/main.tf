@@ -8,7 +8,7 @@ locals {
 }
 
 ################################################################################
-# CONFIGURAÇÃO DE SEGURANÇA (Cadeado KMS do Glue)
+# CONFIGURAÇÃO DE SEGURANÇA 
 ################################################################################
 resource "aws_glue_security_configuration" "this" {
   count = var.kms_key_arn != null ? 1 : 0
@@ -49,11 +49,13 @@ resource "aws_glue_job" "glue_job" {
     {
       "--source_bucket_name"      = var.source_bucket_name
       "--destination_bucket_name" = var.destination_bucket_name
-      "--job-bookmark-option"     = lookup(var.bookmark_options, var.arguments["job_bookmark_option"], "job-bookmark-disable")
-      "--job-language"            = lookup(var.arguments, "job_language", "python")
-      "--enable-job-insights"     = lookup(var.arguments, "enable_job_insights", "false")
+      "--job-bookmark-option"     = lookup(var.bookmark_options, var.arguments["job_bookmark_option"])
+      "--job-language"            = var.arguments["job_language"]
+      "--enable-job-insights"     = var.arguments["enable_job_insights"]
     },
-    local.extra_py_files_parameter
+    length(var.extra_py_files) > 0 ? { "--extra-py-files" = join(",", var.extra_py_files) } : {},
+    length(var.additional_python_modules) > 0 ? { "--additional-python-modules" = join(",", var.additional_python_modules) } : {},
+    var.extra_arguments
   )
 
   description = var.description

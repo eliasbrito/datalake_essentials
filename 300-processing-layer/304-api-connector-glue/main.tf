@@ -16,6 +16,10 @@ data "aws_ssm_parameter" "raw_bucket_name" {
   name = "/${terraform.workspace}/raw-bucket/name"
 }
 
+data "aws_ssm_parameter" "data_eng_utils_s3_uri" {
+  name = "/${terraform.workspace}/shared-libs/data-eng-utils/s3-uri"
+}
+
 ################################################################################
 # IAM ROLE & POLICY 
 ################################################################################
@@ -142,6 +146,7 @@ resource "aws_glue_job" "generic_api_glue_job" {
 
   default_arguments = {
     "--additional-python-modules" = "requests,pandas"
+    "--extra-py-files"            = data.aws_ssm_parameter.data_eng_utils_s3_uri.value
     "--environment"               = terraform.workspace
     "--raw_bucket_name"           = data.aws_ssm_parameter.raw_bucket_name.value
   }
