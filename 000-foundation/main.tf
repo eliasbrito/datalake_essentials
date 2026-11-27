@@ -10,7 +10,7 @@ data "aws_caller_identity" "current" {}
 resource "aws_kms_key" "datalake_key" {
   description             = "Chave mestra de criptografia global do Data Lake"
   deletion_window_in_days = 30
-  enable_key_rotation     = true 
+  enable_key_rotation     = true
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -38,10 +38,10 @@ resource "aws_kms_alias" "datalake_key_alias" {
 ################################################################################
 resource "aws_ecr_repository" "historical_processing" {
   name                 = "ecr-${terraform.workspace}-datalake-historical"
-  image_tag_mutability = "IMMUTABLE" 
+  image_tag_mutability = "IMMUTABLE"
 
   image_scanning_configuration {
-    scan_on_push = true 
+    scan_on_push = true
   }
 }
 

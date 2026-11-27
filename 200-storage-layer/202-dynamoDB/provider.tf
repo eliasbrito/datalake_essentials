@@ -18,7 +18,7 @@ provider "aws" {
   default_tags {
     tags = {
       Project     = var.project_name
-      Layer       = "200-storage-layer" 
+      Layer       = "200-storage-layer"
       Environment = terraform.workspace
     }
   }

@@ -61,12 +61,12 @@ resource "aws_iam_policy" "cleaned_crawler_policy" {
           "s3:PutObject"
         ]
         Resource = [
-          data.aws_ssm_parameter.cleaned_bucket_arn.value, 
+          data.aws_ssm_parameter.cleaned_bucket_arn.value,
           "${data.aws_ssm_parameter.cleaned_bucket_arn.value}/*"
         ]
       },
       {
-        Sid    = "KMSAccess" 
+        Sid    = "KMSAccess"
         Effect = "Allow"
         Action = [
           "kms:Decrypt",
@@ -180,7 +180,7 @@ resource "aws_iam_policy" "curated_crawler_policy" {
         ]
       },
       {
-        Sid    = "KMSAccess" 
+        Sid    = "KMSAccess"
         Effect = "Allow"
         Action = [
           "kms:Decrypt",
@@ -255,11 +255,11 @@ resource "aws_iam_role_policy_attachment" "curated_crawler_policy_attachment" {
 ################################################################################
 
 resource "aws_glue_catalog_database" "cleaned" {
-  name = var.cleaned_crawler_database_name 
+  name = var.cleaned_crawler_database_name
 }
 
 resource "aws_glue_catalog_database" "curated" {
-  name = var.curated_crawler_database_name 
+  name = var.curated_crawler_database_name
 }
 
 ################################################################################
@@ -274,7 +274,7 @@ resource "aws_glue_crawler" "cleaned" {
   table_prefix  = var.cleaned_crawler_table_prefix
 
   s3_target {
-    path = "s3://${data.aws_ssm_parameter.cleaned_bucket_name.value}/" 
+    path = "s3://${data.aws_ssm_parameter.cleaned_bucket_name.value}/"
   }
 
   tags = {

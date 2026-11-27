@@ -4,7 +4,7 @@
 
 terraform {
   backend "s3" {
-    dynamodb_table = "datalake-essentials-terraform-locks"
-    encrypt        = true
+    use_lockfile = true
+    encrypt      = true
   }
 }

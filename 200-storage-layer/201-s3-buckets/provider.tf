@@ -3,7 +3,7 @@
 #------------------------------------------------------------------------------
 
 terraform {
-  required_version = ">= 1.1.0, < 2.0.0"
+  required_version = ">= 1.11.0, < 2.0.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -18,7 +18,7 @@ provider "aws" {
   default_tags {
     tags = {
       Project     = var.project_name
-      Layer       = "200-storage-layer" 
+      Layer       = "200-storage-layer"
       Environment = terraform.workspace
     }
   }

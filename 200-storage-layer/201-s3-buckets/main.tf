@@ -1,17 +1,17 @@
 locals {
   export_attributes = ["arn", "name"]
-  
-  raw_enable_logging     = var.raw_enable_logging     == "Enabled" ? data.aws_ssm_parameter.logging_bucket_name.value : ""
+
+  raw_enable_logging     = var.raw_enable_logging == "Enabled" ? data.aws_ssm_parameter.logging_bucket_name.value : ""
   cleaned_enable_logging = var.cleaned_enable_logging == "Enabled" ? data.aws_ssm_parameter.logging_bucket_name.value : ""
   curated_enable_logging = var.curated_enable_logging == "Enabled" ? data.aws_ssm_parameter.logging_bucket_name.value : ""
   support_enable_logging = var.support_enable_logging == "Enabled" ? data.aws_ssm_parameter.logging_bucket_name.value : ""
 
-  raw_bucket_acl     = var.raw_bucket_acl     != null ? var.raw_bucket_acl : null
+  raw_bucket_acl     = var.raw_bucket_acl != null ? var.raw_bucket_acl : null
   cleaned_bucket_acl = var.cleaned_bucket_acl != null ? var.cleaned_bucket_acl : null
   curated_bucket_acl = var.curated_bucket_acl != null ? var.curated_bucket_acl : null
   support_bucket_acl = var.support_bucket_acl != null ? var.support_bucket_acl : null
 
-  raw_bucket_policy     = var.raw_bucket_policy_path     != null ? templatefile(var.raw_bucket_policy_path, {}) : null
+  raw_bucket_policy     = var.raw_bucket_policy_path != null ? templatefile(var.raw_bucket_policy_path, {}) : null
   cleaned_bucket_policy = var.cleaned_bucket_policy_path != null ? templatefile(var.cleaned_bucket_policy_path, {}) : null
   curated_bucket_policy = var.curated_bucket_policy_path != null ? templatefile(var.curated_bucket_policy_path, {}) : null
   support_bucket_policy = var.support_bucket_policy_path != null ? templatefile(var.support_bucket_policy_path, {}) : null
@@ -23,13 +23,13 @@ locals {
 data "aws_caller_identity" "current" {}
 
 # Bucket de logs da Fundação
-data "aws_ssm_parameter" "logging_bucket_name"{
-    name = "/${terraform.workspace}/foundation/s3-logs/name"
+data "aws_ssm_parameter" "logging_bucket_name" {
+  name = "/${terraform.workspace}/foundation/s3-logs/name"
 }
 
 # Chave KMS da Fundação
-data "aws_ssm_parameter" "kms_key_arn"{
-    name = "/${terraform.workspace}/foundation/kms/arn"
+data "aws_ssm_parameter" "kms_key_arn" {
+  name = "/${terraform.workspace}/foundation/kms/arn"
 }
 
 ################################################################################
@@ -46,7 +46,7 @@ module "raw_s3_bucket" {
   enable_versioning = var.raw_enable_versioning
   enable_logging    = local.raw_enable_logging
   bucket_acl        = local.raw_bucket_acl
-  kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value 
+  kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value
 }
 
 # CLEANED BUCKET 🥈
@@ -59,7 +59,7 @@ module "cleaned_s3_bucket" {
   enable_versioning = var.cleaned_enable_versioning
   enable_logging    = local.cleaned_enable_logging
   bucket_acl        = local.cleaned_bucket_acl
-  kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value 
+  kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value
 }
 
 # CURATED BUCKET 
@@ -72,7 +72,7 @@ module "curated_s3_bucket" {
   enable_versioning = var.curated_enable_versioning
   enable_logging    = local.curated_enable_logging
   bucket_acl        = local.curated_bucket_acl
-  kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value 
+  kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value
 }
 
 # SUPPORT BUCKET 🛠️
@@ -85,7 +85,7 @@ module "support_s3_bucket" {
   enable_versioning = var.support_enable_versioning
   enable_logging    = local.support_enable_logging
   bucket_acl        = local.support_bucket_acl
-  kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value 
+  kms_key_arn       = data.aws_ssm_parameter.kms_key_arn.value
 }
 
 ################################################################################

@@ -5,21 +5,21 @@
 data "aws_ssm_parameter" "kms_key_arn" {
   name = "/${terraform.workspace}/foundation/kms/arn"
 }
-data "aws_ssm_parameter" "ssm_param_support_bucket_name"{
-    name = "/${terraform.workspace}/support-bucket/name"
-} 
+data "aws_ssm_parameter" "ssm_param_support_bucket_name" {
+  name = "/${terraform.workspace}/support-bucket/name"
+}
 
-data "aws_ssm_parameter" "ssm_param_cleaned_bucket_name"{
-    name = "/${terraform.workspace}/cleaned-bucket/name"
-} 
+data "aws_ssm_parameter" "ssm_param_cleaned_bucket_name" {
+  name = "/${terraform.workspace}/cleaned-bucket/name"
+}
 
-data "aws_ssm_parameter" "ssm_param_curated_bucket_name"{
-    name = "/${terraform.workspace}/curated-bucket/name"
-} 
+data "aws_ssm_parameter" "ssm_param_curated_bucket_name" {
+  name = "/${terraform.workspace}/curated-bucket/name"
+}
 
-data "aws_ssm_parameter" "ssm_param_raw_bucket_name"{
-    name = "/${terraform.workspace}/raw-bucket/name"
-} 
+data "aws_ssm_parameter" "ssm_param_raw_bucket_name" {
+  name = "/${terraform.workspace}/raw-bucket/name"
+}
 
 ################################################################################
 # UPLOAD DOS SCRIPTS PYTHON PARA O BUCKET DE SUPORTE
@@ -29,9 +29,9 @@ resource "aws_s3_object" "upload_script_raw_to_cleaned" {
   bucket = data.aws_ssm_parameter.ssm_param_support_bucket_name.value
   key    = "glue_job/job_raw_to_cleaned/${var.script_file_name_raw_to_cleaned}"
   source = "${path.module}/src/script_job_raw_to_cleaned.py"
-  
+
   # O etag garante que o Terraform só fará um novo upload se você alterar o código .py!
-  etag   = filemd5("${path.module}/src/script_job_raw_to_cleaned.py") 
+  etag = filemd5("${path.module}/src/script_job_raw_to_cleaned.py")
 }
 
 resource "aws_s3_object" "upload_script_cleaned_to_curated" {
@@ -45,7 +45,7 @@ resource "aws_s3_object" "upload_script_cleaned_to_curated" {
 # RESOURCE CONFIGURATION
 ######################################################################################################################
 module "glue_raw_to_cleaned" {
-  source                  = "../../modules/glue-job"
+  source = "../../modules/glue-job"
 
   job_name                = var.name_raw_to_cleaned
   role_glue_job_arn       = aws_iam_role.role_raw_to_cleaned.arn
@@ -66,7 +66,7 @@ module "glue_raw_to_cleaned" {
 }
 
 module "glue_cleaned_to_curated" {
-  source                  = "../../modules/glue-job"
+  source = "../../modules/glue-job"
 
   job_name                = var.name_cleaned_to_curated
   role_glue_job_arn       = aws_iam_role.role_cleaned_to_curated.arn
