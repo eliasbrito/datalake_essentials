@@ -13,7 +13,7 @@ data "aws_ssm_parameter" "support_bucket_name" {
 }
 
 data "aws_ssm_parameter" "raw_bucket_name" {
-  name = "/${terraform.workspace}/raw-bucket/name"
+  name = "/${terraform.workspace}/raw-zone-bucket/name"
 }
 
 data "aws_ssm_parameter" "data_eng_utils_s3_uri" {
@@ -138,6 +138,18 @@ resource "aws_glue_security_configuration" "api_glue_sec_config" {
 }
 
 ################################################################################
+# ENVIO DO SCRIPT PYTHON PARA O BUCKET SUPPORT
+################################################################################
+
+resource "aws_s3_object" "api_glue_script" {
+  bucket      = data.aws_ssm_parameter.support_bucket_name.value
+  key         = "scripts/${var.script_file_name}"
+  source      = "${path.module}/src/${var.script_file_name}"
+  source_hash = filemd5("${path.module}/src/${var.script_file_name}")
+  kms_key_id  = data.aws_ssm_parameter.kms_key_arn.value
+}
+
+################################################################################
 # GLUE JOB - CONECTOR PADRÃO DE API (Modo Python Shell)
 ################################################################################
 
@@ -168,6 +180,12 @@ resource "aws_glue_job" "generic_api_glue_job" {
     },
     length(var.additional_python_modules) > 0 ? { "--additional-python-modules" = join(",", var.additional_python_modules) } : {}
   )
+
+  depends_on = [
+    aws_s3_object.api_glue_script,
+    aws_iam_role_policy_attachment.glue_api_attach,
+    aws_glue_security_configuration.api_glue_sec_config
+  ]
 }
 
 ################################################################################

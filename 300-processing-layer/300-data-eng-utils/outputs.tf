@@ -5,6 +5,7 @@
 output "data_eng_utils_s3_uri" {
   description = "Endereço S3 completo de data_eng_utils.py para uso em --extra-py-files no AWS Glue"
   value       = "s3://${aws_s3_object.data_eng_utils_py.bucket}/${aws_s3_object.data_eng_utils_py.key}"
+  sensitive   = true
 }
 
 output "data_eng_utils_lambda_layer_arn" {
