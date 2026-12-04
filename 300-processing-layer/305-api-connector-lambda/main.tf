@@ -17,7 +17,7 @@ data "aws_ssm_parameter" "kms_key_arn" {
 }
 
 data "aws_ssm_parameter" "raw_bucket_name" {
-  name = "/${terraform.workspace}/raw-bucket/name"
+  name = "/${terraform.workspace}/raw-zone-bucket/name"
 }
 
 data "aws_ssm_parameter" "data_eng_utils_layer_arn" {
