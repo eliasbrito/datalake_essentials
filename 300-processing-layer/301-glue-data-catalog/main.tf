@@ -7,19 +7,19 @@ data "aws_ssm_parameter" "kms_key_arn" {
 }
 
 data "aws_ssm_parameter" "cleaned_bucket_arn" {
-  name = "/${terraform.workspace}/cleaned-bucket/arn"
+  name = "/${terraform.workspace}/cleaned-zone-bucket/arn"
 }
 
 data "aws_ssm_parameter" "cleaned_bucket_name" {
-  name = "/${terraform.workspace}/cleaned-bucket/name"
+  name = "/${terraform.workspace}/cleaned-zone-bucket/name"
 }
 
 data "aws_ssm_parameter" "curated_bucket_arn" {
-  name = "/${terraform.workspace}/curated-bucket/arn"
+  name = "/${terraform.workspace}/curated-zone-bucket/arn"
 }
 
 data "aws_ssm_parameter" "curated_bucket_name" {
-  name = "/${terraform.workspace}/curated-bucket/name"
+  name = "/${terraform.workspace}/curated-zone-bucket/name"
 }
 
 ################################################################################

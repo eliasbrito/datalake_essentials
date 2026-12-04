@@ -11,15 +11,15 @@ data "aws_ssm_parameter" "ssm_param_support_bucket_name" {
 }
 
 data "aws_ssm_parameter" "ssm_param_cleaned_bucket_name" {
-  name = "/${terraform.workspace}/cleaned-bucket/name"
+  name = "/${terraform.workspace}/cleaned-zone-bucket/name"
 }
 
 data "aws_ssm_parameter" "ssm_param_curated_bucket_name" {
-  name = "/${terraform.workspace}/curated-bucket/name"
+  name = "/${terraform.workspace}/curated-zone-bucket/name"
 }
 
 data "aws_ssm_parameter" "ssm_param_raw_bucket_name" {
-  name = "/${terraform.workspace}/raw-bucket/name"
+  name = "/${terraform.workspace}/raw-zone-bucket/name"
 }
 
 # Endereço S3 da biblioteca compartilhada data_eng_utils.py (camada 300-data-eng-utils)
