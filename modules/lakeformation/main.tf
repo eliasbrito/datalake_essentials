@@ -1,256 +1,68 @@
-locals {
-  export_attributes = ["arn", "name"]
+################################################################################
+# 1. REGISTRO DINÂMICO DOS buckets S3 (Data Lake Locations)
+################################################################################
+
+resource "aws_lakeformation_resource" "buckets" {
+  for_each   = var.buckets_to_register
+  arn        = each.value
+  role_arn   = aws_iam_role.lakeformation_role.arn
+  depends_on = [aws_iam_role_policy.lakeformation_s3_data_access]
 }
-# ######################################################################################################################
-# # THE MODULE BLOCK 
-# ######################################################################################################################
-module "workspace" {
-  source         = "../workspace"
-  workspace_name = terraform.workspace
-}
-# ######################################################################################################################
-# # THE DATA SOURCE BLOCK 
-# ######################################################################################################################
-data "aws_caller_identity" "current" {}
-# ######################################################################################################################
-# # REGISTERING S3 BUCKETS TO LAKEFORMATION
-# ######################################################################################################################
-resource "aws_lakeformation_resource" "support_bucket" {
-  arn      = data.aws_ssm_parameter.support_bucket_arn.value
-  role_arn = aws_iam_role.lakeformation_role.arn
-}
-resource "aws_lakeformation_resource" "raw_bucket" {
-  arn      = data.aws_ssm_parameter.raw_bucket_arn.value
-  role_arn = aws_iam_role.lakeformation_role.arn
-}
-resource "aws_lakeformation_resource" "cleaned_bucket" {
-  arn      = data.aws_ssm_parameter.cleaned_bucket_arn.value
-  role_arn = aws_iam_role.lakeformation_role.arn
-}
-resource "aws_lakeformation_resource" "curated_bucket" {
-  arn      = data.aws_ssm_parameter.curated_bucket_arn.value
-  role_arn = aws_iam_role.lakeformation_role.arn
-}
-# ######################################################################################################################
-# # ALLOWING THE SERVICES TO ACCESS S3 BUCKETS
-# ######################################################################################################################
-resource "aws_lakeformation_permissions" "crawler_cleaned_bucket" {
-  principal   = data.aws_ssm_parameter.cleaned_crawler_role_arn.value
+
+################################################################################
+# 2. PERMISSÕES DE ACESSO FÍSICO AOS buckets (DATA_LOCATION_ACCESS)
+################################################################################
+
+resource "aws_lakeformation_permissions" "data_location" {
+  for_each    = var.data_location_permissions
+  principal   = each.value.principal
   permissions = ["DATA_LOCATION_ACCESS"]
 
   data_location {
-    arn = aws_lakeformation_resource.cleaned_bucket.arn
+    arn = aws_lakeformation_resource.buckets[each.value.bucket_key].arn
   }
 }
 
-resource "aws_lakeformation_permissions" "crawler_curated_bucket" {
-  principal   = data.aws_ssm_parameter.curated_crawler_role_arn.value
-  permissions = ["DATA_LOCATION_ACCESS"]
+################################################################################
+# 3. PERMISSÕES EM BANCOS DO CATÁLOGO (Databases)
+################################################################################
 
-  data_location {
-    arn = aws_lakeformation_resource.curated_bucket.arn
-  }
-}
-
-resource "aws_lakeformation_permissions" "job_raw_to_cleaned_raw_bucket" {
-  principal   = data.aws_ssm_parameter.job_raw_to_cleaned_role_arn.value
-  permissions = ["DATA_LOCATION_ACCESS"]
-
-  data_location {
-    arn = aws_lakeformation_resource.raw_bucket.arn
-  }
-}
-
-resource "aws_lakeformation_permissions" "job_raw_to_cleaned_cleaned_bucket" {
-  principal   = data.aws_ssm_parameter.job_raw_to_cleaned_role_arn.value
-  permissions = ["DATA_LOCATION_ACCESS"]
-
-  data_location {
-    arn = aws_lakeformation_resource.cleaned_bucket.arn
-  }
-}
-
-resource "aws_lakeformation_permissions" "job_cleaned_to_curated_cleaned_bucket" {
-  principal   = data.aws_ssm_parameter.job_cleaned_to_curated_role_arn.value
-  permissions = ["DATA_LOCATION_ACCESS"]
-
-  data_location {
-    arn = aws_lakeformation_resource.cleaned_bucket.arn
-  }
-}
-
-resource "aws_lakeformation_permissions" "job_cleaned_to_curated_curated_bucket" {
-  principal   = data.aws_ssm_parameter.job_cleaned_to_curated_role_arn.value
-  permissions = ["DATA_LOCATION_ACCESS"]
-
-  data_location {
-    arn = aws_lakeformation_resource.curated_bucket.arn
-  }
-}
-
-resource "aws_lakeformation_permissions" "quicksight_curated_bucket" {
-  principal   = data.aws_ssm_parameter.quicksight_role_arn.value
-  permissions = ["DATA_LOCATION_ACCESS"]
-
-  data_location {
-    arn = aws_lakeformation_resource.curated_bucket.arn
-  }
-}
-
-resource "aws_lakeformation_permissions" "quicksight_support_bucket" {
-  principal   = data.aws_ssm_parameter.quicksight_role_arn.value
-  permissions = ["DATA_LOCATION_ACCESS"]
-
-  data_location {
-    arn = aws_lakeformation_resource.support_bucket.arn
-  }
-}
-# ######################################################################################################################
-# # ALLOWING THE SERVICES TO ACCESS GLUE CATALOG DATABASES AND/OR TABLES
-# ######################################################################################################################
-resource "aws_lakeformation_permissions" "crawler_cleaned_database" {
-  principal   = data.aws_ssm_parameter.cleaned_crawler_role_arn.value
-  permissions = ["ALL"]
+resource "aws_lakeformation_permissions" "database" {
+  for_each    = var.database_permissions
+  principal   = each.value.principal
+  permissions = each.value.permissions
 
   database {
-    name = data.aws_ssm_parameter.cleaned_database_name.value
+    name = each.value.database_name
   }
 }
 
-resource "aws_lakeformation_permissions" "crawler_cleaned_table" {
-  principal   = data.aws_ssm_parameter.cleaned_crawler_role_arn.value
-  permissions = ["ALL"]
+################################################################################
+# 4. PERMISSÕES EM TODAS AS TABELAS DE UM BANCO (Wildcard)
+################################################################################
+
+resource "aws_lakeformation_permissions" "table_wildcard" {
+  for_each    = var.table_wildcard_permissions
+  principal   = each.value.principal
+  permissions = each.value.permissions
 
   table {
-    database_name = data.aws_ssm_parameter.cleaned_database_name.value
+    database_name = each.value.database_name
     wildcard      = true
   }
 }
 
-resource "aws_lakeformation_permissions" "crawler_curated_database" {
-  principal   = data.aws_ssm_parameter.curated_crawler_role_arn.value
-  permissions = ["ALL"]
+################################################################################
+# 5. PERMISSÕES EM TABELAS ESPECÍFICAS
+################################################################################
 
-  database {
-    name = data.aws_ssm_parameter.curated_database_name.value
-  }
-}
-
-resource "aws_lakeformation_permissions" "crawler_curated_table" {
-  principal   = data.aws_ssm_parameter.curated_crawler_role_arn.value
-  permissions = ["ALL"]
+resource "aws_lakeformation_permissions" "specific_table" {
+  for_each    = var.specific_table_permissions
+  principal   = each.value.principal
+  permissions = each.value.permissions
 
   table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    wildcard      = true
-  }
-}
-
-resource "aws_lakeformation_permissions" "quicksight_curated_database" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  database {
-    name = data.aws_ssm_parameter.curated_database_name.value
-  }
-}
-
-resource "aws_lakeformation_permissions" "quicksight_curated_table" {
-  principal   = data.aws_ssm_parameter.quicksight_role_arn.value
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    wildcard      = true
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_query_1" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    name          = "query_1"
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_query_2" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    name          = "query_2"
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_query_3" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    name          = "query_3"
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_query_4" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    name          = "query_4"
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_query_5" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    name          = "query_5"
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_query_6" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    name          = "query_6"
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_query_7" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    name          = "query_7"
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_query_8" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.curated_database_name.value
-    name          = "query_8"
-  }
-}
-
-resource "aws_lakeformation_permissions" "allowed_principals_processed_table" {
-  principal   = "IAM_ALLOWED_PRINCIPALS"
-  permissions = ["ALL"]
-
-  table {
-    database_name = data.aws_ssm_parameter.cleaned_database_name.value
-    name          = "processed"
+    database_name = each.value.database_name
+    name          = each.value.table_name
   }
 }

@@ -71,7 +71,7 @@ The modules need variables to be created, so we have this detail in the `readme`
 	- [Storage - S3](modules/s3Buckets/README.md)
 	- [Storage - DMS ](modules/dms/README.md)
 	- [Storage - Crawler](modules/glue-crawler/README.md)
-	- [Storage - DynamoDB](modules/dynamoDB/README.md)
+	- [Storage - dynamodb](modules/dynamodb/README.md)
 	- [Processing](modules/glue_raw_to_cleaned/README.md)
 	- [Orchestration](modules/stepfunction/README.md)
 	- [Visualization](modules/quicksight/README.md)

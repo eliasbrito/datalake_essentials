@@ -1,5 +1,5 @@
 variable "aws_region" {
-  description = "The AWS region to work in"
+  description = "A região da AWS na qual trabalhar"
   type        = string
   default     = "us-west-2"
 }

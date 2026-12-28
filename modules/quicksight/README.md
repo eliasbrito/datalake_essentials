@@ -1,54 +1,40 @@
- **Quicksight**
+## Amazon QuickSight & Athena (Módulo Genérico)
 
-This template create a quicksight.
+Este módulo cria a camada de visualização de forma 100% desacoplada: configura o Workgroup do Amazon Athena, o crachá IAM com Privilégio Mínimo (e suporte opcional a KMS), os grupos e membros no QuickSight, o Data Source conectado ao Athena e os Datasets em modo `DIRECT_QUERY`.
 
-1. This module creates the quicksight.
+### Recursos criados
+* `aws_athena_workgroup`: Workgroup no formato `<athena_workgroup_name>-<workspace>`
+* `aws_iam_role`, `aws_iam_policy` e `aws_iam_role_policy_attachment`: Permissões de leitura nos buckets informados, escrita de resultados do Athena, acesso opcional à chave KMS, Athena e Glue
+* `aws_quicksight_group` e `aws_quicksight_group_membership`: Grupos e colaboradores do QuickSight
+* `aws_quicksight_data_source`: Conexão entre o QuickSight e o Athena
+* `awscc_quicksight_data_set`: Conjuntos de dados (Datasets) mapeados para as tabelas do Athena
 
+### Parâmetros de entrada
 
-## **Usage**
+| Nome | Descrição | Tipo | Padrão | Obrigatório |
+|------|-----------|------|--------|:-----------:|
+| `account_id` | ID numérico da conta AWS | `string` | — | Sim |
+| `curated_database_name` | Nome do Database `curated` no Glue Catalog | `string` | — | Sim |
+| `curated_bucket_arn` | ARN do bucket S3 `curated` | `string` | — | Sim |
+| `support_bucket_arn` | ARN do bucket S3 `support` | `string` | — | Sim |
+| `support_bucket_name` | Nome do bucket S3 `support` | `string` | — | Sim |
+| `kms_key_arn` | ARN opcional da chave KMS para criptografia | `string` | `null` | Não |
+| `project_name` | Nome global do projeto | `string` | `"datalake-essentials"` | Não |
+| `aws_region` | Região da AWS | `string` | `"us-east-1"` | Não |
+| `aws_data_catalog` | Catálogo de dados no Athena | `string` | `"AwsDataCatalog"` | Não |
+| `athena_workgroup_name` | Nome base do Workgroup Athena | `string` | `"datalake-essentials"` | Não |
+| `athena_output` | Prefixo da pasta de saída no bucket `support` | `string` | `"aws-athena-query-results"` | Não |
+| `group_prefix` | Lista de grupos do QuickSight | `list(string)` | `["quicksight-author-group"]` | Não |
+| `member_name` | Lista de usuários e grupos (`username`, `group`) | `list(map(string))` | `[]` | Não |
+| `athena_table` | Lista de tabelas do Athena para criar Datasets | `list(string)` | `[]` | Não |
+| `table_schema_dataset` | Esquema de colunas de cada tabela | `list(list(map(string)))` | `[]` | Não |
+| `permissions_datasource` | Permissões do grupo no Data Source | `list(string)` | Lista padrão QuickSight | Não |
+| `permissions_dataset` | Permissões do grupo nos Datasets | `list(string)` | Lista padrão QuickSight | Não |
 
-### **How to use the module**
+### Saídas (Outputs)
 
-1. To execute this module, simply make the source call to the module.
-
-- `source` The path where the module is located must be inserted.
-
-    ```
-    source= "../../modules/quicksight" 
-    ``` 
-
-2. For the creation of resources there are some values that must be passed in the variables.tf file, the variables are described in the input table.
-
-
-- Exemple to execute `main.tf` locate in 500-visualization-layer
- <pre>
-  module "quicksight" {
-  source                   = "../../modules/quicksight"  
-  account_id               = "${data.aws_caller_identity.current.account_id}"
-  athena_output            = "${var.athena_output}"  
-  athena_workgroup_name    = "${var.athena_workgroup_name}" 
-  group_prefix             = "${var.group_prefix}" 
-  member_name              = "${var.member_name}" 
-  table_schema_dataset     = "${var.table_schema_dataset}"
-  athena_table             = "${var.athena_table}"
-  permissions_datasource   = "${var.permissions_datasource}"
-  permissions_dataset      = "${var.permissions_dataset}"
-  }</pre>
-  
-
-## **Inputs**
-
-These inputs must be filled according to the usage case.
-
-
-| Name | Description | Modality| Type | Default |
-|------|-------------|---------|------|---------|
-| account_id | Current account id |`Default System`| `string` | <pre>`{}`</pre> |
-| athena_output|Folder to save results of athena| `Optional` | `string` | <pre>`aws-athena-query-results`</pre> |
-| athena_workgroup_name | The athena workgroup for quicksight connect |`Optional`| `string` | <pre>`athena-workgroup`</pre> |
-| group_prefix | Groups for quicksight| `Mandatory` |`list(string)`| <pre>`["quicksight-adm-group","quicksight-author-group"]`</pre> |
-| member_name  | username user/collaborator for quicksight access and group to which it should be added | `Mandatory` |`list(map(string))` |<pre>`[{`<br/> `username = "<sso-access>/<email-do-colaborador>"` `group = "group_prefix"`<br/>`}]`</pre>
-| table_schema_dataset | The table schema in athena, necessary to be able to create the dataset in quicksight|`Mandatory`| `list(list(map(string)))` |  <pre>`[`<br/> `{name= "example1",type= "INTEGER"},`<br/> `{name= "example2",type= "STRING"},`<br/> `{name= "example3",type=DECIMAL"}`<br/>`]`</pre>|
-| athena_table | Table for connection in quicksight | `Mandatory` |`string` | <pre>`curated`</pre> |
-| permissions_datasete | Permissions that users or groups can execute in datasete |`Optional`|`list(string)`|<pre>`[`<br/>`"quicksight:PassDataSet",`<br/>`"quicksight:DescribeIngestion",`<br/>`"quicksight:CreateIngestion",`<br/>`"quicksight:UpdateDataSet",`<br/>`"quicksight:DeleteDataSet",`<br/>`"quicksight:DescribeDataSet",`<br/>`"quicksight:CancelIngestion",`<br/>`"quicksight:DescribeDataSetPermissions",`<br/>`"quicksight:ListIngestions",`<br/>`"quicksight:UpdateDataSetPermissions"`<br/>`]`</pre>|
-|permissions_datasource | Permissions that users or groups can execute in datasource |`Optional`|`list(string)`|<pre>`[`<br/>`"quicksight:DeleteDataSource",`<br/>`"quicksight:DescribeDataSource",`<br/>`"quicksight:DescribeDataSourcePermissions",`<br/>`"quicksight:PassDataSource",`<br/>`"quicksight:UpdateDataSource",`<br/>`"quicksight:UpdateDataSourcePermissions",`<br/>`]`</pre>
+| Nome | Descrição |
+|------|-----------|
+| `athena_workgroup_name` | Nome oficial do Workgroup do Athena criado |
+| `quicksight_data_source_arn` | ARN do Data Source do QuickSight |
+| `quicksight_role_arn` | ARN da IAM Role do QuickSight |
